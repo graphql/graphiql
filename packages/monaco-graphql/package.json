@@ -75,7 +75,7 @@
   },
   "dependencies": {
     "graphql-language-service": "^6.0.1",
-    "minimatch": "^11.0.3"
+    "minimatch": "^11.0.8"
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
