@@ -80,7 +80,7 @@
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
     "graphql": "^17.0.2",
-    "monaco-editor": "0.57.0",
+    "monaco-editor": "0.58.0",
     "prettier": "3.9.10",
     "vite": "^8.3.5",
     "vscode-languageserver-types": "^3.17.1"
