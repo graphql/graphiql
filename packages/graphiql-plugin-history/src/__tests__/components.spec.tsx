@@ -129,6 +129,20 @@ describe('QueryHistoryItem', () => {
     expect(mockedSetHeaderEditor).toHaveBeenCalledWith(mockProps.item.headers);
   });
 
+  it('keeps the current headers when the selected item has no headers', () => {
+    const { container } = render(
+      <QueryHistoryItemWithContext
+        item={{ query: mockQuery, variables: mockVariables }}
+      />,
+    );
+    fireEvent.click(
+      container.querySelector('button.graphiql-history-item-label')!,
+    );
+    expect(mockedSetQueryEditor).toHaveBeenCalledWith(mockQuery);
+    expect(mockedSetVariableEditor).toHaveBeenCalledWith(mockVariables);
+    expect(mockedSetHeaderEditor).not.toHaveBeenCalled();
+  });
+
   it('renders label input if the edit label button is clicked', () => {
     const { container, getByLabelText } = render(
       <QueryHistoryItemWithContext {...getMockProps()} />,

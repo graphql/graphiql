@@ -117,9 +117,16 @@ export const HistoryStore: FC<HistoryStoreProps> = ({
   maxHistoryLength = 20,
   children,
 }) => {
-  const { isFetching, tabs, activeTabIndex, storage } = useGraphiQL(
-    pick('isFetching', 'tabs', 'activeTabIndex', 'storage'),
-  );
+  const { isFetching, tabs, activeTabIndex, storage, shouldPersistHeaders } =
+    useGraphiQL(
+      pick(
+        'isFetching',
+        'tabs',
+        'activeTabIndex',
+        'storage',
+        'shouldPersistHeaders',
+      ),
+    );
   const activeTab = tabs[activeTabIndex]!;
   const historyStorage = new ToolkitHistoryStore(storage, maxHistoryLength);
 
@@ -135,10 +142,14 @@ export const HistoryStore: FC<HistoryStoreProps> = ({
     addToHistory({
       query: activeTab.query ?? undefined,
       variables: activeTab.variables ?? undefined,
-      headers: activeTab.headers ?? undefined,
+      // Headers often hold credentials; keep them out of the persisted history
+      // unless the user opted into persisting headers.
+      headers: shouldPersistHeaders
+        ? (activeTab.headers ?? undefined)
+        : undefined,
       operationName: activeTab.operationName ?? undefined,
     });
-  }, [isFetching, activeTab]);
+  }, [isFetching, activeTab, shouldPersistHeaders]);
 
   return children as ReactElement;
 };
