@@ -64,7 +64,7 @@
     "@babel/preset-react": "^8.0.1",
     "@babel/preset-typescript": "^8.0.7",
     "@babel/register": "^8.0.6",
-    "@changesets/changelog-github": "1.0.1",
+    "@changesets/changelog-github": "2.0.0",
     "@changesets/cli": "^3.0.3",
     "@types/codemirror": "^0.0.90",
     "@types/copy": "^0.3.1",
