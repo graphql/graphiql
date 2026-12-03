@@ -700,17 +700,17 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0
       cypress:
-        specifier: ^16.0.0
-        version: 16.2.1
+        specifier: ^16.3.0
+        version: 16.3.0
       cypress-axe:
         specifier: ^1
-        version: 1.7.0(axe-core@4.14.0)(cypress@16.2.1)
+        version: 1.7.0(axe-core@4.14.0)(cypress@16.3.0)
       cypress-each:
         specifier: ^1.14.1
         version: 1.14.1
       cypress-real-events:
         specifier: ^1.15.1
-        version: 1.15.1(cypress@16.2.1)
+        version: 1.15.1(cypress@16.3.0)
       start-server-and-test:
         specifier: ^3.0.13
         version: 3.0.13
@@ -7439,8 +7439,8 @@ packages:
     peerDependencies:
       cypress: ^4.x || ^5.x || ^6.x || ^7.x || ^8.x || ^9.x || ^10.x || ^11.x || ^12.x || ^13.x || ^14.x || ^15.x || ^16.x
 
-  cypress@16.2.1:
-    resolution: {integrity: sha512-3Vqf1Krr92hKww/Owob9JrDO7TgBCR2ct+OQrvBOFGSnoGsikL4YF5arqDrJb+SM8Fzi7xXIeVmCeaOqJKPhRA==}
+  cypress@16.3.0:
+    resolution: {integrity: sha512-h5qq6G9wgNEMWEUFejeBwj7fzwJljrO54n3wAa7yW2Q/8ORnkq4tQBqUhY4g9UM5uOazKmr4ay8YcKi+SJJ1ng==}
     engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -18229,20 +18229,20 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  cypress-axe@1.7.0(axe-core@4.14.0)(cypress@16.2.1):
+  cypress-axe@1.7.0(axe-core@4.14.0)(cypress@16.3.0):
     dependencies:
       axe-core: 4.14.0
-      cypress: 16.2.1
+      cypress: 16.3.0
 
   cypress-each@1.14.1:
     dependencies:
       format-util: 1.0.5
 
-  cypress-real-events@1.15.1(cypress@16.2.1):
+  cypress-real-events@1.15.1(cypress@16.3.0):
     dependencies:
-      cypress: 16.2.1
+      cypress: 16.3.0
 
-  cypress@16.2.1:
+  cypress@16.3.0:
     dependencies:
       '@cypress/request': 4.0.1
       '@cypress/xvfb': 1.2.4(supports-color@8.1.1)
