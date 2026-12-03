@@ -113,6 +113,6 @@
     "svelte2tsx": "^0.7.61",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "wonka": "^6.3.6",
-    "ws": "8.22.0"
+    "ws": "8.23.0"
   }
 }
