@@ -39,14 +39,6 @@ function vsixPath(
   return `${baseDir}/packages/${pkg}/${pkg}-${version}.vsix`;
 }
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing required env var: ${name}`);
-  }
-  return value;
-}
-
 async function runForEach(
   packages: VscodePackage[],
   label: string,
