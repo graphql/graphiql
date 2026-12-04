@@ -1,6 +1,6 @@
 {
   "name": "vscode-graphql",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "private": true,
   "license": "MIT",
   "displayName": "GraphQL: Language Feature Support",
@@ -190,7 +190,7 @@
   },
   "dependencies": {
     "graphql": "^17.1.0",
-    "graphql-language-service-server": "^3.0.1",
+    "graphql-language-service-server": "^4.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vscode-languageclient": "10.1.2"
   }

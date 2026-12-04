@@ -1,6 +1,6 @@
 {
   "name": "graphql-language-service-cli",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "description": "An interface for building GraphQL language services for IDEs",
   "contributors": [
     "Hyohyeon Jeong <asiandrummer@fb.com>",
@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "graphql-language-service": "^6.0.1",
-    "graphql-language-service-server": "^3.0.1",
+    "graphql-language-service-server": "^4.0.0",
     "yargs": "^18.2.0"
   },
   "devDependencies": {
