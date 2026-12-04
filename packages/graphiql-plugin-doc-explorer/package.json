@@ -1,6 +1,6 @@
 {
   "name": "@graphiql/plugin-doc-explorer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "sideEffects": [
     "*.css"
   ],

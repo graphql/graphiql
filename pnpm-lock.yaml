@@ -1284,7 +1284,7 @@ importers:
         specifier: ^6.0.1
         version: link:../graphql-language-service
       graphql-language-service-server:
-        specifier: ^3.0.1
+        specifier: ^4.0.0
         version: link:../graphql-language-service-server
       yargs:
         specifier: ^18.2.0
@@ -1425,7 +1425,7 @@ importers:
         specifier: ^17.1.0
         version: 17.1.0
       graphql-language-service-server:
-        specifier: ^3.0.1
+        specifier: ^4.0.0
         version: link:../graphql-language-service-server
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2

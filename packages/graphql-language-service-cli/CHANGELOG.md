@@ -1,5 +1,16 @@
 # graphql-language-service-cli
 
+## 5.0.0
+
+### Major Changes
+
+- [#4827](https://github.com/graphql/graphiql/pull/4827) [`37dce7c`](https://github.com/graphql/graphiql/commit/37dce7c0de6a43c9c51ad02c70243074f29f0a0d) Thanks [@dependabot](https://github.com/apps/dependabot)! - Upgrade configuration loading to `graphql-config` 6. Run the language server and `graphql-lsp` CLI with Node.js 22.18.0 or newer. Both packages continue to support GraphQL 16 and 17.
+
+### Patch Changes
+
+- Updated dependencies [[`37dce7c`](https://github.com/graphql/graphiql/commit/37dce7c0de6a43c9c51ad02c70243074f29f0a0d), [`7ec5c16`](https://github.com/graphql/graphiql/commit/7ec5c16793f841c056f5c53ab9b7b097879b5183)]:
+  - graphql-language-service-server@4.0.0
+
 ## 4.0.1
 
 ### Patch Changes
