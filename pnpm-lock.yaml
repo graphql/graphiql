@@ -1357,8 +1357,8 @@ importers:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
       vscode-jsonrpc:
-        specifier: ^9.0.2
-        version: 9.0.3
+        specifier: ^10.0.2
+        version: 10.0.2
       vscode-languageserver:
         specifier: ^8.0.1
         version: 8.1.0
