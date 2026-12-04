@@ -71,7 +71,7 @@
     "zustand": "^5"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.4",
+    "@babel/core": "^7.29.6",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-vitest": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
