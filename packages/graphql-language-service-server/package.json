@@ -49,7 +49,7 @@
     "@astrojs/compiler": "^4.0.0",
     "@babel/parser": "^8.1.3",
     "@babel/types": "^8.1.3",
-    "@graphql-tools/code-file-loader": "8.1.43",
+    "@graphql-tools/code-file-loader": "9.1.3",
     "@graphql-tools/load": "^9.1.4",
     "cosmiconfig-toml-loader": "^1.0.0",
     "debounce-promise": "^3.1.2",
