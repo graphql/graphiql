@@ -506,11 +506,13 @@ describe('GraphiQL', () => {
       });
 
       await waitFor(() => {
-        // 797 / (1200 - 797) = 1.977667493796526
+        // CSSOM serialization can round the resize ratio.
         expect(
-          container.querySelector<HTMLDivElement>('.graphiql-plugin')!.style
-            .flexGrow,
-        ).toBe('1.977667493796526');
+          Number(
+            container.querySelector<HTMLDivElement>('.graphiql-plugin')!.style
+              .flexGrow,
+          ),
+        ).toBeCloseTo(797 / (1200 - 797), 5);
       });
 
       clientWidthSpy.mockRestore();
