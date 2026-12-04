@@ -70,7 +70,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "graphql": "^17.0.2",
     "lightningcss": "^1.29.3",
-    "monaco-editor": ">=0.56.0 <0.58.0",
+    "monaco-editor": ">=0.56.0 <0.59.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
@@ -78,7 +78,7 @@
     "vite-plugin-dts": "^5.1.2",
     "vitest-canvas-mock": "^1.2.0",
     "zustand": "^5",
-    "@rolldown/plugin-babel": "^0.3.0"
+    "@rolldown/plugin-babel": "^0.3.2"
   },
   "browser": {
     "//": "esm.sh polyfills `process`, we don't need it",

@@ -91,7 +91,7 @@
   "devDependencies": {
     "@types/capitalize": "2.0.2",
     "@types/node": "^24",
-    "@types/vscode": "1.146.0",
+    "@types/vscode": "1.63.2",
     "@types/ws": "8.18.2",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vscode/vsce": "^4.1.1",
@@ -110,7 +110,7 @@
     "node-fetch": "^3.3.2",
     "nullthrows": "1.1.1",
     "svelte": "^5.59.2",
-    "svelte2tsx": "^0.7.61",
+    "svelte2tsx": "^0.7.63",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "wonka": "^6.3.6",
     "ws": "8.23.1"
