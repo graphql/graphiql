@@ -66,7 +66,7 @@
     "svelte2tsx": "^0.7.63",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vscode-jsonrpc": "^10.0.2",
-    "vscode-languageserver": "^8.0.1",
+    "vscode-languageserver": "^11.0.2",
     "vscode-languageserver-types": "^3.18.6",
     "vscode-uri": "^3.0.2",
     "vue": "^3.5.46"
