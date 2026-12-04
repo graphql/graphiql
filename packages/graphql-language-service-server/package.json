@@ -52,7 +52,7 @@
     "debounce-promise": "^3.1.2",
     "dotenv": "10.0.0",
     "fast-glob": "^3.2.7",
-    "glob": "^14.0.3",
+    "glob": "^14.0.6",
     "graphql-config": "^5.1.8",
     "graphql-language-service": "^6.0.1",
     "lru-cache": "^11.5.4",

@@ -1327,7 +1327,7 @@ importers:
         specifier: ^3.2.7
         version: 3.3.3
       glob:
-        specifier: ^14.0.3
+        specifier: ^14.0.6
         version: 14.0.7
       graphql-config:
         specifier: ^5.1.8
