@@ -42,7 +42,7 @@
   "dependencies": {
     "graphql-language-service": "^6.0.1",
     "graphql-language-service-server": "^3.0.1",
-    "yargs": "^16.2.2"
+    "yargs": "^18.2.0"
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
