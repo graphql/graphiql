@@ -113,7 +113,10 @@ jobs:
     needs: release
     if: ${{ github.ref_name == 'main' && needs.release.outputs.vscode-published == 'true' }}
     runs-on: ubuntu-latest
-    permissions: {}
+    environment: vscode-marketplace
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -145,7 +148,5 @@ jobs:
 
       - name: Publish
         env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-          OVSX_PAT: ${{ secrets.OPEN_VSX_TOKEN }}
           PUBLISHED_PACKAGES: ${{ needs.release.outputs.published-packages }}
         run: node scripts/release-vscode.mts ${{ matrix.command }}
