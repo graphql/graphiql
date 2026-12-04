@@ -60,7 +60,7 @@
     "@babel/core": "^7.29.6",
     "@graphiql/toolkit": "^1.0.1",
     "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -78,7 +78,7 @@
     "vite-plugin-dts": "^5.1.2",
     "vitest-canvas-mock": "^1.2.0",
     "zustand": "^5",
-    "@rolldown/plugin-babel": "^0.3.0"
+    "@rolldown/plugin-babel": "^0.3.2"
   },
   "browser": {
     "//": "esm.sh polyfills `process`, we don't need it",
