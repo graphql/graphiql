@@ -79,7 +79,7 @@
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
-    "graphql": "^17.0.2",
+    "graphql": "^17.1.0",
     "monaco-editor": "0.58.0",
     "prettier": "3.10.1",
     "vite": "^8.4.0",

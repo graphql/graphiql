@@ -104,7 +104,7 @@
     "capitalize": "2.0.4",
     "cosmiconfig-toml-loader": "^1.0.0",
     "dotenv": "10.0.0",
-    "graphql": "^16.14.2",
+    "graphql": "^17.1.0",
     "graphql-config": "^5.1.8",
     "graphql-ws": "6.4.3",
     "node-fetch": "^3.3.2",

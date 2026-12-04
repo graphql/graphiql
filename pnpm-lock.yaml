@@ -102,7 +102,7 @@ importers:
         version: 4.0.0(patch_hash=3d6851659e615ef4e3f6d4363b1d3cf0042ff1536f83d11c92b872cb11caaec0)(encoding@0.1.13)
       msw:
         specifier: ^3.0.8
-        version: 3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       oxfmt:
         specifier: ^0.81.0
         version: 0.81.0(svelte@5.59.2)
@@ -129,7 +129,7 @@ importers:
         version: '@typescript/typescript6@6.0.2'
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       wgutils:
         specifier: ^2.3.1
         version: 2.3.1
@@ -159,8 +159,8 @@ importers:
         specifier: ^6.0.1
         version: link:../../packages/graphiql
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -251,11 +251,11 @@ importers:
         specifier: ^6.0.1
         version: link:../../packages/graphiql
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-ws:
         specifier: ^6
-        version: 6.4.3(graphql@17.0.2)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -321,8 +321,8 @@ importers:
         specifier: ^1.0.1
         version: link:../../packages/graphiql-toolkit
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       jsonc-parser:
         specifier: ^3
         version: 3.3.1
@@ -361,8 +361,8 @@ importers:
         specifier: ^1.0.1
         version: link:../../packages/graphiql-toolkit
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-language-service:
         specifier: ^6.0.1
         version: link:../../packages/graphql-language-service
@@ -392,8 +392,8 @@ importers:
   examples/monaco-graphql-webpack:
     dependencies:
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-language-service:
         specifier: ^6.0.1
         version: link:../../packages/graphql-language-service
@@ -480,11 +480,11 @@ importers:
   functions:
     dependencies:
       graphql:
-        specifier: ^16.14.2
-        version: 16.14.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-helix:
         specifier: ^1.13.0
-        version: 1.13.0(graphql@16.14.2)
+        version: 1.13.0(graphql@17.1.0)
 
   packages/cm6-graphql:
     dependencies:
@@ -526,8 +526,8 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -551,8 +551,8 @@ importers:
         specifier: ^5.65.3
         version: 5.65.21
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
 
   packages/graphiql:
     dependencies:
@@ -615,8 +615,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       lightningcss:
         specifier: ^1.29.3
         version: 1.33.0
@@ -657,11 +657,11 @@ importers:
         specifier: 6.0.1
         version: link:../graphiql
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.0.2)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -727,14 +727,14 @@ importers:
         specifier: ^5.2.1
         version: 5.3.0
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-helix:
         specifier: ^1.13.0
-        version: 1.13.0(graphql@17.0.2)
+        version: 1.13.0(graphql@17.1.0)
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.0.2)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
       ws:
         specifier: 8.23.1
         version: 8.23.1
@@ -743,7 +743,7 @@ importers:
     dependencies:
       graphiql-code-exporter:
         specifier: ^3.0.3
-        version: 3.0.3(codemirror@5.65.21)(graphql@17.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.0.3(codemirror@5.65.21)(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@graphiql/react':
         specifier: ^1.0.0
@@ -761,8 +761,8 @@ importers:
         specifier: ^6.3.0
         version: 6.3.0(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.4)(@babel/runtime@7.29.16)(rolldown@1.3.4)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -816,8 +816,8 @@ importers:
         specifier: ^6.3.0
         version: 6.3.0(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.4)(@babel/runtime@7.29.16)(rolldown@1.3.4)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -863,7 +863,7 @@ importers:
         version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/addon-vitest':
         specifier: ^10.6.9
-        version: 10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)
+        version: 10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)
       '@storybook/react-vite':
         specifier: ^10.6.9
         version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.66.0)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -895,8 +895,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       monaco-editor:
         specifier: '>=0.56.0 <0.59.0'
         version: 0.58.0
@@ -1015,7 +1015,7 @@ importers:
         version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/addon-vitest':
         specifier: ^10.6.9
-        version: 10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)
+        version: 10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)
       '@storybook/react-vite':
         specifier: ^10.6.9
         version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.66.0)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -1047,8 +1047,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1133,7 +1133,7 @@ importers:
         version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/addon-vitest':
         specifier: ^10.6.9
-        version: 10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)
+        version: 10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)
       '@storybook/react-vite':
         specifier: ^10.6.9
         version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.66.0)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -1163,7 +1163,7 @@ importers:
         version: 6.3.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.16)(@babel/runtime@7.29.16)(rolldown@1.3.4)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@vitest/browser-playwright':
         specifier: ^5.1.2
-        version: 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+        version: 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
       '@vitest/web-worker':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -1171,8 +1171,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
@@ -1217,11 +1217,11 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.0.2)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
       isomorphic-fetch:
         specifier: ^3.0.0
         version: 3.0.0(encoding@0.1.13)
@@ -1257,11 +1257,11 @@ importers:
         specifier: ^2.1.4
         version: 2.1.4
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-config:
         specifier: ^6.0.0
-        version: 6.0.0(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.0.2)
+        version: 6.0.0(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.1.0)
       lodash:
         specifier: ^4.18.1
         version: 4.18.1
@@ -1294,8 +1294,8 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
 
   packages/graphql-language-service-server:
     dependencies:
@@ -1310,10 +1310,10 @@ importers:
         version: 8.1.3
       '@graphql-tools/code-file-loader':
         specifier: 8.1.43
-        version: 8.1.43(graphql@17.0.2)
+        version: 8.1.43(graphql@17.1.0)
       '@graphql-tools/load':
         specifier: ^8.1.0
-        version: 8.1.21(graphql@17.0.2)
+        version: 8.1.21(graphql@17.1.0)
       cosmiconfig-toml-loader:
         specifier: ^1.0.0
         version: 1.0.0
@@ -1331,7 +1331,7 @@ importers:
         version: 15.0.0
       graphql-config:
         specifier: ^5.1.8
-        version: 5.1.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.0.2)
+        version: 5.1.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.1.0)
       graphql-language-service:
         specifier: ^6.0.1
         version: link:../graphql-language-service
@@ -1379,11 +1379,11 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       msw:
         specifier: ^3.0.8
-        version: 3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       vscode-languageserver-protocol:
         specifier: ^3.18.7
         version: 3.18.7
@@ -1401,8 +1401,8 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       graphql:
-        specifier: ^17.0.2
-        version: 17.0.2
+        specifier: ^17.1.0
+        version: 17.1.0
       monaco-editor:
         specifier: 0.58.0
         version: 0.58.0
@@ -1419,8 +1419,8 @@ importers:
   packages/vscode-graphql:
     dependencies:
       graphql:
-        specifier: ^16.14.2
-        version: 16.14.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-language-service-server:
         specifier: ^3.0.1
         version: link:../graphql-language-service-server
@@ -1454,10 +1454,10 @@ importers:
     dependencies:
       '@graphql-tools/code-file-loader':
         specifier: 8.1.43
-        version: 8.1.43(graphql@16.14.2)
+        version: 8.1.43(graphql@17.1.0)
       '@urql/core':
         specifier: ^6.0.1
-        version: 6.0.3(graphql@16.14.2)
+        version: 6.0.3(graphql@17.1.0)
       capitalize:
         specifier: 2.0.4
         version: 2.0.4
@@ -1468,14 +1468,14 @@ importers:
         specifier: 10.0.0
         version: 10.0.0
       graphql:
-        specifier: ^16.14.2
-        version: 16.14.2
+        specifier: ^17.1.0
+        version: 17.1.0
       graphql-config:
         specifier: ^5.1.8
-        version: 5.1.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@16.14.2)
+        version: 5.1.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.1.0)
       graphql-ws:
         specifier: 6.4.3
-        version: 6.4.3(graphql@16.14.2)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
       node-fetch:
         specifier: ^3.3.2
         version: 3.3.2
@@ -8314,13 +8314,9 @@ packages:
       ws:
         optional: true
 
-  graphql@16.14.2:
-    resolution: {integrity: sha512-Chq1s4CY7jmh8gO2qvLIJyfCDIN+EHLFW/9iShnp1z8FjBQMoodWP1kDC36VAMXXIvAjj4ARa7ntfAV2BrjsbA==}
-    engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
-
-  graphql@17.0.2:
-    resolution: {integrity: sha512-FRWbddMxfkjiB7z+aQDWIR+E34xo9I8c9mtK2RPv8PmMzKRvrdsreHL/Ui/TmwHJfhHChEtsFPyMHKI+xuarQQ==}
-    engines: {node: ^22.0.0 || ^24.0.0 || ^25.0.0 || >=26.0.0}
+  graphql@17.1.0:
+    resolution: {integrity: sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ==}
+    engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
 
   hard-rejection@2.1.0:
     resolution: {integrity: sha512-VIZB+ibDhx7ObhAe7OVtoEbuP4h/MuOTHJ+J8h/eBXotJYl0fBgR72xDFCKgIh22OJZIOVNxBMWuhAr10r8HdA==}
@@ -12040,9 +12036,9 @@ packages:
 
 snapshots:
 
-  '@0no-co/graphql.web@1.3.4(graphql@16.14.2)':
+  '@0no-co/graphql.web@1.3.4(graphql@17.1.0)':
     optionalDependencies:
-      graphql: 16.14.2
+      graphql: 17.1.0
 
   '@adobe/css-tools@4.5.0': {}
 
@@ -14079,87 +14075,50 @@ snapshots:
 
   '@graphql-hive/signal@2.1.0': {}
 
-  '@graphql-tools/batch-execute@10.3.0(graphql@16.14.2)':
+  '@graphql-tools/batch-execute@10.3.0(graphql@17.1.0)':
     dependencies:
       '@graphql-hive/signal': 2.1.0
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@whatwg-node/promise-helpers': 1.3.2
       dataloader: 2.2.3
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/batch-execute@10.3.0(graphql@17.0.2)':
+  '@graphql-tools/code-file-loader@8.1.43(graphql@17.1.0)':
     dependencies:
-      '@graphql-hive/signal': 2.1.0
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      '@whatwg-node/promise-helpers': 1.3.2
-      dataloader: 2.2.3
-      graphql: 17.0.2
-      tslib: 2.9.1
-
-  '@graphql-tools/code-file-loader@8.1.43(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/graphql-tag-pluck': 8.3.41(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/graphql-tag-pluck': 8.3.41(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       globby: 11.1.0
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
     transitivePeerDependencies:
       - supports-color
 
-  '@graphql-tools/code-file-loader@8.1.43(graphql@17.0.2)':
+  '@graphql-tools/delegate@12.3.1(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/graphql-tag-pluck': 8.3.41(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      globby: 11.1.0
-      graphql: 17.0.2
-      tslib: 2.9.1
-      unixify: 1.0.0
-    transitivePeerDependencies:
-      - supports-color
-
-  '@graphql-tools/delegate@12.3.1(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/batch-execute': 10.3.0(graphql@16.14.2)
-      '@graphql-tools/executor': 2.1.0(graphql@16.14.2)
-      '@graphql-tools/schema': 10.1.5(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/batch-execute': 10.3.0(graphql@17.1.0)
+      '@graphql-tools/executor': 2.1.0(graphql@17.1.0)
+      '@graphql-tools/schema': 10.1.5(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@whatwg-node/promise-helpers': 1.3.2
       dataloader: 2.2.3
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/delegate@12.3.1(graphql@17.0.2)':
-    dependencies:
-      '@graphql-tools/batch-execute': 10.3.0(graphql@17.0.2)
-      '@graphql-tools/executor': 2.1.0(graphql@17.0.2)
-      '@graphql-tools/schema': 10.1.5(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      '@whatwg-node/promise-helpers': 1.3.2
-      dataloader: 2.2.3
-      graphql: 17.0.2
-      tslib: 2.9.1
-
-  '@graphql-tools/executor-common@1.1.0(graphql@16.14.2)':
+  '@graphql-tools/executor-common@1.1.0(graphql@17.1.0)':
     dependencies:
       '@envelop/core': 5.6.1
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      graphql: 16.14.2
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      graphql: 17.1.0
 
-  '@graphql-tools/executor-common@1.1.0(graphql@17.0.2)':
+  '@graphql-tools/executor-graphql-ws@3.2.0(graphql@17.1.0)':
     dependencies:
-      '@envelop/core': 5.6.1
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      graphql: 17.0.2
-
-  '@graphql-tools/executor-graphql-ws@3.2.0(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/executor-common': 1.1.0(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/executor-common': 1.1.0(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@whatwg-node/disposablestack': 0.0.6
-      graphql: 16.14.2
-      graphql-ws: 6.4.3(graphql@16.14.2)(ws@8.23.1)
+      graphql: 17.1.0
+      graphql-ws: 6.4.3(graphql@17.1.0)(ws@8.23.1)
       isows: 1.0.7(ws@8.23.1)
       tslib: 2.9.1
       ws: 8.23.1
@@ -14169,57 +14128,26 @@ snapshots:
       - crossws
       - utf-8-validate
 
-  '@graphql-tools/executor-graphql-ws@3.2.0(graphql@17.0.2)':
-    dependencies:
-      '@graphql-tools/executor-common': 1.1.0(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      '@whatwg-node/disposablestack': 0.0.6
-      graphql: 17.0.2
-      graphql-ws: 6.4.3(graphql@17.0.2)(ws@8.23.1)
-      isows: 1.0.7(ws@8.23.1)
-      tslib: 2.9.1
-      ws: 8.23.1
-    transitivePeerDependencies:
-      - '@fastify/websocket'
-      - bufferutil
-      - crossws
-      - utf-8-validate
-
-  '@graphql-tools/executor-http@3.5.0(@types/node@24.19.4)(graphql@16.14.2)':
+  '@graphql-tools/executor-http@3.5.0(@types/node@24.19.4)(graphql@17.1.0)':
     dependencies:
       '@graphql-hive/signal': 2.1.0
-      '@graphql-tools/executor-common': 1.1.0(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/executor-common': 1.1.0(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.0.6
       '@whatwg-node/fetch': 0.10.13
       '@whatwg-node/promise-helpers': 1.3.2
-      graphql: 16.14.2
+      graphql: 17.1.0
       meros: 1.3.2(@types/node@24.19.4)
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphql-tools/executor-http@3.5.0(@types/node@24.19.4)(graphql@17.0.2)':
+  '@graphql-tools/executor-legacy-ws@1.1.39(graphql@17.1.0)':
     dependencies:
-      '@graphql-hive/signal': 2.1.0
-      '@graphql-tools/executor-common': 1.1.0(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      '@repeaterjs/repeater': 3.1.0
-      '@whatwg-node/disposablestack': 0.0.6
-      '@whatwg-node/fetch': 0.10.13
-      '@whatwg-node/promise-helpers': 1.3.2
-      graphql: 17.0.2
-      meros: 1.3.2(@types/node@24.19.4)
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - '@types/node'
-
-  '@graphql-tools/executor-legacy-ws@1.1.39(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@types/ws': 8.18.2
-      graphql: 16.14.2
+      graphql: 17.1.0
       isomorphic-ws: 5.0.0(ws@8.23.1)
       tslib: 2.9.1
       ws: 8.23.1
@@ -14227,11 +14155,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@graphql-tools/executor-legacy-ws@1.1.39(graphql@17.0.2)':
+  '@graphql-tools/executor-legacy-ws@2.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
       '@types/ws': 8.18.2
-      graphql: 17.0.2
+      graphql: 17.1.0
       isomorphic-ws: 5.0.0(ws@8.23.1)
       tslib: 2.9.1
       ws: 8.23.1
@@ -14239,215 +14167,136 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@graphql-tools/executor-legacy-ws@2.0.7(graphql@17.0.2)':
+  '@graphql-tools/executor@2.1.0(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      '@types/ws': 8.18.2
-      graphql: 17.0.2
-      isomorphic-ws: 5.0.0(ws@8.23.1)
-      tslib: 2.9.1
-      ws: 8.23.1
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
-
-  '@graphql-tools/executor@2.1.0(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.14.2)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.1.0
       '@whatwg-node/promise-helpers': 2.0.1
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/executor@2.1.0(graphql@17.0.2)':
+  '@graphql-tools/graphql-file-loader@8.1.24(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
-      '@repeaterjs/repeater': 3.1.0
-      '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/promise-helpers': 2.0.1
-      graphql: 17.0.2
-      tslib: 2.9.1
-
-  '@graphql-tools/graphql-file-loader@8.1.24(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/import': 7.2.4(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/import': 7.2.4(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       globby: 11.1.0
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/graphql-file-loader@8.1.24(graphql@17.0.2)':
+  '@graphql-tools/graphql-file-loader@9.1.0(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/import': 7.2.4(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      globby: 11.1.0
-      graphql: 17.0.2
+      '@graphql-tools/import': 8.0.7(graphql@17.1.0)
+      '@graphql-tools/load-files': 8.0.7(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/graphql-file-loader@9.1.0(graphql@17.0.2)':
-    dependencies:
-      '@graphql-tools/import': 8.0.7(graphql@17.0.2)
-      '@graphql-tools/load-files': 8.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      graphql: 17.0.2
-      tslib: 2.9.1
-      unixify: 1.0.0
-
-  '@graphql-tools/graphql-tag-pluck@8.3.41(graphql@16.14.2)':
+  '@graphql-tools/graphql-tag-pluck@8.3.41(graphql@17.1.0)':
     dependencies:
       '@babel/core': 7.29.16
       '@babel/parser': 7.29.15
       '@babel/traverse': 7.29.16
       '@babel/types': 7.29.15
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      graphql: 16.14.2
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
-  '@graphql-tools/graphql-tag-pluck@8.3.41(graphql@17.0.2)':
+  '@graphql-tools/import@7.2.4(graphql@17.1.0)':
     dependencies:
-      '@babel/core': 7.29.16
-      '@babel/parser': 7.29.15
-      '@babel/traverse': 7.29.16
-      '@babel/types': 7.29.15
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      graphql: 17.0.2
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
-
-  '@graphql-tools/import@7.2.4(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      graphql: 16.14.2
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      graphql: 17.1.0
       resolve-from: 5.0.0
       tslib: 2.9.1
 
-  '@graphql-tools/import@7.2.4(graphql@17.0.2)':
+  '@graphql-tools/import@8.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      graphql: 17.0.2
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      graphql: 17.1.0
       resolve-from: 5.0.0
       tslib: 2.9.1
 
-  '@graphql-tools/import@8.0.7(graphql@17.0.2)':
+  '@graphql-tools/json-file-loader@8.0.38(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      graphql: 17.0.2
-      resolve-from: 5.0.0
-      tslib: 2.9.1
-
-  '@graphql-tools/json-file-loader@8.0.38(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       globby: 11.1.0
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/json-file-loader@8.0.38(graphql@17.0.2)':
+  '@graphql-tools/json-file-loader@9.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      globby: 11.1.0
-      graphql: 17.0.2
+      '@graphql-tools/load-files': 8.0.7(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/json-file-loader@9.0.7(graphql@17.0.2)':
+  '@graphql-tools/load-files@8.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/load-files': 8.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      graphql: 17.0.2
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
 
-  '@graphql-tools/load-files@8.0.7(graphql@17.0.2)':
+  '@graphql-tools/load@8.1.21(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      graphql: 17.0.2
-      tslib: 2.9.1
-      unixify: 1.0.0
-
-  '@graphql-tools/load@8.1.21(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/schema': 10.1.5(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      graphql: 16.14.2
+      '@graphql-tools/schema': 10.1.5(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      graphql: 17.1.0
       p-limit: 3.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/load@8.1.21(graphql@17.0.2)':
+  '@graphql-tools/load@9.1.0(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/schema': 10.1.5(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      graphql: 17.0.2
+      '@graphql-tools/schema': 11.0.7(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      graphql: 17.1.0
       p-limit: 3.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/load@9.1.0(graphql@17.0.2)':
+  '@graphql-tools/merge@10.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/schema': 11.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      graphql: 17.0.2
-      p-limit: 3.1.0
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/merge@10.0.7(graphql@17.0.2)':
+  '@graphql-tools/merge@9.2.8(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      graphql: 17.0.2
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/merge@9.2.8(graphql@16.14.2)':
+  '@graphql-tools/schema@10.1.5(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      graphql: 16.14.2
+      '@graphql-tools/merge': 9.2.8(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/merge@9.2.8(graphql@17.0.2)':
+  '@graphql-tools/schema@11.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      graphql: 17.0.2
+      '@graphql-tools/merge': 10.0.7(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/schema@10.1.5(graphql@16.14.2)':
+  '@graphql-tools/url-loader@10.0.7(@types/node@24.19.4)(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/merge': 9.2.8(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      graphql: 16.14.2
-      tslib: 2.9.1
-
-  '@graphql-tools/schema@10.1.5(graphql@17.0.2)':
-    dependencies:
-      '@graphql-tools/merge': 9.2.8(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      graphql: 17.0.2
-      tslib: 2.9.1
-
-  '@graphql-tools/schema@11.0.7(graphql@17.0.2)':
-    dependencies:
-      '@graphql-tools/merge': 10.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      graphql: 17.0.2
-      tslib: 2.9.1
-
-  '@graphql-tools/url-loader@10.0.7(@types/node@24.19.4)(graphql@17.0.2)':
-    dependencies:
-      '@graphql-tools/executor-graphql-ws': 3.2.0(graphql@17.0.2)
-      '@graphql-tools/executor-http': 3.5.0(@types/node@24.19.4)(graphql@17.0.2)
-      '@graphql-tools/executor-legacy-ws': 2.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      '@graphql-tools/wrap': 11.2.3(graphql@17.0.2)
+      '@graphql-tools/executor-graphql-ws': 3.2.0(graphql@17.1.0)
+      '@graphql-tools/executor-http': 3.5.0(@types/node@24.19.4)(graphql@17.1.0)
+      '@graphql-tools/executor-legacy-ws': 2.0.7(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      '@graphql-tools/wrap': 11.2.3(graphql@17.1.0)
       '@types/ws': 8.18.2
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.1
-      graphql: 17.0.2
+      graphql: 17.1.0
       isomorphic-ws: 5.0.0(ws@8.23.1)
       sync-fetch: 0.7.1
       tslib: 2.9.1
@@ -14459,17 +14308,17 @@ snapshots:
       - crossws
       - utf-8-validate
 
-  '@graphql-tools/url-loader@9.1.14(@types/node@24.19.4)(graphql@16.14.2)':
+  '@graphql-tools/url-loader@9.1.14(@types/node@24.19.4)(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/executor-graphql-ws': 3.2.0(graphql@16.14.2)
-      '@graphql-tools/executor-http': 3.5.0(@types/node@24.19.4)(graphql@16.14.2)
-      '@graphql-tools/executor-legacy-ws': 1.1.39(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
-      '@graphql-tools/wrap': 11.2.3(graphql@16.14.2)
+      '@graphql-tools/executor-graphql-ws': 3.2.0(graphql@17.1.0)
+      '@graphql-tools/executor-http': 3.5.0(@types/node@24.19.4)(graphql@17.1.0)
+      '@graphql-tools/executor-legacy-ws': 1.1.39(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
+      '@graphql-tools/wrap': 11.2.3(graphql@17.1.0)
       '@types/ws': 8.18.2
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.1
-      graphql: 16.14.2
+      graphql: 17.1.0
       isomorphic-ws: 5.0.0(ws@8.23.1)
       sync-fetch: 0.7.1
       tslib: 2.9.1
@@ -14481,76 +14330,33 @@ snapshots:
       - crossws
       - utf-8-validate
 
-  '@graphql-tools/url-loader@9.1.14(@types/node@24.19.4)(graphql@17.0.2)':
+  '@graphql-tools/utils@12.1.0(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/executor-graphql-ws': 3.2.0(graphql@17.0.2)
-      '@graphql-tools/executor-http': 3.5.0(@types/node@24.19.4)(graphql@17.0.2)
-      '@graphql-tools/executor-legacy-ws': 1.1.39(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      '@graphql-tools/wrap': 11.2.3(graphql@17.0.2)
-      '@types/ws': 8.18.2
-      '@whatwg-node/fetch': 0.12.1
-      '@whatwg-node/promise-helpers': 2.0.1
-      graphql: 17.0.2
-      isomorphic-ws: 5.0.0(ws@8.23.1)
-      sync-fetch: 0.7.1
-      tslib: 2.9.1
-      ws: 8.23.1
-    transitivePeerDependencies:
-      - '@fastify/websocket'
-      - '@types/node'
-      - bufferutil
-      - crossws
-      - utf-8-validate
-
-  '@graphql-tools/utils@12.1.0(graphql@16.14.2)':
-    dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@16.14.2)
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@whatwg-node/promise-helpers': 2.0.1
       cross-inspect: 1.0.1
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/utils@12.1.0(graphql@17.0.2)':
+  '@graphql-tools/utils@13.2.0(graphql@17.1.0)':
     dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@whatwg-node/promise-helpers': 2.0.1
-      cross-inspect: 1.0.1
-      graphql: 17.0.2
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/utils@13.2.0(graphql@17.0.2)':
+  '@graphql-tools/wrap@11.2.3(graphql@17.1.0)':
     dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
-      '@whatwg-node/promise-helpers': 2.0.1
-      graphql: 17.0.2
-      tslib: 2.9.1
-
-  '@graphql-tools/wrap@11.2.3(graphql@16.14.2)':
-    dependencies:
-      '@graphql-tools/delegate': 12.3.1(graphql@16.14.2)
-      '@graphql-tools/schema': 10.1.5(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/delegate': 12.3.1(graphql@17.1.0)
+      '@graphql-tools/schema': 10.1.5(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@whatwg-node/promise-helpers': 1.3.2
-      graphql: 16.14.2
+      graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-tools/wrap@11.2.3(graphql@17.0.2)':
+  '@graphql-typed-document-node/core@3.2.0(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/delegate': 12.3.1(graphql@17.0.2)
-      '@graphql-tools/schema': 10.1.5(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
-      '@whatwg-node/promise-helpers': 1.3.2
-      graphql: 17.0.2
-      tslib: 2.9.1
-
-  '@graphql-typed-document-node/core@3.2.0(graphql@16.14.2)':
-    dependencies:
-      graphql: 16.14.2
-
-  '@graphql-typed-document-node/core@3.2.0(graphql@17.0.2)':
-    dependencies:
-      graphql: 17.0.2
+      graphql: 17.1.0
 
   '@hapi/address@5.1.1':
     dependencies:
@@ -16364,15 +16170,15 @@ snapshots:
       axe-core: 4.14.1
       storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
 
-  '@storybook/addon-vitest@10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)':
+  '@storybook/addon-vitest@10.6.9(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vitest@5.1.2)':
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
       storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
     optionalDependencies:
-      '@vitest/browser': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
-      '@vitest/browser-playwright': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
-      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@vitest/browser': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/browser-playwright': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
       - react
 
@@ -16562,7 +16368,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -16899,9 +16705,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@urql/core@6.0.3(graphql@16.14.2)':
+  '@urql/core@6.0.3(graphql@17.1.0)':
     dependencies:
-      '@0no-co/graphql.web': 1.3.4(graphql@16.14.2)
+      '@0no-co/graphql.web': 1.3.4(graphql@17.1.0)
       wonka: 6.3.6
     transitivePeerDependencies:
       - graphql
@@ -16922,30 +16728,30 @@ snapshots:
       '@rolldown/plugin-babel': 0.3.2(@babel/core@8.1.4)(@babel/runtime@7.29.16)(rolldown@1.3.4)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       babel-plugin-react-compiler: 1.0.0
 
-  '@vitest/browser-playwright@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)':
+  '@vitest/browser-playwright@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
-      '@vitest/browser': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
-      '@vitest/mocker': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@vitest/browser': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       playwright: 1.65.1
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)':
+  '@vitest/browser@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@blazediff/core': 1.10.0
-      '@vitest/mocker': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@vitest/ui': 5.1.2(vitest@5.1.2)
       '@vitest/utils': 5.1.2
       magic-string: 1.4.5
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
@@ -16961,14 +16767,14 @@ snapshots:
       chai: 5.3.3
       tinyrainbow: 2.0.0
 
-  '@vitest/mocker@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      msw: 3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      msw: 3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       vite: 8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
   '@vitest/pretty-format@3.2.4':
@@ -16993,7 +16799,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
   '@vitest/utils@3.2.4':
     dependencies:
@@ -17010,7 +16816,7 @@ snapshots:
   '@vitest/web-worker@5.1.2(vitest@5.1.2)':
     dependencies:
       obug: 3.0.0
-      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
   '@volar/language-core@2.4.30':
     dependencies:
@@ -19269,24 +19075,24 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  graphiql-code-exporter@3.0.3(codemirror@5.65.21)(graphql@17.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  graphiql-code-exporter@3.0.3(codemirror@5.65.21)(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       codemirror: 5.65.21
       copy-to-clipboard: 3.3.3
-      graphql: 17.0.2
+      graphql: 17.1.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  graphql-config@5.1.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@16.14.2):
+  graphql-config@5.1.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.1.0):
     dependencies:
-      '@graphql-tools/graphql-file-loader': 8.1.24(graphql@16.14.2)
-      '@graphql-tools/json-file-loader': 8.0.38(graphql@16.14.2)
-      '@graphql-tools/load': 8.1.21(graphql@16.14.2)
-      '@graphql-tools/merge': 9.2.8(graphql@16.14.2)
-      '@graphql-tools/url-loader': 9.1.14(@types/node@24.19.4)(graphql@16.14.2)
-      '@graphql-tools/utils': 12.1.0(graphql@16.14.2)
+      '@graphql-tools/graphql-file-loader': 8.1.24(graphql@17.1.0)
+      '@graphql-tools/json-file-loader': 8.0.38(graphql@17.1.0)
+      '@graphql-tools/load': 8.1.21(graphql@17.1.0)
+      '@graphql-tools/merge': 9.2.8(graphql@17.1.0)
+      '@graphql-tools/url-loader': 9.1.14(@types/node@24.19.4)(graphql@17.1.0)
+      '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       cosmiconfig: 8.3.6(@typescript/typescript6@6.0.2)
-      graphql: 16.14.2
+      graphql: 17.1.0
       jiti: 2.7.0
       minimatch: 10.2.6
       string-env-interpolation: 1.0.1
@@ -19301,16 +19107,16 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  graphql-config@5.1.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.0.2):
+  graphql-config@6.0.0(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.1.0):
     dependencies:
-      '@graphql-tools/graphql-file-loader': 8.1.24(graphql@17.0.2)
-      '@graphql-tools/json-file-loader': 8.0.38(graphql@17.0.2)
-      '@graphql-tools/load': 8.1.21(graphql@17.0.2)
-      '@graphql-tools/merge': 9.2.8(graphql@17.0.2)
-      '@graphql-tools/url-loader': 9.1.14(@types/node@24.19.4)(graphql@17.0.2)
-      '@graphql-tools/utils': 12.1.0(graphql@17.0.2)
+      '@graphql-tools/graphql-file-loader': 9.1.0(graphql@17.1.0)
+      '@graphql-tools/json-file-loader': 9.0.7(graphql@17.1.0)
+      '@graphql-tools/load': 9.1.0(graphql@17.1.0)
+      '@graphql-tools/merge': 10.0.7(graphql@17.1.0)
+      '@graphql-tools/url-loader': 10.0.7(@types/node@24.19.4)(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
       cosmiconfig: 8.3.6(@typescript/typescript6@6.0.2)
-      graphql: 17.0.2
+      graphql: 17.1.0
       jiti: 2.7.0
       minimatch: 10.2.6
       string-env-interpolation: 1.0.1
@@ -19325,53 +19131,17 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  graphql-config@6.0.0(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.0.2):
+  graphql-helix@1.13.0(graphql@17.1.0):
     dependencies:
-      '@graphql-tools/graphql-file-loader': 9.1.0(graphql@17.0.2)
-      '@graphql-tools/json-file-loader': 9.0.7(graphql@17.0.2)
-      '@graphql-tools/load': 9.1.0(graphql@17.0.2)
-      '@graphql-tools/merge': 10.0.7(graphql@17.0.2)
-      '@graphql-tools/url-loader': 10.0.7(@types/node@24.19.4)(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
-      cosmiconfig: 8.3.6(@typescript/typescript6@6.0.2)
-      graphql: 17.0.2
-      jiti: 2.7.0
-      minimatch: 10.2.6
-      string-env-interpolation: 1.0.1
-      tslib: 2.9.1
-    optionalDependencies:
-      cosmiconfig-toml-loader: 1.0.0
-    transitivePeerDependencies:
-      - '@fastify/websocket'
-      - '@types/node'
-      - bufferutil
-      - crossws
-      - typescript
-      - utf-8-validate
+      graphql: 17.1.0
 
-  graphql-helix@1.13.0(graphql@16.14.2):
+  graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1):
     dependencies:
-      graphql: 16.14.2
-
-  graphql-helix@1.13.0(graphql@17.0.2):
-    dependencies:
-      graphql: 17.0.2
-
-  graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1):
-    dependencies:
-      graphql: 16.14.2
+      graphql: 17.1.0
     optionalDependencies:
       ws: 8.23.1
 
-  graphql-ws@6.4.3(graphql@17.0.2)(ws@8.23.1):
-    dependencies:
-      graphql: 17.0.2
-    optionalDependencies:
-      ws: 8.23.1
-
-  graphql@16.14.2: {}
-
-  graphql@17.0.2: {}
+  graphql@17.1.0: {}
 
   hard-rejection@2.1.0: {}
 
@@ -20777,7 +20547,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
+  msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@inquirer/confirm': 6.4.1(@types/node@24.19.4)
       '@msw/url': 0.1.3
@@ -20792,7 +20562,7 @@ snapshots:
       until-async: 3.0.3
       yargs: 18.2.0
     optionalDependencies:
-      graphql: 17.0.2
+      graphql: 17.1.0
       typescript: '@typescript/typescript6@6.0.2'
       vite: 8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -22966,12 +22736,12 @@ snapshots:
     dependencies:
       cssfontparser: 1.2.1
       moo-color: 1.0.3
-      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
-  vitest@5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@24.19.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -22986,7 +22756,7 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 24.19.4
-      '@vitest/browser-playwright': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/browser-playwright': 5.1.2(msw@3.0.8(@types/node@24.19.4)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.1)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
       '@vitest/ui': 5.1.2(vitest@5.1.2)
       jsdom: 31.0.1(@noble/hashes@1.8.0)
     transitivePeerDependencies:

@@ -2,7 +2,7 @@
   "name": "netlify-function",
   "private": true,
   "dependencies": {
-    "graphql": "^16.14.2",
+    "graphql": "^17.1.0",
     "graphql-helix": "^1.13.0"
   }
 }
