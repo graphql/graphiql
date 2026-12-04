@@ -87,7 +87,7 @@
   },
   "peerDependencies": {
     "graphql": "^16.11.0 || ^17.0.0",
-    "monaco-editor": ">=0.56.0 <0.58.0",
+    "monaco-editor": ">=0.56.0 <0.59.0",
     "prettier": "^2.8.0 || ^3.0.0"
   }
 }
