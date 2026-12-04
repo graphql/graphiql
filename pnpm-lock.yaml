@@ -1363,8 +1363,8 @@ importers:
         specifier: ^10.0.2
         version: 10.0.2
       vscode-languageserver:
-        specifier: ^8.0.1
-        version: 8.1.0
+        specifier: ^11.0.2
+        version: 11.0.2
       vscode-languageserver-types:
         specifier: 3.18.5
         version: 3.18.5
@@ -3345,12 +3345,6 @@ packages:
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
 
-  '@graphql-tools/load-files@8.0.7':
-    resolution: {integrity: sha512-+9Qz6tj644B1Xf37ckqlgliPf+m1ZEZpW2woORzwXjkvCIP05y8mvaArLZTVVRXcLZCVs2CXsLT7z9V30N+VZQ==}
-    engines: {node: '>=22.18.0'}
-    peerDependencies:
-      graphql: ^16.0.0 || ^17.0.0
-
   '@graphql-tools/load@9.1.4':
     resolution: {integrity: sha512-mqZIIEJ+4de6ayhPmmQOTkKn+QLFgq/48puGobc8ZIfPDo/dLfhZxdOlfQkKttu1cuxMcW1n88/RHEmQTbUCow==}
     engines: {node: '>=22.18.0'}
@@ -3359,12 +3353,6 @@ packages:
 
   '@graphql-tools/merge@10.0.10':
     resolution: {integrity: sha512-xtdL8VCbZGbnn2WsYFitkWi1xrnbVpCysovjaUCnZhR3j8pCiQ1KCMdDn8z9lOk+dzCJZpPlAvHr2kICvJ661Q==}
-    engines: {node: '>=22.18.0'}
-    peerDependencies:
-      graphql: ^16.0.0 || ^17.0.0
-
-  '@graphql-tools/merge@10.0.7':
-    resolution: {integrity: sha512-Xnf0rvHPI1EPFs4cVTlcfZzQ1kgo8XtaHIlF3mfRPTaeLBo1/9HQeofkOIqFYDFogUXk08fTKZCe+/hdX6J+GA==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
@@ -3398,12 +3386,6 @@ packages:
     engines: {node: '>=16.0.0'}
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
-
-  '@graphql-tools/utils@13.2.0':
-    resolution: {integrity: sha512-s3+6E/Zve4Okj7+60HpMBoVDmMBzuskX1u9C1/kNi86V3Aez1Eh1LP0crh929kzhb1YcyZYyVWGuKyfztuF5qA==}
-    engines: {node: '>=22.18.0'}
-    peerDependencies:
-      graphql: ^16.0.0 || ^17.0.0
 
   '@graphql-tools/utils@13.2.3':
     resolution: {integrity: sha512-QVM62avswur/KjQufsP2XMHw0JxIP60HK0vYOt9XMNzmhyO+QCwuutolivh5LE847blodInrfpIiwkVE4/tigw==}
@@ -6499,10 +6481,6 @@ packages:
   '@whatwg-node/promise-helpers@1.3.2':
     resolution: {integrity: sha512-Nst5JdK47VIl9UcGwtv2Rcgyn5lWtZ0/mhRQ4G8NN2isxpq2TO30iqHzmwoJycjWuyUfg3GFXqP/gFHXeV57IA==}
     engines: {node: '>=16.0.0'}
-
-  '@whatwg-node/promise-helpers@2.0.1':
-    resolution: {integrity: sha512-ziVgm01A9irPLVBaUFei64qp771BrDXldbv5pY6kgFgNtA+7zq8ux6nj/6w8bELGH/+Ttnc76ox04HIjU8nqvg==}
-    engines: {node: '>=22.15.0'}
 
   '@whatwg-node/promise-helpers@2.0.2':
     resolution: {integrity: sha512-RKVGTBAuYfObHxUFjlTFmlDndmuXBxkN56yj3z6EQpNpT55R/xaMhTi4+9yXZ5UoDXbKLAsZHCP8ycoWHM/Vdg==}
@@ -11594,10 +11572,6 @@ packages:
     resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
     engines: {node: '>=14.17.0'}
 
-  vscode-jsonrpc@8.1.0:
-    resolution: {integrity: sha512-6TDy/abTQk+zDGYazgbIPc+4JoXdwC8NHU9Pbn4UJP1fehUyZmM4RHp5IthX7A6L5KS30PRui+j+tbbMMMafdw==}
-    engines: {node: '>=14.0.0'}
-
   vscode-jsonrpc@9.0.3:
     resolution: {integrity: sha512-qETYf9PCl1lVfwR+oBmMfc4vP2nqLNA35ABxorw3j06+xlKRgDVxbLgKm4Y/xPL0YWdeDjLoI4ImICIT3nB0zQ==}
     engines: {node: '>=14.0.0'}
@@ -11605,9 +11579,6 @@ packages:
   vscode-languageclient@10.1.2:
     resolution: {integrity: sha512-cOv5SMvtAhfVeo5m2r9L2rVHAD0J5CFOsmvH1WgNmPaI61VYjJNc3XUDLOKeFSDtWoAXIEoK6KetuBEL/3hErg==}
     engines: {vscode: ^1.91.0}
-
-  vscode-languageserver-protocol@3.17.3:
-    resolution: {integrity: sha512-924/h0AqsMtA5yK22GgMtCYiMdCOtWTSGgUOkgEDX+wk2b0x4sAfLiO4NxBxqbiVtz7K7/1/RgVrVI0NClZwqA==}
 
   vscode-languageserver-protocol@3.18.4:
     resolution: {integrity: sha512-CCXbyr99dafRJzJH/0Ryk7ly5T8XPmSR0//OuF2w4m+9JiOin7zcAT5iET8GRE7Z9taFBejb3GbM0a0mbjdbrg==}
@@ -11624,8 +11595,8 @@ packages:
   vscode-languageserver-types@3.18.5:
     resolution: {integrity: sha512-kPd6+JQNz3HMJvjKlqUxERSlZHAntl/aGpsk7ImwIh0ewDKDcjgAEyVSYciPiOJD3ftbK9IrfiqUeTZLSbCizw==}
 
-  vscode-languageserver@8.1.0:
-    resolution: {integrity: sha512-eUt8f1z2N2IEUDBsKaNapkz7jl5QpskN2Y0G01T/ItMxBxw1fJwvtySGB9QMecatne8jFIWJGWI61dWjyTLQsw==}
+  vscode-languageserver@11.0.2:
+    resolution: {integrity: sha512-H9kpIzliLfhF+zWpixEQErHqcLzu2dC4iWL4Wdvls0WVWRfsEABntsAInZvJ8eikmftjIeQiASWgR9Gt/2eGuQ==}
     hasBin: true
 
   vscode-oniguruma@2.0.1:
@@ -14146,7 +14117,7 @@ snapshots:
 
   '@graphql-tools/executor-legacy-ws@2.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       '@types/ws': 8.18.2
       graphql: 17.1.0
       isomorphic-ws: 5.0.0(ws@8.23.1)
@@ -14162,15 +14133,15 @@ snapshots:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.1.0
       tslib: 2.9.1
 
   '@graphql-tools/graphql-file-loader@9.1.0(graphql@17.1.0)':
     dependencies:
       '@graphql-tools/import': 8.0.7(graphql@17.1.0)
-      '@graphql-tools/load-files': 8.0.7(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      '@graphql-tools/load-files': 8.0.10(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
@@ -14187,15 +14158,15 @@ snapshots:
 
   '@graphql-tools/import@8.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       graphql: 17.1.0
       resolve-from: 5.0.0
       tslib: 2.9.1
 
   '@graphql-tools/json-file-loader@9.0.7(graphql@17.1.0)':
     dependencies:
-      '@graphql-tools/load-files': 8.0.7(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      '@graphql-tools/load-files': 8.0.10(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
@@ -14203,13 +14174,6 @@ snapshots:
   '@graphql-tools/load-files@8.0.10(graphql@17.1.0)':
     dependencies:
       '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
-      graphql: 17.1.0
-      tslib: 2.9.1
-      unixify: 1.0.0
-
-  '@graphql-tools/load-files@8.0.7(graphql@17.1.0)':
-    dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
       graphql: 17.1.0
       tslib: 2.9.1
       unixify: 1.0.0
@@ -14224,12 +14188,6 @@ snapshots:
   '@graphql-tools/merge@10.0.10(graphql@17.1.0)':
     dependencies:
       '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
-      graphql: 17.1.0
-      tslib: 2.9.1
-
-  '@graphql-tools/merge@10.0.7(graphql@17.1.0)':
-    dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
       graphql: 17.1.0
       tslib: 2.9.1
 
@@ -14258,11 +14216,11 @@ snapshots:
       '@graphql-tools/executor-graphql-ws': 3.2.0(graphql@17.1.0)
       '@graphql-tools/executor-http': 3.5.0(@types/node@24.19.4)(graphql@17.1.0)
       '@graphql-tools/executor-legacy-ws': 2.0.7(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       '@graphql-tools/wrap': 11.2.3(graphql@17.1.0)
       '@types/ws': 8.18.2
       '@whatwg-node/fetch': 0.12.1
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.1.0
       isomorphic-ws: 5.0.0(ws@8.23.1)
       sync-fetch: 0.7.1
@@ -14278,15 +14236,8 @@ snapshots:
   '@graphql-tools/utils@12.1.0(graphql@17.1.0)':
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       cross-inspect: 1.0.1
-      graphql: 17.1.0
-      tslib: 2.9.1
-
-  '@graphql-tools/utils@13.2.0(graphql@17.1.0)':
-    dependencies:
-      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
-      '@whatwg-node/promise-helpers': 2.0.1
       graphql: 17.1.0
       tslib: 2.9.1
 
@@ -17013,7 +16964,7 @@ snapshots:
 
   '@whatwg-node/disposablestack@0.1.0':
     dependencies:
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       tslib: 2.9.1
 
   '@whatwg-node/fetch@0.10.13':
@@ -17037,14 +16988,10 @@ snapshots:
     dependencies:
       '@fastify/busboy': 3.2.4
       '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       tslib: 2.9.1
 
   '@whatwg-node/promise-helpers@1.3.2':
-    dependencies:
-      tslib: 2.9.1
-
-  '@whatwg-node/promise-helpers@2.0.1':
     dependencies:
       tslib: 2.9.1
 
@@ -19039,9 +18986,9 @@ snapshots:
       '@graphql-tools/graphql-file-loader': 9.1.0(graphql@17.1.0)
       '@graphql-tools/json-file-loader': 9.0.7(graphql@17.1.0)
       '@graphql-tools/load': 9.1.4(graphql@17.1.0)
-      '@graphql-tools/merge': 10.0.7(graphql@17.1.0)
+      '@graphql-tools/merge': 10.0.10(graphql@17.1.0)
       '@graphql-tools/url-loader': 10.0.7(@types/node@24.19.4)(graphql@17.1.0)
-      '@graphql-tools/utils': 13.2.0(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       cosmiconfig: 8.3.6(@typescript/typescript6@6.0.2)
       graphql: 17.1.0
       jiti: 2.7.0
@@ -22729,8 +22676,6 @@ snapshots:
 
   vscode-jsonrpc@10.0.2: {}
 
-  vscode-jsonrpc@8.1.0: {}
-
   vscode-jsonrpc@9.0.3: {}
 
   vscode-languageclient@10.1.2:
@@ -22739,11 +22684,6 @@ snapshots:
       semver: 7.8.6
       vscode-languageserver-protocol: 3.18.4
       vscode-languageserver-textdocument: 1.0.15
-
-  vscode-languageserver-protocol@3.17.3:
-    dependencies:
-      vscode-jsonrpc: 8.1.0
-      vscode-languageserver-types: 3.18.5
 
   vscode-languageserver-protocol@3.18.4:
     dependencies:
@@ -22761,9 +22701,9 @@ snapshots:
 
   vscode-languageserver-types@3.18.5: {}
 
-  vscode-languageserver@8.1.0:
+  vscode-languageserver@11.0.2:
     dependencies:
-      vscode-languageserver-protocol: 3.17.3
+      vscode-languageserver-protocol: 3.18.7
 
   vscode-oniguruma@2.0.1: {}
 
