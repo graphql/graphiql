@@ -1312,8 +1312,8 @@ importers:
         specifier: 8.1.43
         version: 8.1.43(graphql@17.0.2)
       '@graphql-tools/load':
-        specifier: ^8.1.0
-        version: 8.1.21(graphql@17.0.2)
+        specifier: ^9.1.4
+        version: 9.1.4(graphql@17.0.2)
       cosmiconfig-toml-loader:
         specifier: ^1.0.0
         version: 1.0.0
@@ -3378,6 +3378,18 @@ packages:
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
 
+  '@graphql-tools/load@9.1.4':
+    resolution: {integrity: sha512-mqZIIEJ+4de6ayhPmmQOTkKn+QLFgq/48puGobc8ZIfPDo/dLfhZxdOlfQkKttu1cuxMcW1n88/RHEmQTbUCow==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+
+  '@graphql-tools/merge@10.0.10':
+    resolution: {integrity: sha512-xtdL8VCbZGbnn2WsYFitkWi1xrnbVpCysovjaUCnZhR3j8pCiQ1KCMdDn8z9lOk+dzCJZpPlAvHr2kICvJ661Q==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+
   '@graphql-tools/merge@10.0.7':
     resolution: {integrity: sha512-Xnf0rvHPI1EPFs4cVTlcfZzQ1kgo8XtaHIlF3mfRPTaeLBo1/9HQeofkOIqFYDFogUXk08fTKZCe+/hdX6J+GA==}
     engines: {node: '>=22.18.0'}
@@ -3396,8 +3408,8 @@ packages:
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  '@graphql-tools/schema@11.0.7':
-    resolution: {integrity: sha512-YYi+ODhGjsL2J1ATsf8dquhH7OBdtdS/xqs6TKSweIhcsOTqSOxbwJXi5tIP9djruf35YqPMFnkgSSPyv2QokA==}
+  '@graphql-tools/schema@11.0.10':
+    resolution: {integrity: sha512-6jzkaird7rhFR9KDjUXFtGOuAGfOfcFdINCSp5X5AnodImEnC3CYj0+YauYBGmo6jW93lCuIxCKy8jDqzH/drg==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
@@ -3422,6 +3434,12 @@ packages:
 
   '@graphql-tools/utils@13.2.0':
     resolution: {integrity: sha512-s3+6E/Zve4Okj7+60HpMBoVDmMBzuskX1u9C1/kNi86V3Aez1Eh1LP0crh929kzhb1YcyZYyVWGuKyfztuF5qA==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+
+  '@graphql-tools/utils@13.2.3':
+    resolution: {integrity: sha512-QVM62avswur/KjQufsP2XMHw0JxIP60HK0vYOt9XMNzmhyO+QCwuutolivh5LE847blodInrfpIiwkVE4/tigw==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       graphql: ^16.0.0 || ^17.0.0
@@ -6513,6 +6531,10 @@ packages:
 
   '@whatwg-node/promise-helpers@2.0.1':
     resolution: {integrity: sha512-ziVgm01A9irPLVBaUFei64qp771BrDXldbv5pY6kgFgNtA+7zq8ux6nj/6w8bELGH/+Ttnc76ox04HIjU8nqvg==}
+    engines: {node: '>=22.15.0'}
+
+  '@whatwg-node/promise-helpers@2.0.2':
+    resolution: {integrity: sha512-RKVGTBAuYfObHxUFjlTFmlDndmuXBxkN56yj3z6EQpNpT55R/xaMhTi4+9yXZ5UoDXbKLAsZHCP8ycoWHM/Vdg==}
     engines: {node: '>=22.15.0'}
 
   '@xtuc/ieee754@1.2.0':
@@ -14229,7 +14251,7 @@ snapshots:
 
   '@graphql-tools/executor-legacy-ws@2.0.7(graphql@17.0.2)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       '@types/ws': 8.18.2
       graphql: 17.0.2
       isomorphic-ws: 5.0.0(ws@8.23.1)
@@ -14245,7 +14267,7 @@ snapshots:
       '@graphql-typed-document-node/core': 3.2.0(graphql@16.14.2)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 16.14.2
       tslib: 2.9.1
 
@@ -14255,7 +14277,7 @@ snapshots:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
       '@repeaterjs/repeater': 3.1.0
       '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.0.2
       tslib: 2.9.1
 
@@ -14281,7 +14303,7 @@ snapshots:
     dependencies:
       '@graphql-tools/import': 8.0.7(graphql@17.0.2)
       '@graphql-tools/load-files': 8.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       graphql: 17.0.2
       tslib: 2.9.1
       unixify: 1.0.0
@@ -14326,7 +14348,7 @@ snapshots:
 
   '@graphql-tools/import@8.0.7(graphql@17.0.2)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       graphql: 17.0.2
       resolve-from: 5.0.0
       tslib: 2.9.1
@@ -14350,14 +14372,14 @@ snapshots:
   '@graphql-tools/json-file-loader@9.0.7(graphql@17.0.2)':
     dependencies:
       '@graphql-tools/load-files': 8.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       graphql: 17.0.2
       tslib: 2.9.1
       unixify: 1.0.0
 
   '@graphql-tools/load-files@8.0.7(graphql@17.0.2)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       graphql: 17.0.2
       tslib: 2.9.1
       unixify: 1.0.0
@@ -14380,15 +14402,28 @@ snapshots:
 
   '@graphql-tools/load@9.1.0(graphql@17.0.2)':
     dependencies:
-      '@graphql-tools/schema': 11.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/schema': 11.0.10(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       graphql: 17.0.2
       p-limit: 3.1.0
       tslib: 2.9.1
 
+  '@graphql-tools/load@9.1.4(graphql@17.0.2)':
+    dependencies:
+      '@graphql-tools/schema': 11.0.10(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
+      graphql: 17.0.2
+      tslib: 2.9.1
+
+  '@graphql-tools/merge@10.0.10(graphql@17.0.2)':
+    dependencies:
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
+      graphql: 17.0.2
+      tslib: 2.9.1
+
   '@graphql-tools/merge@10.0.7(graphql@17.0.2)':
     dependencies:
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       graphql: 17.0.2
       tslib: 2.9.1
 
@@ -14418,10 +14453,10 @@ snapshots:
       graphql: 17.0.2
       tslib: 2.9.1
 
-  '@graphql-tools/schema@11.0.7(graphql@17.0.2)':
+  '@graphql-tools/schema@11.0.10(graphql@17.0.2)':
     dependencies:
-      '@graphql-tools/merge': 10.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/merge': 10.0.10(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       graphql: 17.0.2
       tslib: 2.9.1
 
@@ -14430,7 +14465,7 @@ snapshots:
       '@graphql-tools/executor-graphql-ws': 3.2.0(graphql@17.0.2)
       '@graphql-tools/executor-http': 3.5.0(@types/node@24.19.4)(graphql@17.0.2)
       '@graphql-tools/executor-legacy-ws': 2.0.7(graphql@17.0.2)
-      '@graphql-tools/utils': 13.2.0(graphql@17.0.2)
+      '@graphql-tools/utils': 13.2.3(graphql@17.0.2)
       '@graphql-tools/wrap': 11.2.3(graphql@17.0.2)
       '@types/ws': 8.18.2
       '@whatwg-node/fetch': 0.12.1
@@ -14456,7 +14491,7 @@ snapshots:
       '@graphql-tools/wrap': 11.2.3(graphql@16.14.2)
       '@types/ws': 8.18.2
       '@whatwg-node/fetch': 0.12.1
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 16.14.2
       isomorphic-ws: 5.0.0(ws@8.23.1)
       sync-fetch: 0.7.1
@@ -14478,7 +14513,7 @@ snapshots:
       '@graphql-tools/wrap': 11.2.3(graphql@17.0.2)
       '@types/ws': 8.18.2
       '@whatwg-node/fetch': 0.12.1
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.0.2
       isomorphic-ws: 5.0.0(ws@8.23.1)
       sync-fetch: 0.7.1
@@ -14511,6 +14546,13 @@ snapshots:
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
       '@whatwg-node/promise-helpers': 2.0.1
+      graphql: 17.0.2
+      tslib: 2.9.1
+
+  '@graphql-tools/utils@13.2.3(graphql@17.0.2)':
+    dependencies:
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.0.2)
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.0.2
       tslib: 2.9.1
 
@@ -17233,7 +17275,7 @@ snapshots:
 
   '@whatwg-node/disposablestack@0.1.0':
     dependencies:
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       tslib: 2.9.1
 
   '@whatwg-node/fetch@0.10.13':
@@ -17257,7 +17299,7 @@ snapshots:
     dependencies:
       '@fastify/busboy': 3.2.4
       '@whatwg-node/disposablestack': 0.1.0
-      '@whatwg-node/promise-helpers': 2.0.1
+      '@whatwg-node/promise-helpers': 2.0.2
       tslib: 2.9.1
 
   '@whatwg-node/promise-helpers@1.3.2':
@@ -17265,6 +17307,10 @@ snapshots:
       tslib: 2.9.1
 
   '@whatwg-node/promise-helpers@2.0.1':
+    dependencies:
+      tslib: 2.9.1
+
+  '@whatwg-node/promise-helpers@2.0.2':
     dependencies:
       tslib: 2.9.1
 
