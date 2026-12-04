@@ -93,7 +93,7 @@
   "devDependencies": {
     "@vscode/vsce": "^4.1.1",
     "cspell": "^10.6.0",
-    "jsdom": "^30.1.3",
+    "jsdom": "^31.0.1",
     "ovsx": "^1.4.0",
     "svgo": "^4.1.0"
   }
