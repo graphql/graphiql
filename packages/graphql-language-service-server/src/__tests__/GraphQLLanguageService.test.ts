@@ -15,7 +15,7 @@ import { GraphQLLanguageService } from '../GraphQLLanguageService';
 import { SymbolKind } from 'vscode-languageserver-protocol';
 import { Position } from 'graphql-language-service';
 import { NoopLogger } from '../Logger';
-import { GraphQLEnumType } from 'graphql';
+import { GraphQLEnumType, versionInfo } from 'graphql';
 
 const MOCK_CONFIG = {
   filepath: join(__dirname, '.graphqlrc.yml'),
@@ -60,6 +60,9 @@ describe('GraphQLLanguageService', () => {
     // setting the defs here in duplicate as with object types below
     // leads to duplicates, perhaps related to a bug, or perhaps just a test bug?
     getFragmentDependenciesForAST() {
+      return [];
+    },
+    getFragmentDependencies() {
       return [];
     },
     getObjectTypeDefinitions() {
@@ -180,15 +183,22 @@ describe('GraphQLLanguageService', () => {
     expect(diagnostics.length).toEqual(0);
   });
 
-  it('still reports errors on empty anonymous op', async () => {
+  it("follows the installed GraphQL version's empty selection rules", async () => {
     const diagnostics = await languageService.getDiagnostics(
       ' \n   {\n  \n}\n\n',
       './queries/testQuery.graphql',
     );
-    expect(diagnostics.length).toEqual(1);
-    expect(diagnostics[0].message).toEqual(
-      'Syntax Error: Expected Name, found "}".',
-    );
+    const allowsEmptySelections =
+      versionInfo.major > 17 ||
+      (versionInfo.major === 17 && versionInfo.minor >= 1);
+    if (allowsEmptySelections) {
+      expect(diagnostics).toEqual([]);
+    } else {
+      expect(diagnostics.length).toEqual(1);
+      expect(diagnostics[0].message).toEqual(
+        'Syntax Error: Expected Name, found "}".',
+      );
+    }
   });
 
   it('runs definition service as expected', async () => {

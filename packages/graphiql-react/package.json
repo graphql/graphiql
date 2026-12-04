@@ -86,7 +86,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/web-worker": "^5.1.2",
     "babel-plugin-react-compiler": "1.0.0",
-    "graphql": "^17.0.2",
+    "graphql": "^17.1.0",
     "playwright": "^1.65.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

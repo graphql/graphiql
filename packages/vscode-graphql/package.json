@@ -189,7 +189,7 @@
     "ovsx": "^1.4.0"
   },
   "dependencies": {
-    "graphql": "^16.14.2",
+    "graphql": "^17.1.0",
     "graphql-language-service-server": "^3.0.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vscode-languageclient": "10.1.2"
