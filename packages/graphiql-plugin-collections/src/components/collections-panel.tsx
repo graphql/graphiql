@@ -190,7 +190,9 @@ export const CollectionsPanel: FC<CollectionsPanelProps> = ({
 
   // Keep a live ref so the once-bound paste listener honors current config.
   const allowImportRef = useRef(allowImport);
-  allowImportRef.current = allowImport;
+  useEffect(() => {
+    allowImportRef.current = allowImport;
+  }, [allowImport]);
 
   // Paste a collections export anywhere in the open panel to merge it in.
   // Guarded so it never hijacks a normal paste: ignored while typing in an
