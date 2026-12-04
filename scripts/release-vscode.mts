@@ -39,14 +39,6 @@ function vsixPath(
   return `${baseDir}/packages/${pkg}/${pkg}-${version}.vsix`;
 }
 
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing required env var: ${name}`);
-  }
-  return value;
-}
-
 async function runForEach(
   packages: VscodePackage[],
   label: string,
@@ -100,24 +92,22 @@ async function attach(packages: VscodePackage[]): Promise<void> {
 }
 
 async function publishToVsce(packages: VscodePackage[]): Promise<void> {
-  const pat = requireEnv('VSCE_PAT');
   await runForEach(packages, 'vsce publish', async pkg => {
     const version = await readVersion(pkg);
     const path = vsixPath('vsix', pkg, version);
     console.log(`Publishing ${path} to VSCode Marketplace`);
-    await publishVSIX(path, { pat, skipDuplicate: true });
+    await publishVSIX(path, { oidc: true, skipDuplicate: true });
   });
 }
 
 async function publishToOvsx(packages: VscodePackage[]): Promise<void> {
-  const pat = requireEnv('OVSX_PAT');
   await runForEach(packages, 'ovsx publish', async pkg => {
     const version = await readVersion(pkg);
     const path = vsixPath('vsix', pkg, version);
     console.log(`Publishing ${path} to Open VSX Registry`);
     const results = await ovsxPublish({
       extensionFile: path,
-      pat,
+      trustedPublishing: true,
       skipDuplicate: true,
     });
     const rejected = results.filter(r => r.status === 'rejected');

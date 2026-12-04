@@ -41,7 +41,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "concurrently": "^10.0.5",
     "cross-env": "^10.1.0",
-    "cypress": "^16.0.0",
+    "cypress": "^16.3.0",
     "cypress-axe": "^1",
     "cypress-each": "^1.14.1",
     "cypress-real-events": "^1.15.1",
