@@ -19,6 +19,9 @@
     "graphql-lsp": "./bin/graphql.js"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "files": [
     "bin",
     "dist",
