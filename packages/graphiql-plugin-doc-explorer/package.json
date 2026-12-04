@@ -57,7 +57,7 @@
     "@storybook/addon-vitest": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
     "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -74,6 +74,6 @@
     "vite-plugin-dts": "^5.1.2",
     "vitest-canvas-mock": "^1.2.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "@rolldown/plugin-babel": "^0.3.0"
+    "@rolldown/plugin-babel": "^0.3.2"
   }
 }
