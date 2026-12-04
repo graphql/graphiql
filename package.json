@@ -54,7 +54,7 @@
   },
   "dependencies": {
     "@babel/cli": "^8.1.4",
-    "@babel/core": "^8.0.9",
+    "@babel/core": "^8.1.4",
     "@babel/plugin-transform-class-properties": "^8.0.1",
     "@babel/plugin-transform-class-static-block": "^8.1.2",
     "@babel/plugin-transform-nullish-coalescing-operator": "^8.0.1",
