@@ -50,11 +50,12 @@
     "test": "pnpm test:scripts && turbo run test --filter='./packages/*'",
     "test:scripts": "node --test scripts/*.spec.mts",
     "test:consumers": "node scripts/check-package-consumers.mts",
-    "gen-agenda": "wgutils agenda gen"
+    "gen-agenda": "wgutils agenda gen",
+    "test:vscode": "node scripts/test-vscode.mts"
   },
   "dependencies": {
     "@babel/cli": "^8.1.4",
-    "@babel/core": "^8.0.9",
+    "@babel/core": "^8.1.4",
     "@babel/plugin-transform-class-properties": "^8.0.1",
     "@babel/plugin-transform-class-static-block": "^8.1.2",
     "@babel/plugin-transform-nullish-coalescing-operator": "^8.0.1",
@@ -79,7 +80,7 @@
     "execa": "^10.0.1",
     "js-green-licenses": "4.0.0",
     "msw": "^3.0.8",
-    "oxfmt": "^0.80.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "oxlint-plugin-eslint": "^1.96.0",
     "oxlint-tsgolint": "7.0.2009",
@@ -95,6 +96,7 @@
     "cspell": "^10.6.0",
     "jsdom": "^31.0.1",
     "ovsx": "^1.4.0",
-    "svgo": "^4.1.0"
+    "svgo": "^4.1.0",
+    "@vscode/test-electron": "3.1.0"
   }
 }

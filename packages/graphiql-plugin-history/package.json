@@ -51,7 +51,7 @@
     "@babel/core": "^7.29.6",
     "@graphiql/react": "^1.0.1",
     "@storybook/react-vite": "^10.6.9",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.1.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
