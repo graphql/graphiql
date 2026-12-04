@@ -106,7 +106,7 @@
     "cosmiconfig-toml-loader": "^1.0.0",
     "dotenv": "10.0.0",
     "graphql": "^16.14.2",
-    "graphql-config": "^5.1.8",
+    "graphql-config": "^6.0.0",
     "graphql-ws": "6.4.3",
     "node-fetch": "^3.3.2",
     "nullthrows": "1.1.1",
