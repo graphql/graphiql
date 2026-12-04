@@ -53,7 +53,7 @@
     "dotenv": "10.0.0",
     "fast-glob": "^3.2.7",
     "glob": "^15.0.0",
-    "graphql-config": "^5.1.8",
+    "graphql-config": "^6.0.0",
     "graphql-language-service": "^6.0.1",
     "lru-cache": "^11.5.4",
     "node-abort-controller": "^3.0.1",
