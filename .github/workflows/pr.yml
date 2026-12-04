@@ -140,9 +140,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Keep the oldest declared editor runnable alongside current stable.
+        # Test every extension at the shared minimum and current stable.
         os: [ubuntu-22.04, macos-latest, windows-latest]
-        version: [minimum, stable]
+        version: ['1.104.0', stable]
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v6
@@ -155,18 +155,12 @@ jobs:
         with:
           name: vscode-test-vsix
           path: out/vsix
-      - name: Test packaged runtime extensions (Linux)
+      - name: Test all packaged extensions (Linux)
         if: runner.os == 'Linux'
-        run: xvfb-run -a pnpm test:vscode --extension runtime --version ${{ matrix.version }}
-      - name: Test packaged runtime extensions (macOS and Windows)
+        run: xvfb-run -a pnpm test:vscode --extension all --version ${{ matrix.version }}
+      - name: Test all packaged extensions (macOS and Windows)
         if: runner.os != 'Linux'
-        run: pnpm test:vscode --extension runtime --version ${{ matrix.version }}
-      - name: Test packaged syntax extension (Linux)
-        if: runner.os == 'Linux'
-        run: xvfb-run -a pnpm test:vscode --extension syntax --version ${{ matrix.version }}
-      - name: Test packaged syntax extension (macOS and Windows)
-        if: runner.os != 'Linux'
-        run: pnpm test:vscode --extension syntax --version ${{ matrix.version }}
+        run: pnpm test:vscode --extension all --version ${{ matrix.version }}
       - name: Upload extension-host reports
         if: always()
         uses: actions/upload-artifact@v7

@@ -7,7 +7,7 @@ inline in your code for:
 - .js/.jsx
 - .graphql, .gql or .graphqls files
 
-Requires VS Code 1.100.3 or later. The extension runs in VS Code’s Node runtime; installing a newer system Node does not upgrade that runtime.
+Requires VS Code 1.104.0 or later, with Node.js 22.18.0 or newer in the extension host. The extension runs in VS Code’s Node runtime; installing a newer system Node does not upgrade that runtime.
 
 ## How it works
 

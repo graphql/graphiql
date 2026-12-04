@@ -22,6 +22,8 @@ import {
 } from '@vscode/test-electron';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const { minimumVSCodeVersion, minimumNodeVersion, assertRuntimeEvidence } =
+  createRequire(import.meta.url)('./vscode-tests/runtime.cjs');
 const { values } = parseArgs({
   options: {
     version: { type: 'string', default: 'minimum' },
@@ -56,8 +58,20 @@ const manifests = Object.fromEntries(
   ),
 ) as Record<
   Mode,
-  { name: string; version: string; engines: { vscode: string } }
+  { name: string; version: string; engines: { vscode: string; node: string } }
 >;
+for (const mode of modes) {
+  assert.equal(
+    manifests[mode].engines.vscode,
+    `^${minimumVSCodeVersion}`,
+    `${names[mode]} must use the common supported VS Code minimum`,
+  );
+  assert.equal(
+    manifests[mode].engines.node,
+    `>=${minimumNodeVersion}`,
+    `${names[mode]} must declare the supported Node minimum`,
+  );
+}
 let selected: Mode[] =
   values.extension === 'all'
     ? [...modes]
@@ -158,9 +172,7 @@ let failures = 0;
 try {
   for (const mode of selected) {
     const requestedVersion =
-      values.version === 'minimum'
-        ? manifests[mode].engines.vscode.replace(/^\^/, '')
-        : values.version;
+      values.version === 'minimum' ? minimumVSCodeVersion : values.version;
     for (const transport of mode === 'language' ? ['ipc', 'stdio'] : ['ipc']) {
       const label = `${mode}-${requestedVersion}-${transport}-${process.platform}-${process.arch}`;
       const directory = await realpath(
@@ -179,6 +191,7 @@ try {
         transport,
         platform: process.platform,
         arch: process.arch,
+        minimumNodeVersion,
         artifacts: [],
         stage: 'setup',
         status: 'setup-failed',
@@ -293,6 +306,7 @@ try {
           'passed',
           'Test driver did not complete',
         );
+        assertRuntimeEvidence(completed);
         if (requestedVersion !== 'stable' && requestedVersion !== 'insiders') {
           assert.equal(
             completed.vscode,
@@ -300,15 +314,22 @@ try {
             'Wrong editor version tested',
           );
         }
-        if (values.version === 'minimum') {
+        for (const dependency of mode !== 'syntax'
+          ? ['syntax' as const, mode]
+          : [mode]) {
           const subject = completed.extensions.find(
             (extension: { id: string }) =>
-              extension.id === `GraphQL.${names[mode]}`,
+              extension.id === `GraphQL.${names[dependency]}`,
           );
           assert.equal(
             subject?.engines,
-            manifests[mode].engines.vscode,
+            manifests[dependency].engines.vscode,
             'Packaged minimum differs from source manifest',
+          );
+          assert.equal(
+            subject?.nodeEngine,
+            manifests[dependency].engines.node,
+            'Packaged Node minimum differs from source manifest',
           );
         }
         evidence.stage = 'completed';

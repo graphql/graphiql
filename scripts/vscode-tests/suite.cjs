@@ -1,10 +1,9 @@
-/* oxlint-disable unicorn/prefer-node-protocol */
-// The test driver must load on VS Code 1.63's Node 14.16 runtime.
-const assert = require('assert');
-const fs = require('fs');
-const path = require('path');
-const http = require('http');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
 const vscode = require('vscode');
+const { assertHostRuntime, assertRuntimeEvidence } = require('./runtime.cjs');
 
 const workspace = process.env.GRAPHIQL_TEST_WORKSPACE;
 const report = {
@@ -80,6 +79,7 @@ function installedExtension(id) {
     id,
     version: extension.packageJSON.version,
     engines: extension.packageJSON.engines.vscode,
+    nodeEngine: extension.packageJSON.engines.node,
     path: actual,
   });
   return extension;
@@ -227,11 +227,6 @@ async function language() {
         request => request.query.includes('__schema') && !request.result.errors,
       );
     });
-    const versions = runtimeVersions();
-    assert.ok(
-      versions.some(runtime => runtime.pid !== process.pid),
-      'Must record the real language server runtime',
-    );
   });
 }
 
@@ -339,6 +334,9 @@ async function run() {
       path.relative(workspace, vscode.workspace.workspaceFolders[0].uri.fsPath),
       '',
     );
+    await check('supported extension host runtime', () =>
+      assertHostRuntime(report),
+    );
     await syntax();
     if (report.mode === 'language') {
       await language();
@@ -347,6 +345,10 @@ async function run() {
     } else {
       assert.strictEqual(report.mode, 'syntax');
     }
+    report.configRuntimes = runtimeVersions();
+    await check('packaged runtime evidence', () =>
+      assertRuntimeEvidence(report),
+    );
     report.status = 'passed';
   } catch (error) {
     report.status = 'failed';

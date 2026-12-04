@@ -3,7 +3,8 @@
   "publisher": "graphiql-tests",
   "version": "0.0.0",
   "engines": {
-    "vscode": "^1.63.0"
+    "vscode": "^1.104.0",
+    "node": ">=22.18.0"
   },
   "contributes": {
     "languages": [

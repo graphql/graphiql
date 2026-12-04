@@ -71,12 +71,12 @@ jobs:
           PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
         run: node scripts/release-vscode.mts build
 
-      - name: Test release VSIX files at their minimum editor versions
+      - name: Test release VSIX files on VS Code 1.104.0
         timeout-minutes: 15
         if: ${{ steps.vscode.outputs.published == 'true' }}
         env:
           PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
-        run: xvfb-run -a pnpm test:vscode --published --artifacts-dir packages --version minimum
+        run: xvfb-run -a pnpm test:vscode --published --artifacts-dir packages --version 1.104.0
 
       - name: Test release VSIX files on current stable
         timeout-minutes: 15

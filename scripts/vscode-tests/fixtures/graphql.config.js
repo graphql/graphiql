@@ -1,7 +1,5 @@
-/* oxlint-disable unicorn/prefer-node-protocol */
-// This fixture also records failures on VS Code 1.63's Node 14.16 runtime.
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 fs.appendFileSync(
   path.join(__dirname, 'runtime-versions.jsonl'),
