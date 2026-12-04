@@ -17,6 +17,9 @@
     "url": "https://github.com/graphql/graphiql/issues?q=issue+label:lsp-server"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "files": [
     "dist",
     "esm",
