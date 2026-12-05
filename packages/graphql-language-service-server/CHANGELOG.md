@@ -1,5 +1,11 @@
 # graphql-language-service-server
 
+## 4.1.0
+
+### Minor Changes
+
+- [#4839](https://github.com/graphql/graphiql/pull/4839) [`d000e78`](https://github.com/graphql/graphiql/commit/d000e78092dbbc21521c6ae33c0b7201af6339ac) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Warn about unquoted `#` characters in files loaded through `graphql-config.dotEnvPath`. A future major version will treat an unquoted `#` as the start of a comment. Quote values that contain a literal `#`, for example `TOKEN="abc#def"`.
+
 ## 4.0.0
 
 ### Major Changes

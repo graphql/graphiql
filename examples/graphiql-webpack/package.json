@@ -10,10 +10,10 @@
     "start": "NODE_ENV=development webpack-cli serve"
   },
   "dependencies": {
-    "@graphiql/plugin-code-exporter": "^6.0.0",
-    "@graphiql/react": "^1.0.2",
+    "@graphiql/plugin-code-exporter": "^6.0.1",
+    "@graphiql/react": "^1.1.0",
     "@graphiql/toolkit": "^1.0.1",
-    "graphiql": "^6.0.1",
+    "graphiql": "^6.1.0",
     "graphql": "^17.1.0",
     "graphql-ws": "^6",
     "react": "^19",

@@ -4,7 +4,7 @@
   "private": true,
   "dependencies": {
     "@graphiql/toolkit": "^1.0.1",
-    "graphiql": "^6.0.1",
+    "graphiql": "^6.1.0",
     "graphql": "^17.1.0",
     "react": "^19",
     "react-dom": "^19"
