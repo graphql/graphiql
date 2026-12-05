@@ -1,5 +1,5 @@
 import { FC, useRef, useState } from 'react';
-import { Button, Dialog } from '@graphiql/react';
+import { Button, Dialog, Textarea } from '@graphiql/react';
 import { collectionsStore } from '../store';
 
 type ImportDialogProps = {
@@ -65,8 +65,9 @@ export const ImportDialog: FC<ImportDialogProps> = ({
       </Dialog.Description>
       <Dialog.Body>
         <div className="graphiql-import-export-section">
-          <textarea
-            className="graphiql-form-control graphiql-form-control-monospace graphiql-import-export-textarea"
+          <Textarea
+            className="graphiql-import-export-textarea"
+            monospace
             rows={6}
             aria-label="Paste collections export JSON"
             placeholder="Paste a collections export (JSON)…"

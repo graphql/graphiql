@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Button, Dialog } from '@graphiql/react';
+import { Button, Dialog, Textarea } from '@graphiql/react';
 import { collectionsStore } from '../store';
 
 type ExportDialogProps = {
@@ -42,9 +42,10 @@ export const ExportDialog: FC<ExportDialogProps> = ({ open, onClose }) => {
       </Dialog.Description>
       <Dialog.Body>
         <div className="graphiql-import-export-section">
-          <textarea
+          <Textarea
             readOnly
-            className="graphiql-form-control graphiql-form-control-monospace graphiql-import-export-textarea"
+            className="graphiql-import-export-textarea"
+            monospace
             value={exported}
             rows={12}
           />
