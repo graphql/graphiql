@@ -528,11 +528,12 @@ describe('GraphiQL', () => {
       return document.querySelector<HTMLElement>('[role="dialog"]')!;
     }
 
-    it('renders Settings in the enclosing PortalProvider', async () => {
+    it('renders Settings in the element passed as portalContainer', async () => {
       const { container: portalHost } = render(<div />);
+      const { container: outerHost } = render(<div />);
       const { container } = render(
-        <PortalProvider container={portalHost}>
-          <GraphiQL fetcher={noOpFetcher} />
+        <PortalProvider container={outerHost}>
+          <GraphiQL fetcher={noOpFetcher} portalContainer={portalHost} />
         </PortalProvider>,
       );
 
@@ -541,6 +542,22 @@ describe('GraphiQL', () => {
         portalHost.querySelector('.graphiql-dialog-overlay'),
       ).toBeInTheDocument();
     });
+
+    it.each([undefined, null])(
+      'renders Settings inside GraphiQL when portalContainer is %s',
+      async portalContainer => {
+        const { container: outerHost } = render(<div />);
+        const { container } = render(
+          <PortalProvider container={outerHost}>
+            <GraphiQL fetcher={noOpFetcher} portalContainer={portalContainer} />
+          </PortalProvider>,
+        );
+
+        expect(container.querySelector('.graphiql-container')).toContainElement(
+          await openSettings(container),
+        );
+      },
+    );
 
     it('shows the persist-headers control when shouldPersistHeaders is true', async () => {
       const { container } = render(

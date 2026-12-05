@@ -1,5 +1,5 @@
 ---
-'graphiql': patch
+'graphiql': minor
 ---
 
-Render dialogs, menus, and tooltips in the container supplied by an enclosing `PortalProvider`.
+Add an optional `portalContainer` prop to `GraphiQL` and `GraphiQLInterface` for hosting dialogs, menus, and tooltips.

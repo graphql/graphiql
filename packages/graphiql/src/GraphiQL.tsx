@@ -20,7 +20,6 @@ import {
   MergeIcon,
   PlusIcon,
   PortalProvider,
-  usePortalContainer,
   PrettifyIcon,
   QueryEditor,
   ResponseEditor,
@@ -102,6 +101,7 @@ const GraphiQL_: FC<GraphiQLProps> = ({
   forcedTheme,
   confirmCloseTab,
   className,
+  portalContainer,
   brand,
 
   children,
@@ -130,6 +130,7 @@ const GraphiQL_: FC<GraphiQLProps> = ({
     forcedTheme,
     confirmCloseTab,
     className,
+    portalContainer,
     brand,
   };
   const hasHistoryPlugin = plugins.includes(HISTORY_PLUGIN);
@@ -195,6 +196,12 @@ export interface GraphiQLInterfaceProps
   className?: string;
 
   /**
+   * The element that hosts dialogs, menus, and tooltips. When omitted or `null`,
+   * overlays render inside GraphiQL's container.
+   */
+  portalContainer?: HTMLElement | null;
+
+  /**
    * When the user clicks a close tab button, this function is invoked with
    * the index of the tab that is about to be closed. It can return a promise
    * that should resolve to `true` (meaning the tab may be closed) or `false`
@@ -223,6 +230,7 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
   children: $children,
   confirmCloseTab,
   className,
+  portalContainer,
   onEditQuery,
   onEditVariables,
   onEditHeaders,
@@ -273,15 +281,13 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
   const hasMonaco = useMonaco(state => Boolean(state.monaco));
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(
-    null,
-  );
+  const [defaultPortalContainer, setDefaultPortalContainer] =
+    useState<HTMLDivElement | null>(null);
   const setContainerRef = (node: HTMLDivElement | null) => {
     containerRef.current = node;
-    setPortalContainer(node);
+    setDefaultPortalContainer(node);
   };
   useGraphiQLSettings(containerRef);
-  const outerPortalContainer = usePortalContainer();
 
   const {
     hiddenElement: pluginHiddenElement,
@@ -442,13 +448,7 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
 
   return (
     <Tooltip.Provider>
-      <PortalProvider
-        container={
-          outerPortalContainer === undefined
-            ? portalContainer
-            : outerPortalContainer
-        }
-      >
+      <PortalProvider container={portalContainer ?? defaultPortalContainer}>
         <div
           ref={setContainerRef}
           className={clsx('graphiql-container', className)}
