@@ -117,12 +117,6 @@
 
 .graphiql-collection-rename-input {
   flex: 1;
-  font-size: var(--font-size-body);
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--border-radius-4);
-  padding: 2px var(--px-6);
-  color: oklch(var(--fg-default));
 }
 
 .graphiql-collection-badge {
@@ -282,12 +276,6 @@
 }
 
 .graphiql-collection-item-edit-input {
-  font-size: var(--font-size-body);
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--border-radius-4);
-  padding: 2px var(--px-6);
-  color: oklch(var(--fg-default));
   width: 100%;
 }
 
@@ -300,22 +288,6 @@
   color: oklch(var(--fg-subtle));
 }
 
-.graphiql-save-dialog-input,
-.graphiql-save-dialog-select {
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--radius-sm);
-  padding: var(--px-6) var(--px-8);
-  color: oklch(var(--fg-default));
-  font-size: var(--font-size-body);
-}
-
-.graphiql-save-dialog-input:focus-visible,
-.graphiql-save-dialog-select:focus-visible {
-  outline: 2px solid oklch(var(--accent-blue));
-  outline-offset: -1px;
-}
-
 /* Import and export dialogs */
 .graphiql-import-export-section {
   display: flex;
@@ -325,13 +297,6 @@
 
 .graphiql-import-export-textarea {
   width: 100%;
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--radius-sm);
-  padding: var(--px-8);
-  color: oklch(var(--fg-default));
-  font-family: var(--font-family-mono);
-  font-size: 12px;
   resize: vertical;
 }
 

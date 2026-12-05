@@ -217,7 +217,7 @@ export const CollectionItemRow: FC<CollectionItemRowProps> = ({
           onClick={e => e.stopPropagation()}
         >
           <input
-            className="graphiql-collection-item-edit-input"
+            className="graphiql-form-control graphiql-form-control-compact graphiql-collection-item-edit-input"
             value={editName}
             autoFocus
             placeholder={item.name}
@@ -234,7 +234,7 @@ export const CollectionItemRow: FC<CollectionItemRowProps> = ({
             }}
           />
           <input
-            className="graphiql-collection-item-edit-input"
+            className="graphiql-form-control graphiql-form-control-compact graphiql-collection-item-edit-input"
             value={editDescription}
             placeholder="Description (optional)"
             onChange={e => setEditDescription(e.target.value)}
