@@ -1,5 +1,33 @@
 # @graphiql/react
 
+## 1.1.0
+
+### Minor Changes
+
+- [#4844](https://github.com/graphql/graphiql/pull/4844) [`f4871ef`](https://github.com/graphql/graphiql/commit/f4871ef288402e1171f3e9832294e8732982d6ba) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Add a shared `SearchInput` with a search icon, optional hint, and visible focus ring. The Documentation Explorer uses it for its schema search fields.
+
+- [#4840](https://github.com/graphql/graphiql/pull/4840) [`b80272a`](https://github.com/graphql/graphiql/commit/b80272a1a8b9e14baa246ed0305d786b3a9cd9b0) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Add themed `Input`, `Select`, and `Textarea` components with native props and refs. Collections uses the new components for its save, rename, import, and export fields.
+
+### Patch Changes
+
+- [#4838](https://github.com/graphql/graphiql/pull/4838) [`a58698d`](https://github.com/graphql/graphiql/commit/a58698d05fc5e6fe78222b433cb6771a24c5e941) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Use GraphiQL's shared form styles in Collections. The save dialog and inline editors now use the selected body font size.
+
+- [#4779](https://github.com/graphql/graphiql/pull/4779) [`d5c1c60`](https://github.com/graphql/graphiql/commit/d5c1c606a2bf62946f7a1dd386689ea1aad1d605) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Use consistent title typography and header spacing across dialogs, and align the Settings title with its rows at every density.
+
+- [#4783](https://github.com/graphql/graphiql/pull/4783) [`bfc9670`](https://github.com/graphql/graphiql/commit/bfc9670645fbc31fa72f5809e3a2ee8d7fd0cc8d) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Keep showing the schema loading indicator when a superseded introspection returns before the current request.
+
+- [#4781](https://github.com/graphql/graphiql/pull/4781) [`781075e`](https://github.com/graphql/graphiql/commit/781075e2780e4f450e33fdb5978f80b5901caa33) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Open activity rail tooltips beside their buttons so the Settings label fits when GraphiQL is embedded near the bottom of the viewport.
+
+- [#4784](https://github.com/graphql/graphiql/pull/4784) [`a53c42a`](https://github.com/graphql/graphiql/commit/a53c42a93f405d114ed31d81d8b9b233a1f33b61) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Show the active tab's last response in the response panel and status bar when opening, switching, reordering, or closing tabs.
+
+- [#4780](https://github.com/graphql/graphiql/pull/4780) [`b0abd60`](https://github.com/graphql/graphiql/commit/b0abd608be41fe9789b76ca6376f602a1941441a) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Give the built-in sidebar panes a shared horizontal inset and remove duplicate padding from their content.
+
+- [#4786](https://github.com/graphql/graphiql/pull/4786) [`c13ae89`](https://github.com/graphql/graphiql/commit/c13ae8915f6f5fef22ddeb9bb3477b85dc67bfa5) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Scope design tokens to GraphiQL and its portals so they do not override the host application's CSS variables.
+  
+  If you override GraphiQL tokens on `:root` or another ancestor, move those overrides onto the GraphiQL container. You can target the container with the `className` you pass to `GraphiQL`. If you render overlays in a separate portal host, add `graphiql-theme` to the host element and set the overlay overrides there.
+
+- [#4777](https://github.com/graphql/graphiql/pull/4777) [`982e4c8`](https://github.com/graphql/graphiql/commit/982e4c8fc31240be9363d3cc3df76ff9e93cefff) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Scope Monaco editor styles to the GraphiQL container so loading GraphiQL's stylesheet preserves the appearance and layout of other editors on the page.
+
 ## 1.0.2
 
 ### Patch Changes
