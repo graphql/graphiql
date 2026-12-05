@@ -69,7 +69,9 @@
 }
 
 .graphiql-qb-op-header:not(:disabled):hover {
-  background: oklch(var(--bg-elevated) / 0.7);
+  background:
+    linear-gradient(oklch(var(--fg-default) / 0.05), oklch(var(--fg-default) / 0.05)),
+    oklch(var(--bg-elevated));
 }
 
 .graphiql-qb-op-header:focus-visible {
