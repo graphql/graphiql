@@ -56,7 +56,7 @@ export const QueryBuilder: FC = () => {
 
   if (!schema) {
     return (
-      <div className="graphiql-query-builder">
+      <div className="graphiql-query-builder graphiql-side-panel-content">
         {header}
         <p className="graphiql-qb-empty">No schema loaded.</p>
       </div>
@@ -77,7 +77,7 @@ export const QueryBuilder: FC = () => {
   const selectedCount = countSelectedFields(workingDoc, operationName);
 
   return (
-    <div className="graphiql-query-builder">
+    <div className="graphiql-query-builder graphiql-side-panel-content">
       {header}
       <div className="graphiql-qb-body">
         {target.kind === 'fragment' ? (

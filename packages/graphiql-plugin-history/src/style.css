@@ -14,7 +14,7 @@
 }
 
 .graphiql-history-empty {
-  padding: var(--px-8) var(--px-12);
+  padding-block: var(--px-8);
   color: oklch(var(--fg-subtle));
   font-size: var(--font-size-eyebrow);
 }
@@ -33,23 +33,6 @@
      tint reserved for active/selected. */
   &.editable {
     background-color: oklch(var(--accent-blue) / 0.08);
-
-    & > input {
-      background: transparent;
-      border: none;
-      flex: 1;
-      margin: 0;
-      outline: none;
-      padding: 0 var(--px-14);
-      width: 100%;
-      color: oklch(var(--fg-default));
-      font-family: var(--font-family-mono);
-      font-size: var(--font-size-mono);
-
-      &::placeholder {
-        color: oklch(var(--fg-disabled));
-      }
-    }
 
     & > button {
       color: oklch(var(--accent-blue));
@@ -70,8 +53,15 @@
   }
 }
 
+.graphiql-history-item-label-editor {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .graphiql-history-item-inner {
-  padding: var(--px-8) var(--px-14);
+  padding-block: var(--px-8);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -123,7 +113,6 @@
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  padding-right: var(--px-6);
 }
 
 .graphiql-history-item-action {

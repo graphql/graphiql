@@ -130,12 +130,12 @@ describe('QueryHistoryItem', () => {
   });
 
   it('renders label input if the edit label button is clicked', () => {
-    const { container, getByLabelText } = render(
+    const { container, getByLabelText, getByRole } = render(
       <QueryHistoryItemWithContext {...getMockProps()} />,
     );
     fireEvent.click(getByLabelText('Edit label'));
     expect(container.querySelectorAll('li.editable').length).toBe(1);
-    expect(container.querySelectorAll('input').length).toBe(1);
+    expect(getByRole('textbox', { name: 'History label' })).toHaveFocus();
     expect(
       container.querySelectorAll('button.graphiql-history-item-label').length,
     ).toBe(0);

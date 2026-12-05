@@ -10,6 +10,7 @@ import {
   useGraphiQL,
   pick,
   Button,
+  Input,
   MethodPill,
   Tooltip,
   UnStyledButton,
@@ -47,7 +48,10 @@ export const History: FC = () => {
   ) : undefined;
 
   return (
-    <section aria-label="History" className="graphiql-history">
+    <section
+      aria-label="History"
+      className="graphiql-history graphiql-side-panel-content"
+    >
       <PanelHeader
         title="History"
         subtitle="Last 20 runs."
@@ -156,20 +160,25 @@ export const HistoryItem: FC<QueryHistoryItemProps> = props => {
     <li className={clsx('graphiql-history-item', isEditable && 'editable')}>
       {isEditable ? (
         <>
-          <input
-            type="text"
-            defaultValue={props.item.label}
-            ref={inputRef}
-            onKeyDown={e => {
-              if (e.key === 'Escape') {
-                setIsEditable(false);
-              } else if (e.key === 'Enter') {
-                setIsEditable(false);
-                editLabel({ ...props.item, label: e.currentTarget.value });
-              }
-            }}
-            placeholder="Type a label"
-          />
+          <div className="graphiql-history-item-label-editor">
+            <Input
+              compact
+              monospace
+              type="text"
+              aria-label="History label"
+              defaultValue={props.item.label}
+              ref={inputRef}
+              onKeyDown={e => {
+                if (e.key === 'Escape') {
+                  setIsEditable(false);
+                } else if (e.key === 'Enter') {
+                  setIsEditable(false);
+                  editLabel({ ...props.item, label: e.currentTarget.value });
+                }
+              }}
+              placeholder="Type a label"
+            />
+          </div>
           <UnStyledButton type="button" ref={buttonRef} onClick={handleSave}>
             Save
           </UnStyledButton>

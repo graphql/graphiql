@@ -2,8 +2,12 @@ function setQuery(query: string) {
   cy.setEditorValue(query);
 }
 
-function saveNewOperation() {
+function clickSaveOperation() {
   cy.get('[aria-label="Save query"], [aria-label="Save operation"]').click();
+}
+
+function saveNewOperation() {
+  clickSaveOperation();
   cy.contains('label', 'Operation name')
     .find('input')
     .clear()
@@ -12,6 +16,17 @@ function saveNewOperation() {
     .contains('button', /^Save$/)
     .click();
   cy.get('[role="dialog"]').should('not.exist');
+}
+
+function expectBodyFontSize(selector: string) {
+  cy.get(selector).should($inputs => {
+    for (const input of $inputs) {
+      const style = getComputedStyle(input);
+      expect(style.fontSize).to.equal(
+        style.getPropertyValue('--font-size-body').trim(),
+      );
+    }
+  });
 }
 
 function expectPersistedQuery(query: string) {
@@ -35,6 +50,25 @@ function reopenSavedOperation(query: string) {
 }
 
 describe('Collections saves', () => {
+  it('uses the body font size for inputs in the save dialog', () => {
+    cy.visitGraphiQL({ defaultQuery: '' });
+    setQuery('query Saved { id }');
+
+    clickSaveOperation();
+    expectBodyFontSize('[role="dialog"] :is(input, select)');
+  });
+
+  it('uses the body font size when editing a saved operation inline', () => {
+    cy.visitGraphiQL({ defaultQuery: '' });
+    cy.get('.graphiql-container').invoke('css', '--font-size-caption', '11px');
+    setQuery('query Saved { id }');
+    saveNewOperation();
+
+    cy.get('[aria-label="Show Collections"]').click();
+    cy.get('[aria-label="Rename Saved operation"]').click();
+    expectBodyFontSize('.graphiql-collection-item-edit-form input');
+  });
+
   it('survives reloading before any edit or tab-persistence timer runs', () => {
     cy.clock(Date.now(), ['setTimeout', 'clearTimeout']);
     cy.visitGraphiQL({ defaultQuery: '' });
@@ -57,7 +91,7 @@ describe('Collections saves', () => {
     const query = 'query Updated { image }';
     setQuery(query);
 
-    cy.get('[aria-label="Save query"], [aria-label="Save operation"]').click();
+    clickSaveOperation();
 
     cy.get('[role="dialog"]').should('not.exist');
     expectPersistedQuery(query);

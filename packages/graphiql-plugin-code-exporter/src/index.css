@@ -1,20 +1,18 @@
-.docExplorerWrap {
-  height: unset !important;
-  min-width: unset !important;
-  width: unset !important;
-}
+.graphiql-code-exporter-panel {
+  & .docExplorerWrap {
+    height: unset !important;
+    min-width: unset !important;
+    width: unset !important;
+  }
 
-.doc-explorer-title {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-medium);
-}
+  /* The upstream exporter always renders its own title bar. */
+  & .doc-explorer-title-bar {
+    display: none;
+  }
 
-.doc-explorer-rhs {
-  display: none;
-}
-
-.doc-explorer-contents {
-  border-top: none !important;
+  & .doc-explorer-contents {
+    border-top: none !important;
+  }
 }
 
 .graphiql-code-exporter {

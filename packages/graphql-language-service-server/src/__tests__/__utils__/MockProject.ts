@@ -41,6 +41,7 @@ function registerExitHandler() {
 }
 
 export class MockProject {
+  readonly logger = new MockLogger();
   private root: string;
   private fileCache: Map<string, string>;
   private messageProcessor: MessageProcessor;
@@ -72,7 +73,7 @@ export class MockProject {
           };
         },
       },
-      logger: new MockLogger(),
+      logger: this.logger,
       loadConfigOptions: {
         rootDir: this.root,
       },

@@ -103,6 +103,7 @@ const GraphiQL_: FC<GraphiQLProps> = ({
   forcedTheme,
   confirmCloseTab,
   className,
+  portalContainer,
   brand,
 
   children,
@@ -134,6 +135,7 @@ const GraphiQL_: FC<GraphiQLProps> = ({
     forcedTheme,
     confirmCloseTab,
     className,
+    portalContainer,
     brand,
   };
   const hasHistoryPlugin = plugins.includes(HISTORY_PLUGIN);
@@ -203,6 +205,12 @@ export interface GraphiQLInterfaceProps
   className?: string;
 
   /**
+   * The element that hosts dialogs, menus, and tooltips. When omitted or `null`,
+   * overlays render inside GraphiQL's container.
+   */
+  portalContainer?: HTMLElement | null;
+
+  /**
    * When the user clicks a close tab button, this function is invoked with
    * the index of the tab that is about to be closed. It can return a promise
    * that should resolve to `true` (meaning the tab may be closed) or `false`
@@ -232,6 +240,7 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
   containerRef: providedContainerRef,
   confirmCloseTab,
   className,
+  portalContainer,
   onEditQuery,
   onEditVariables,
   onEditHeaders,
@@ -283,12 +292,11 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
 
   const defaultContainerRef = useRef<HTMLDivElement>(null);
   const containerRef = providedContainerRef ?? defaultContainerRef;
-  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(
-    null,
-  );
+  const [defaultPortalContainer, setDefaultPortalContainer] =
+    useState<HTMLDivElement | null>(null);
   const setContainerRef = (node: HTMLDivElement | null) => {
     containerRef.current = node;
-    setPortalContainer(node);
+    setDefaultPortalContainer(node);
   };
   useGraphiQLSettings(containerRef);
 
@@ -451,7 +459,7 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
 
   return (
     <Tooltip.Provider>
-      <PortalProvider container={portalContainer}>
+      <PortalProvider container={portalContainer ?? defaultPortalContainer}>
         <div
           ref={setContainerRef}
           className={clsx('graphiql-container', className)}

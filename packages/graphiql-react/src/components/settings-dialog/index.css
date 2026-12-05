@@ -14,7 +14,8 @@
   display: flex;
   gap: var(--px-16);
   justify-content: space-between;
-  padding: var(--px-12) var(--px-16);
+  padding-block: var(--px-12);
+  padding-inline: var(--dialog-padding-x);
 }
 
 .graphiql-settings-section:last-child {

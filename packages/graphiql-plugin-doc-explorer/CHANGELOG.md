@@ -1,5 +1,11 @@
 # @graphiql/plugin-doc-explorer
 
+## 1.0.1
+
+### Patch Changes
+
+- [#4810](https://github.com/graphql/graphiql/pull/4810) [`727f785`](https://github.com/graphql/graphiql/commit/727f78539dd806958082d7b64b6f2161bc54fefc) Thanks [@henrik242](https://github.com/henrik242)! - Show default values of arguments and input fields with graphql 17. graphql 17 keeps them in `default` and leaves the deprecated `defaultValue` undefined for schemas built from introspection or SDL, so the doc explorer showed no defaults.
+
 ## 1.0.0
 
 ### Major Changes

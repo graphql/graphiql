@@ -1,3 +1,4 @@
+import { Select } from '@graphiql/react';
 import { type FC } from 'react';
 import { type ArgValue } from '../../lib/document-mutator';
 
@@ -15,18 +16,21 @@ export const EnumArgControl: FC<EnumArgControlProps> = ({
   enumValues,
 }) => {
   return (
-    <select
-      aria-label={name}
-      value={value}
-      onChange={e => onChange(e.target.value)}
-      className="graphiql-qb-arg-select"
-    >
-      <option value="">—</option>
-      {enumValues.map(v => (
-        <option key={v} value={v}>
-          {v}
-        </option>
-      ))}
-    </select>
+    <span className="graphiql-qb-control-wrapper">
+      <Select
+        compact
+        monospace
+        aria-label={name}
+        value={value}
+        onChange={e => onChange(e.target.value)}
+      >
+        <option value="">—</option>
+        {enumValues.map(v => (
+          <option key={v} value={v}>
+            {v}
+          </option>
+        ))}
+      </Select>
+    </span>
   );
 };

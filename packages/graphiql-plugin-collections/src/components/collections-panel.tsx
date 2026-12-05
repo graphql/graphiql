@@ -190,7 +190,9 @@ export const CollectionsPanel: FC<CollectionsPanelProps> = ({
 
   // Keep a live ref so the once-bound paste listener honors current config.
   const allowImportRef = useRef(allowImport);
-  allowImportRef.current = allowImport;
+  useEffect(() => {
+    allowImportRef.current = allowImport;
+  }, [allowImport]);
 
   // Paste a collections export anywhere in the open panel to merge it in.
   // Guarded so it never hijacks a normal paste: ignored while typing in an
@@ -444,7 +446,7 @@ export const CollectionsPanel: FC<CollectionsPanelProps> = ({
 
   return (
     <div
-      className={`graphiql-collections-panel${isDragOver ? ' graphiql-collections-drop-active' : ''}`}
+      className={`graphiql-collections-panel graphiql-side-panel-content${isDragOver ? ' graphiql-collections-drop-active' : ''}`}
       onDragOver={e => {
         if (!allowImport || !e.dataTransfer.types.includes('Files')) {
           return;

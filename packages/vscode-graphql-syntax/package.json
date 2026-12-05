@@ -1,13 +1,14 @@
 {
   "name": "vscode-graphql-syntax",
-  "version": "1.3.13",
+  "version": "2.0.0",
   "displayName": "GraphQL: Syntax Highlighting",
   "description": "Adds syntax highlighting support for .graphql & embedded support for javascript, typescript, vue, markdown, python, php, reason, ocaml and rescript",
   "publisher": "GraphQL",
   "license": "MIT",
   "private": true,
   "engines": {
-    "vscode": "^1.63.0"
+    "vscode": "^1.104.0",
+    "node": ">=22.18.0"
   },
   "files": [
     "assets",
@@ -154,10 +155,10 @@
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vscode/vsce": "^4.1.0",
-    "ovsx": "^1.3.0",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.4.0",
     "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.0.0"
+    "vscode-textmate": "^9.4.0"
   },
   "homepage": "https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/README.md",
   "scripts": {
