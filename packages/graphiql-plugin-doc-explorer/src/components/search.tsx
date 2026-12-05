@@ -7,7 +7,7 @@ import {
   isInterfaceType,
   isObjectType,
 } from 'graphql';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import {
   Combobox,
   ComboboxInput,
@@ -18,7 +18,7 @@ import {
   formatShortcutForOS,
   useGraphiQL,
   KeycapHint,
-  MagnifyingGlassIcon,
+  SearchInput,
   debounce,
   KEY_MAP,
 } from '@graphiql/react';
@@ -30,7 +30,6 @@ export const Search: FC = () => {
   const explorerNavStack = useDocExplorer();
   const { push } = useDocExplorerActions();
 
-  const inputRef = useRef<HTMLInputElement>(null!);
   const getSearchResults = useSearchResults();
   const [searchValue, setSearchValue] = useState('');
   const [results, setResults] = useState(() => getSearchResults(searchValue));
@@ -72,28 +71,23 @@ export const Search: FC = () => {
       as="div"
       className="graphiql-doc-explorer-search"
       onChange={onSelect}
-      data-state={isFocused ? undefined : 'idle'}
-      aria-label={`Search ${navItem.name}...`}
     >
-      <div
-        className="graphiql-doc-explorer-search-input"
-        onClick={() => {
-          inputRef.current.focus();
-        }}
-      >
-        <MagnifyingGlassIcon aria-hidden="true" />
-        <ComboboxInput
-          autoComplete="off"
-          onChange={event => setSearchValue(event.target.value)}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          placeholder="Search Docs"
-          ref={inputRef}
-          value={searchValue}
-          data-cy="doc-explorer-input"
-        />
-        <KeycapHint keys={shortcutKeys} ariaLabel="Search docs shortcut" />
-      </div>
+      <ComboboxInput
+        as={SearchInput}
+        aria-label={`Search ${navItem.name}...`}
+        autoComplete="off"
+        onChange={event => setSearchValue(event.target.value)}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
+        placeholder="Search Docs"
+        value={searchValue}
+        data-cy="doc-explorer-input"
+        hint={
+          !isFocused && (
+            <KeycapHint keys={shortcutKeys} ariaLabel="Search docs shortcut" />
+          )
+        }
+      />
       {isFocused && (
         <ComboboxOptions data-cy="doc-explorer-list">
           {results.within.length +

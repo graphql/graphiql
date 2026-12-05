@@ -1,0 +1,50 @@
+.graphiql-search-input {
+  display: flex;
+  align-items: center;
+  gap: var(--px-6);
+  padding: var(--px-4) var(--px-8);
+  border: 1px solid oklch(var(--border-muted));
+  border-radius: var(--radius-sm);
+  background: oklch(var(--bg-subtle));
+  color: oklch(var(--fg-default));
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  cursor: text;
+
+  &.graphiql-search-input-monospace {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-mono);
+  }
+
+  &:focus-within {
+    outline: 2px solid oklch(var(--accent-blue));
+    outline-offset: 2px;
+  }
+
+  & > svg {
+    flex: none;
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    color: oklch(var(--fg-disabled));
+    pointer-events: none;
+  }
+
+  & > .graphiql-search-input-field {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    &:focus {
+      outline: none;
+    }
+
+    &::placeholder {
+      color: oklch(var(--fg-muted));
+    }
+  }
+}
