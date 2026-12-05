@@ -29,15 +29,14 @@ it('forwards refs and native props to the form elements', () => {
   expect(textarea.current).toHaveAttribute('readonly');
 });
 
-it('combines the style props and consumer classes on the native element', () => {
-  render(<Input compact monospace className="custom-input" />);
+it('applies compact and monospace styles to the native element', () => {
+  render(<Input compact monospace />);
 
   const input = screen.getByRole('textbox');
   expect(input).toHaveClass(
     'graphiql-form-control',
     'graphiql-form-control-compact',
     'graphiql-form-control-monospace',
-    'custom-input',
   );
   expect(input).not.toHaveAttribute('compact');
   expect(input).not.toHaveAttribute('monospace');

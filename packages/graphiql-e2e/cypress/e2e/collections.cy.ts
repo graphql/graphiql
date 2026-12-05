@@ -55,9 +55,7 @@ describe('Collections saves', () => {
     setQuery('query Saved { id }');
 
     clickSaveOperation();
-    expectBodyFontSize(
-      '.graphiql-save-dialog-input, .graphiql-save-dialog-select',
-    );
+    expectBodyFontSize('[role="dialog"] :is(input, select)');
   });
 
   it('uses the body font size when editing a saved operation inline', () => {
@@ -68,7 +66,7 @@ describe('Collections saves', () => {
 
     cy.get('[aria-label="Show Collections"]').click();
     cy.get('[aria-label="Rename Saved operation"]').click();
-    expectBodyFontSize('.graphiql-collection-item-edit-input');
+    expectBodyFontSize('.graphiql-collection-item-edit-form input');
   });
 
   it('survives reloading before any edit or tab-persistence timer runs', () => {

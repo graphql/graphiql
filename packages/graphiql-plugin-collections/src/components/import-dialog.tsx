@@ -66,7 +66,6 @@ export const ImportDialog: FC<ImportDialogProps> = ({
       <Dialog.Body>
         <div className="graphiql-import-export-section">
           <Textarea
-            className="graphiql-import-export-textarea"
             monospace
             rows={6}
             aria-label="Paste collections export JSON"

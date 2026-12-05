@@ -223,7 +223,6 @@ export const CollectionItemRow: FC<CollectionItemRowProps> = ({
           onClick={e => e.stopPropagation()}
         >
           <Input
-            className="graphiql-collection-item-edit-input"
             compact
             value={editName}
             autoFocus
@@ -241,7 +240,6 @@ export const CollectionItemRow: FC<CollectionItemRowProps> = ({
             }}
           />
           <Input
-            className="graphiql-collection-item-edit-input"
             compact
             value={editDescription}
             placeholder="Description (optional)"

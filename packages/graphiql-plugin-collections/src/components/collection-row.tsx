@@ -93,24 +93,25 @@ export const CollectionRow: FC<CollectionRowProps> = ({
     <div className="graphiql-collection-row">
       <div className="graphiql-collection-header">
         {isRenaming ? (
-          <Input
-            className="graphiql-collection-rename-input"
-            compact
-            value={renameValue}
-            autoFocus
-            onChange={e => setRenameValue(e.target.value)}
-            onBlur={commitRename}
-            onKeyDown={e => {
-              if (e.key === 'Enter') {
-                commitRename();
-              }
-              if (e.key === 'Escape') {
-                setRenameValue(collection.name);
-                setIsRenaming(false);
-              }
-              e.stopPropagation();
-            }}
-          />
+          <div className="graphiql-collection-rename-field">
+            <Input
+              compact
+              value={renameValue}
+              autoFocus
+              onChange={e => setRenameValue(e.target.value)}
+              onBlur={commitRename}
+              onKeyDown={e => {
+                if (e.key === 'Enter') {
+                  commitRename();
+                }
+                if (e.key === 'Escape') {
+                  setRenameValue(collection.name);
+                  setIsRenaming(false);
+                }
+                e.stopPropagation();
+              }}
+            />
+          </div>
         ) : (
           <button
             type="button"

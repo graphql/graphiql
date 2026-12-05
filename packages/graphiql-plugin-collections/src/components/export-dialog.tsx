@@ -42,13 +42,7 @@ export const ExportDialog: FC<ExportDialogProps> = ({ open, onClose }) => {
       </Dialog.Description>
       <Dialog.Body>
         <div className="graphiql-import-export-section">
-          <Textarea
-            readOnly
-            className="graphiql-import-export-textarea"
-            monospace
-            value={exported}
-            rows={12}
-          />
+          <Textarea readOnly monospace value={exported} rows={12} />
           <div className="graphiql-import-export-actions">
             <Button
               type="button"
