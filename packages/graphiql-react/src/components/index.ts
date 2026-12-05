@@ -13,6 +13,14 @@ export { Button, UnStyledButton } from './button';
 export { ButtonGroup } from './button-group';
 export { Dialog } from './dialog';
 export { DropdownMenu } from './dropdown-menu';
+export {
+  Input,
+  Select,
+  Textarea,
+  type InputProps,
+  type SelectProps,
+  type TextareaProps,
+} from './form-control';
 export { MarkdownContent } from './markdown-content';
 export { PortalProvider, usePortalContainer } from './portal';
 export { Spinner } from './spinner';
