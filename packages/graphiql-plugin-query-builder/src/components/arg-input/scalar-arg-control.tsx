@@ -1,3 +1,4 @@
+import { Input } from '@graphiql/react';
 import { type FC } from 'react';
 import { type ArgValue } from '../../lib/document-mutator';
 
@@ -17,14 +18,17 @@ export const ScalarArgControl: FC<ScalarArgControlProps> = ({
   onChange,
 }) => {
   return (
-    <input
-      type={inputType}
-      step={step}
-      aria-label={name}
-      value={value}
-      onChange={e => onChange(e.target.value)}
-      className="graphiql-qb-arg-input"
-    />
+    <span className="graphiql-qb-control-wrapper">
+      <Input
+        compact
+        monospace
+        type={inputType}
+        step={step}
+        aria-label={name}
+        value={value}
+        onChange={e => onChange(e.target.value)}
+      />
+    </span>
   );
 };
 

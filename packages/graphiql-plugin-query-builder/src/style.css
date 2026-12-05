@@ -115,30 +115,12 @@
   flex-direction: column;
 }
 
-/* Filter input shown above long field lists. Inset to align with the field
+/* Filter row shown above long field lists. Inset to align with the field
    rows rather than spanning the full pane width. */
-.graphiql-qb-field-filter {
-  display: block;
-  box-sizing: border-box;
-  width: auto;
+.graphiql-qb-filter-row {
+  display: flex;
+  flex-direction: column;
   margin: 0 var(--px-8) var(--px-6);
-  padding: var(--px-4) var(--px-8);
-  background-color: oklch(var(--fg-default) / 0.08);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  color: oklch(var(--fg-default));
-  font-family: var(--font-family);
-  font-size: var(--font-size-body);
-}
-
-.graphiql-qb-field-filter::placeholder {
-  color: oklch(var(--fg-subtle));
-}
-
-.graphiql-qb-field-filter:focus {
-  outline: none;
-  border-color: oklch(var(--accent-purple));
-  background-color: oklch(var(--bg-canvas));
 }
 
 /* "...N more fields" control that reveals the capped tail of a long field list.
@@ -446,7 +428,6 @@
   gap: var(--px-4);
   margin: var(--px-4) 0 var(--px-4) 38px;
   padding: var(--px-6) var(--px-8);
-  background: oklch(var(--bg-subtle));
   border-radius: var(--radius-md);
   border: 1px solid oklch(var(--border-default));
 }
@@ -470,27 +451,11 @@
    Arg input controls
    ========================================================================= */
 
-/* Element+class selectors (0-1-1) override `.graphiql-container input` (0-1-1)
-   by load-order; they also beat any class-only (0-1-0) that might appear in
-   shared stylesheets. */
-input.graphiql-qb-arg-input,
-select.graphiql-qb-arg-select {
+.graphiql-qb-control-wrapper {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
-  background: oklch(var(--bg-overlay));
-  border: 1px solid oklch(var(--border-strong));
-  border-radius: var(--radius-sm);
-  color: oklch(var(--fg-default));
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-eyebrow);
-  padding: 2px var(--px-6);
-  outline: none;
-  transition: border-color 80ms;
-}
-
-input.graphiql-qb-arg-input:focus,
-select.graphiql-qb-arg-select:focus {
-  border-color: oklch(var(--accent-purple));
 }
 
 .graphiql-qb-arg-checkbox {
@@ -877,23 +842,6 @@ select.graphiql-qb-arg-select:focus {
 .graphiql-qb-fragment-item:hover .graphiql-qb-fragment-actions,
 .graphiql-qb-fragment-actions:focus-within {
   opacity: 1;
-}
-
-.graphiql-qb-fragment-rename {
-  flex: 1;
-  min-width: 0;
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-mono);
-  color: oklch(var(--fg-default));
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-strong));
-  border-radius: var(--radius-sm);
-  padding: 1px var(--px-6);
-}
-
-.graphiql-qb-fragment-rename:focus-visible {
-  outline: 2px solid oklch(var(--accent-purple));
-  outline-offset: 1px;
 }
 
 /* Row actions live in the right-aligned actions cluster, which reveals on row

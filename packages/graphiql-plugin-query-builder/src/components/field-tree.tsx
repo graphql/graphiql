@@ -1,3 +1,4 @@
+import { Input } from '@graphiql/react';
 import {
   type DocumentNode,
   type GraphQLInterfaceType,
@@ -57,15 +58,16 @@ export const FieldTreeList: FC<FieldTreeListProps> = ({ type, path }) => {
   return (
     <div className="graphiql-qb-field-tree">
       {isLong && (
-        <input
-          type="text"
-          className="graphiql-qb-field-filter"
-          style={{ marginLeft: indent }}
-          aria-label="Filter fields"
-          placeholder="Filter fields…"
-          value={filter}
-          onChange={e => setFilter(e.target.value)}
-        />
+        <div className="graphiql-qb-filter-row" style={{ marginLeft: indent }}>
+          <Input
+            compact
+            type="text"
+            aria-label="Filter fields"
+            placeholder="Filter fields…"
+            value={filter}
+            onChange={e => setFilter(e.target.value)}
+          />
+        </div>
       )}
       {visible.map(field => (
         <FieldTreeNode key={field.name} field={field} path={path} />
