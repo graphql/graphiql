@@ -9,7 +9,8 @@
   display: flex;
   align-items: center;
   gap: var(--px-6);
-  padding: var(--px-6) var(--px-16) var(--px-4);
+  padding: var(--px-6) var(--graphiql-doc-explorer-item-inset, var(--px-16))
+    var(--px-4);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -52,7 +53,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--px-4);
-  padding: 5px var(--px-16) 5px var(--px-24);
+  padding-block: 5px;
+  padding-inline: calc(
+      var(--graphiql-doc-explorer-item-inset, var(--px-16)) + var(--px-8)
+    )
+    var(--graphiql-doc-explorer-item-inset, var(--px-16));
 }
 
 .graphiql-doc-explorer-argument--deprecated {
@@ -92,7 +97,7 @@
 }
 
 .graphiql-doc-explorer-arguments-list-show-deprecated {
-  margin: var(--px-8) var(--px-16);
+  margin: var(--px-8) var(--graphiql-doc-explorer-item-inset, var(--px-16));
 }
 
 /* Directives — same eyebrow layout as ArgumentsList */
@@ -103,7 +108,8 @@
 }
 
 .graphiql-doc-explorer-directives-list-header {
-  padding: var(--px-6) var(--px-16) var(--px-4);
+  padding: var(--px-6) var(--graphiql-doc-explorer-item-inset, var(--px-16))
+    var(--px-4);
   color: oklch(var(--fg-subtle));
   font-size: 10px;
   font-weight: 600;
@@ -122,7 +128,11 @@
 }
 
 .graphiql-doc-explorer-directive-row {
-  padding: 5px var(--px-16) 5px var(--px-24);
+  padding-block: 5px;
+  padding-inline: calc(
+      var(--graphiql-doc-explorer-item-inset, var(--px-16)) + var(--px-8)
+    )
+    var(--graphiql-doc-explorer-item-inset, var(--px-16));
   font-family: var(--font-family-mono);
   font-size: 12px;
 }
