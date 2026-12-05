@@ -1,5 +1,6 @@
 ---
 'graphiql': patch
+'@graphiql/react': patch
 ---
 
-Use the shared dialog header spacing and title typography in GraphiQL dialogs.
+Use consistent title typography and header spacing across dialogs, and align the Settings title with its rows at every density.
