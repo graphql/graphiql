@@ -428,7 +428,6 @@
   gap: var(--px-4);
   margin: var(--px-4) 0 var(--px-4) 38px;
   padding: var(--px-6) var(--px-8);
-  background: oklch(var(--bg-subtle));
   border-radius: var(--radius-md);
   border: 1px solid oklch(var(--border-default));
 }
