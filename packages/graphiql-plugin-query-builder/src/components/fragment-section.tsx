@@ -1,4 +1,4 @@
-import { CloseIcon, PenIcon } from '@graphiql/react';
+import { CloseIcon, Input, PenIcon } from '@graphiql/react';
 import type { DocumentNode } from 'graphql';
 import { type FC, useState } from 'react';
 import { listFragmentInfos } from '../lib/document-mutator';
@@ -54,21 +54,24 @@ const FragmentItem: FC<FragmentItemProps> = ({
   if (editing) {
     return (
       <li className="graphiql-qb-fragment-item">
-        <input
-          className="graphiql-qb-fragment-rename"
-          value={draft}
-          autoFocus
-          aria-label={`Rename fragment ${name}`}
-          onChange={e => setDraft(e.target.value)}
-          onBlur={commit}
-          onKeyDown={e => {
-            if (e.key === 'Enter') {
-              commit();
-            } else if (e.key === 'Escape') {
-              cancel();
-            }
-          }}
-        />
+        <span className="graphiql-qb-control-wrapper">
+          <Input
+            compact
+            monospace
+            value={draft}
+            autoFocus
+            aria-label={`Rename fragment ${name}`}
+            onChange={e => setDraft(e.target.value)}
+            onBlur={commit}
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                commit();
+              } else if (e.key === 'Escape') {
+                cancel();
+              }
+            }}
+          />
+        </span>
       </li>
     );
   }
