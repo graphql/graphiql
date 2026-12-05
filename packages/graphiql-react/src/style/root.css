@@ -148,3 +148,8 @@ body.graphiql-dark .graphiql-container {
   outline: 2px solid oklch(var(--accent-blue));
   outline-offset: 2px;
 }
+
+.graphiql-form-control:focus-visible {
+  /* Keep the ring inside fields that sit flush against a pane edge. */
+  outline-offset: -2px;
+}
