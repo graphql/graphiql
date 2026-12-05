@@ -44,7 +44,7 @@ export const ExportDialog: FC<ExportDialogProps> = ({ open, onClose }) => {
         <div className="graphiql-import-export-section">
           <textarea
             readOnly
-            className="graphiql-import-export-textarea"
+            className="graphiql-form-control graphiql-form-control-monospace graphiql-import-export-textarea"
             value={exported}
             rows={12}
           />

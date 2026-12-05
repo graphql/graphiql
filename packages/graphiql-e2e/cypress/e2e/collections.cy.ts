@@ -55,7 +55,9 @@ describe('Collections saves', () => {
     setQuery('query Saved { id }');
 
     clickSaveOperation();
-    expectBodyFontSize('.graphiql-save-dialog-input');
+    expectBodyFontSize(
+      '.graphiql-save-dialog-input, .graphiql-save-dialog-select',
+    );
   });
 
   it('uses the body font size when editing a saved operation inline', () => {

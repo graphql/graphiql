@@ -1,6 +1,7 @@
 @import 'tokens.css';
 @import 'auto-insertion.css';
 @import 'editor.css';
+@import 'form-control.css';
 
 /* a very simple box-model reset, intentionally does not include pseudo elements */
 .graphiql-container * {
@@ -116,9 +117,10 @@ body.graphiql-dark .graphiql-container {
     line-height: var(--line-height);
   }
 
-  & input {
+  & input:where(:not(.graphiql-form-control)) {
     color: oklch(var(--fg-default));
     font-family: var(--font-family);
+    font-size: var(--font-size-caption);
 
     &::placeholder {
       color: oklch(var(--fg-muted));
@@ -134,11 +136,6 @@ body.graphiql-dark .graphiql-container {
   }
 }
 
-/* Let component styles override the default input font size. */
-:where(.graphiql-container, .graphiql-dialog) input {
-  font-size: var(--font-size-caption, inherit);
-}
-
 /*
  * Global focus ring. Any keyboard-focused control inside the app (and inside
  * portaled dialogs) gets a visible outline in the blue accent, which clears
@@ -146,7 +143,8 @@ body.graphiql-dark .graphiql-container {
  * need a different offset can still override `outline-offset` locally.
  */
 .graphiql-container :focus-visible,
-.graphiql-dialog :focus-visible {
+.graphiql-dialog :focus-visible,
+.graphiql-form-control:focus-visible {
   outline: 2px solid oklch(var(--accent-blue));
   outline-offset: 2px;
 }

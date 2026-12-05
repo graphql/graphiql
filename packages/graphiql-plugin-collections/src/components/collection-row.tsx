@@ -94,7 +94,7 @@ export const CollectionRow: FC<CollectionRowProps> = ({
       <div className="graphiql-collection-header">
         {isRenaming ? (
           <input
-            className="graphiql-collection-rename-input"
+            className="graphiql-form-control graphiql-form-control-compact graphiql-collection-rename-input"
             value={renameValue}
             autoFocus
             onChange={e => setRenameValue(e.target.value)}

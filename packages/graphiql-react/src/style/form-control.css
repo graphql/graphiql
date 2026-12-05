@@ -1,0 +1,23 @@
+.graphiql-form-control {
+  background: oklch(var(--bg-subtle));
+  border: 1px solid oklch(var(--border-default));
+  border-radius: var(--radius-sm);
+  color: oklch(var(--fg-default));
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  padding: var(--px-6) var(--px-8);
+
+  &::placeholder {
+    color: oklch(var(--fg-muted));
+  }
+
+  &.graphiql-form-control-compact {
+    padding: 2px var(--px-6);
+  }
+
+  &.graphiql-form-control-monospace {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-mono);
+  }
+}

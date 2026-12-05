@@ -1,6 +1,7 @@
 ---
 '@graphiql/react': patch
+'@graphiql/plugin-collections': patch
 'graphiql': patch
 ---
 
-Use the selected body font size for inputs in the Collections save dialog and inline editor.
+Use GraphiQL's shared form styles in Collections. The save dialog and inline editors now use the selected body font size.

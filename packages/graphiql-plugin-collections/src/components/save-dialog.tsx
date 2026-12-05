@@ -70,7 +70,7 @@ const SaveDialogForm: FC<{ initialName: string }> = ({ initialName }) => {
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="Unnamed operation"
-              className="graphiql-save-dialog-input"
+              className="graphiql-form-control graphiql-save-dialog-input"
               autoFocus
             />
           </label>
@@ -81,7 +81,7 @@ const SaveDialogForm: FC<{ initialName: string }> = ({ initialName }) => {
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Description (optional)"
-              className="graphiql-save-dialog-input"
+              className="graphiql-form-control graphiql-save-dialog-input"
             />
           </label>
           <label className="graphiql-save-dialog-field">
@@ -89,7 +89,7 @@ const SaveDialogForm: FC<{ initialName: string }> = ({ initialName }) => {
             <select
               value={selectedCollectionId}
               onChange={e => setSelectedCollectionId(e.target.value)}
-              className="graphiql-save-dialog-select"
+              className="graphiql-form-control graphiql-save-dialog-select"
             >
               <option value={NEW_COLLECTION}>+ New collection</option>
               {collections.map(c => (
@@ -107,7 +107,7 @@ const SaveDialogForm: FC<{ initialName: string }> = ({ initialName }) => {
                 value={newCollectionName}
                 onChange={e => setNewCollectionName(e.target.value)}
                 placeholder="Collection name"
-                className="graphiql-save-dialog-input"
+                className="graphiql-form-control graphiql-save-dialog-input"
               />
             </label>
           )}
