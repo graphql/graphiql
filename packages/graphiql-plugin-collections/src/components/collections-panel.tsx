@@ -444,7 +444,7 @@ export const CollectionsPanel: FC<CollectionsPanelProps> = ({
 
   return (
     <div
-      className={`graphiql-collections-panel${isDragOver ? ' graphiql-collections-drop-active' : ''}`}
+      className={`graphiql-collections-panel graphiql-side-panel-content${isDragOver ? ' graphiql-collections-drop-active' : ''}`}
       onDragOver={e => {
         if (!allowImport || !e.dataTransfer.types.includes('Files')) {
           return;

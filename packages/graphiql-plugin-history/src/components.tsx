@@ -47,7 +47,10 @@ export const History: FC = () => {
   ) : undefined;
 
   return (
-    <section aria-label="History" className="graphiql-history">
+    <section
+      aria-label="History"
+      className="graphiql-history graphiql-side-panel-content"
+    >
       <PanelHeader
         title="History"
         subtitle="Last 20 runs."

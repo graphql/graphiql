@@ -11,7 +11,7 @@
 }
 
 .graphiql-collections-status {
-  padding: var(--px-4) var(--px-12);
+  padding-block: var(--px-4);
   font-size: var(--font-size-eyebrow);
   color: oklch(var(--accent-green));
 }
@@ -27,7 +27,7 @@
 
 .graphiql-collections-empty,
 .graphiql-collections-loading {
-  padding: var(--px-8) var(--px-12);
+  padding-block: var(--px-8);
   color: oklch(var(--fg-subtle));
   font-size: var(--font-size-eyebrow);
 }
@@ -36,7 +36,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--px-6) var(--px-8);
+  padding-block: var(--px-6);
   border-bottom: 1px solid oklch(var(--border-default) / 0.5);
   gap: var(--px-4);
   flex-shrink: 0;
@@ -77,7 +77,7 @@
   display: flex;
   align-items: center;
   gap: var(--px-8);
-  padding: var(--px-8) var(--px-12);
+  padding-block: var(--px-8);
   cursor: pointer;
   user-select: none;
 }
@@ -198,7 +198,8 @@
 }
 
 .graphiql-collection-empty-hint {
-  padding: var(--px-6) var(--px-12) var(--px-8) var(--px-20);
+  padding-block: var(--px-6) var(--px-8);
+  padding-inline-start: var(--px-8);
   font-size: var(--font-size-eyebrow);
   color: oklch(var(--fg-subtle));
   font-style: italic;
@@ -208,7 +209,8 @@
   display: flex;
   align-items: center;
   gap: var(--px-8);
-  padding: var(--px-6) var(--px-12) var(--px-6) var(--px-20);
+  padding-block: var(--px-6);
+  padding-inline-start: var(--px-8);
   cursor: pointer;
 }
 

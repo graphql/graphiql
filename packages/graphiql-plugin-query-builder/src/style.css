@@ -30,7 +30,7 @@
    ========================================================================= */
 
 .graphiql-qb-empty {
-  padding: var(--px-16);
+  padding-block: var(--px-16);
   color: oklch(var(--fg-subtle));
   font-size: var(--font-size-body);
   font-family: var(--font-family);
@@ -53,7 +53,7 @@
   align-items: center;
   gap: var(--px-8);
   width: 100%;
-  padding: var(--px-6) var(--px-14);
+  padding: var(--px-6) 0;
   border: none;
   border-bottom: 1px solid oklch(var(--border-default));
   background: oklch(var(--bg-elevated));
@@ -211,7 +211,7 @@
   display: flex;
   align-items: center;
   gap: var(--px-6);
-  padding: 3px var(--px-14) 3px var(--px-8);
+  padding: 3px var(--px-8);
   border-radius: var(--radius-sm);
   min-height: 26px;
   cursor: default;
@@ -687,7 +687,7 @@ select.graphiql-qb-arg-select:focus {
 }
 
 .graphiql-qb-possible-types-header {
-  padding: 3px var(--px-14) 3px var(--px-8);
+  padding: 3px var(--px-8);
   border-radius: var(--radius-sm);
   min-height: 26px;
 }
@@ -724,7 +724,7 @@ select.graphiql-qb-arg-select:focus {
   display: flex;
   align-items: center;
   gap: var(--px-6);
-  padding: 3px var(--px-14) 3px var(--px-8);
+  padding: 3px var(--px-8);
   border-radius: var(--radius-sm);
   min-height: 26px;
   cursor: default;
@@ -769,7 +769,6 @@ select.graphiql-qb-arg-select:focus {
 
 .graphiql-qb-fragment-section {
   margin-top: var(--px-16);
-  padding: 0 var(--px-14);
   border-top: 1px solid oklch(var(--border-default));
   padding-top: var(--px-12);
 }
@@ -806,7 +805,7 @@ select.graphiql-qb-arg-select:focus {
   align-items: center;
   gap: var(--px-8);
   min-height: 30px;
-  padding: var(--px-6) var(--px-8) var(--px-6) var(--px-14);
+  padding: var(--px-6) var(--px-8);
   border-radius: var(--radius-sm);
   transition: background 80ms;
 }
@@ -1038,7 +1037,7 @@ select.graphiql-qb-arg-select:focus {
   display: flex;
   flex-direction: column;
   gap: var(--px-12);
-  padding: var(--px-12) var(--px-14) var(--px-12);
+  padding-block: var(--px-12);
   border-bottom: 1px solid oklch(var(--border-default));
   margin-bottom: var(--px-8);
 }

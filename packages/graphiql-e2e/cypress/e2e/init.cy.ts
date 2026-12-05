@@ -57,6 +57,36 @@ describe('GraphiQL On Initialization', () => {
     );
   });
 
+  it('Aligns headings and content in the built-in sidebar panes', () => {
+    cy.visitGraphiQL();
+
+    const panes = [
+      ['Documentation Explorer', '.graphiql-doc-explorer-schema-root-row'],
+      ['History', '.graphiql-history-empty'],
+      ['Collections', '.graphiql-collections-empty'],
+      ['Query Builder', '.graphiql-qb-op-header'],
+    ] as const;
+    for (const [title, content] of panes) {
+      cy.showPlugin(title);
+      cy.get(`.graphiql-side-panel[aria-label="${title}"]`).within(() => {
+        for (const selector of ['.graphiql-panel-header-title', content]) {
+          cy.get(selector)
+            .first()
+            .should($item => {
+              const item = $item[0];
+              const pane = item.closest('.graphiql-side-panel')!;
+              const padding = parseFloat(getComputedStyle(item).paddingLeft);
+              const inset =
+                item.getBoundingClientRect().left -
+                pane.getBoundingClientRect().left +
+                padding;
+              expect(inset, `${title} ${selector}`).to.be.closeTo(16, 0.5);
+            });
+        }
+      });
+    }
+  });
+
   it('Executes a GraphQL query over HTTP that has the expected result', () => {
     cy.visitGraphiQL({ query: testQuery });
     cy.clickExecuteQuery();
