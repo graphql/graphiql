@@ -74,7 +74,7 @@ import { glob } from 'fast-glob';
 import { isProjectSDLOnly, unwrapProjectSchema } from './common';
 import { DefinitionQueryResponse } from 'graphql-language-service/src/interface';
 import { default as debounce } from 'debounce-promise';
-import { loadDotEnv } from './loadDotEnv';
+import { warnUnquotedEnvHashes } from './warnUnquotedEnvHashes';
 
 const configDocLink =
   'https://www.npmjs.com/package/graphql-language-service-server#user-content-graphql-configuration-file';
@@ -217,7 +217,10 @@ export class MessageProcessor {
       ? this._settings?.load?.rootDir
       : this._rootPath;
     if (settings?.dotEnvPath) {
-      loadDotEnv(path.resolve(rootDir, settings.dotEnvPath), this._logger);
+      const envPath = path.resolve(rootDir, settings.dotEnvPath);
+      const { parsed }: { parsed?: Record<string, string> } =
+        require('dotenv').config({ path: envPath });
+      warnUnquotedEnvHashes(envPath, parsed, this._logger);
     }
     this._rootPath = rootDir;
     this._loadConfigOptions = {

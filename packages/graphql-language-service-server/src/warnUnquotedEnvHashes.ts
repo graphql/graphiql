@@ -6,12 +6,23 @@ const assignment = /^\s*([\w.-]+)\s*=\s*(.*)?\s*$/;
 const quotedValue =
   /^(?:"(?:\\"|[^"])*"|'(?:\\'|[^'])*'|`(?:\\`|[^`])*`)(?=\s*(?:#|$))/;
 
-export function loadDotEnv(filePath: string, logger: Logger) {
+/**
+ * Remove this warning and its call when the language server upgrades to a
+ * dotenv major that treats unquoted hashes as comments.
+ */
+export function warnUnquotedEnvHashes(
+  filePath: string,
+  parsed: Record<string, string> | undefined,
+  logger: Logger,
+) {
+  if (!parsed || !Object.values(parsed).some(value => value.includes('#'))) {
+    return;
+  }
+
   let source: string;
   try {
     source = readFileSync(filePath, 'utf8');
   } catch {
-    // Keep optional environment files silent when they cannot be read.
     return;
   }
 
@@ -29,12 +40,8 @@ export function loadDotEnv(filePath: string, logger: Logger) {
     }
   }
 
-  const parsed: Record<string, string> = require('dotenv').parse(source);
   for (const [key, value] of Object.entries(parsed)) {
-    if (!Object.hasOwn(process.env, key)) {
-      process.env[key] = value;
-    }
-    if (unquotedHashKeys.has(key)) {
+    if (value.includes('#') && unquotedHashKeys.has(key)) {
       logger.warn(
         `Unquoted # in ${key} in ${filePath} will start a comment in a future major version of graphql-language-service-server. Quote the value to preserve a literal #.`,
       );
