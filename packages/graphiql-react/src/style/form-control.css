@@ -21,3 +21,7 @@
     font-size: var(--font-size-mono);
   }
 }
+
+textarea.graphiql-form-control {
+  resize: vertical;
+}

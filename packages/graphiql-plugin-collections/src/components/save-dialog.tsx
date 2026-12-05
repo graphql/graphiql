@@ -1,5 +1,5 @@
 import { FC, useState } from 'react';
-import { Button, Dialog } from '@graphiql/react';
+import { Button, Dialog, Input, Select } from '@graphiql/react';
 import { useCollectionsStore, collectionsStore } from '../store';
 
 const NEW_COLLECTION = '__new__';
@@ -65,31 +65,28 @@ const SaveDialogForm: FC<{ initialName: string }> = ({ initialName }) => {
         <Dialog.Body>
           <label className="graphiql-save-dialog-field">
             <span>Operation name</span>
-            <input
+            <Input
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="Unnamed operation"
-              className="graphiql-form-control graphiql-save-dialog-input"
               autoFocus
             />
           </label>
           <label className="graphiql-save-dialog-field">
             <span>Description</span>
-            <input
+            <Input
               type="text"
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Description (optional)"
-              className="graphiql-form-control graphiql-save-dialog-input"
             />
           </label>
           <label className="graphiql-save-dialog-field">
             <span>Collection</span>
-            <select
+            <Select
               value={selectedCollectionId}
               onChange={e => setSelectedCollectionId(e.target.value)}
-              className="graphiql-form-control graphiql-save-dialog-select"
             >
               <option value={NEW_COLLECTION}>+ New collection</option>
               {collections.map(c => (
@@ -97,17 +94,16 @@ const SaveDialogForm: FC<{ initialName: string }> = ({ initialName }) => {
                   {c.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           {selectedCollectionId === NEW_COLLECTION && (
             <label className="graphiql-save-dialog-field">
               <span>Collection name</span>
-              <input
+              <Input
                 type="text"
                 value={newCollectionName}
                 onChange={e => setNewCollectionName(e.target.value)}
                 placeholder="Collection name"
-                className="graphiql-form-control graphiql-save-dialog-input"
               />
             </label>
           )}

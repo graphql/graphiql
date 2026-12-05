@@ -1,5 +1,11 @@
 import { FC, useEffect, useRef, useState } from 'react';
-import { MethodPill, PenIcon, CopyIcon, TrashIcon } from '@graphiql/react';
+import {
+  Input,
+  MethodPill,
+  PenIcon,
+  CopyIcon,
+  TrashIcon,
+} from '@graphiql/react';
 import type { CollectionItem } from '../types';
 import { getDocumentMethod } from '../operation-method';
 import UploadIcon from '../icons/upload.svg?react';
@@ -216,8 +222,8 @@ export const CollectionItemRow: FC<CollectionItemRowProps> = ({
           className="graphiql-collection-item-edit-form"
           onClick={e => e.stopPropagation()}
         >
-          <input
-            className="graphiql-form-control graphiql-form-control-compact graphiql-collection-item-edit-input"
+          <Input
+            compact
             value={editName}
             autoFocus
             placeholder={item.name}
@@ -233,8 +239,8 @@ export const CollectionItemRow: FC<CollectionItemRowProps> = ({
               e.stopPropagation();
             }}
           />
-          <input
-            className="graphiql-form-control graphiql-form-control-compact graphiql-collection-item-edit-input"
+          <Input
+            compact
             value={editDescription}
             placeholder="Description (optional)"
             onChange={e => setEditDescription(e.target.value)}

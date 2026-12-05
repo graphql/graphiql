@@ -115,7 +115,9 @@
   white-space: nowrap;
 }
 
-.graphiql-collection-rename-input {
+.graphiql-collection-rename-field {
+  display: flex;
+  flex-direction: column;
   flex: 1;
 }
 
@@ -275,10 +277,6 @@
   gap: var(--px-4);
 }
 
-.graphiql-collection-item-edit-input {
-  width: 100%;
-}
-
 /* Save dialog */
 .graphiql-save-dialog-field {
   display: flex;
@@ -293,11 +291,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--px-8);
-}
-
-.graphiql-import-export-textarea {
-  width: 100%;
-  resize: vertical;
 }
 
 .graphiql-import-export-actions {
