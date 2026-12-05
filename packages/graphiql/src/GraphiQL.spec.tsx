@@ -316,31 +316,34 @@ describe('GraphiQL', () => {
       });
     });
 
-    it('reveals the plugin pane when Cmd/Ctrl+K opens the doc explorer', async () => {
-      const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+    it('opens and focuses Docs search only for Cmd/Ctrl+K inside GraphiQL', async () => {
+      const { container, getByRole } = render(
+        <>
+          <button type="button">Host search</button>
+          <GraphiQL fetcher={noOpFetcher} schema={simpleSchema} />
+        </>,
+      );
 
       const pane = container.querySelector('.graphiql-plugin');
       await waitFor(() => {
         expect(pane).not.toBeVisible();
       });
 
-      act(() => {
-        window.dispatchEvent(
-          new KeyboardEvent('keydown', {
-            code: 'KeyK',
-            metaKey: isMacOs,
-            ctrlKey: !isMacOs,
-            bubbles: true,
-            cancelable: true,
-          }),
-        );
-      });
+      const shortcut = {
+        code: 'KeyK',
+        metaKey: isMacOs,
+        ctrlKey: !isMacOs,
+      };
+      const hostButton = getByRole('button', { name: 'Host search' });
+      expect(fireEvent.keyDown(hostButton, shortcut)).toBe(true);
+      expect(pane).not.toBeVisible();
+
+      const settingsButton = getByRole('button', { name: 'Settings' });
+      expect(fireEvent.keyDown(settingsButton, shortcut)).toBe(false);
 
       await waitFor(() => {
         expect(pane).toBeVisible();
-        expect(
-          container.querySelector('.graphiql-doc-explorer'),
-        ).toBeInTheDocument();
+        expect(getByRole('combobox', { name: /^Search / })).toHaveFocus();
       });
     });
   }); // plugins
