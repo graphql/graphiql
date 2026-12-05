@@ -58,7 +58,7 @@ export function createEditor(
       verticalScrollbarSize: 10,
     },
     scrollBeyondLastLine: false, // cleans up unnecessary "padding-bottom" on each editor
-    fontFamily: '"Fira Code"',
+    fontFamily: '"Fira Code", ui-monospace, monospace',
     // Disable Fira Code's ligatures without regressing the Windows caret fix.
     // This is deliberately an explicit `font-feature-settings` string, not
     // `false`: Monaco only takes its monospace caret-measurement fast path when
