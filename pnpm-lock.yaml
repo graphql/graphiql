@@ -1324,8 +1324,8 @@ importers:
         specifier: ^3.1.2
         version: 3.1.2
       dotenv:
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 18.0.10
+        version: 18.0.10
       fast-glob:
         specifier: ^3.2.7
         version: 3.3.3
@@ -1468,8 +1468,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       dotenv:
-        specifier: 10.0.0
-        version: 10.0.0
+        specifier: 18.0.10
+        version: 18.0.10
       graphql:
         specifier: ^17.1.0
         version: 17.1.0
@@ -7593,9 +7593,10 @@ packages:
   dot-case@3.0.4:
     resolution: {integrity: sha512-Kv5nKlh6yRrdrGvxeJ2e5y2eRUpkUosIW4A2AS38zwSz27zu7ufDwQPi5Jhs3XAlGNetl3bmnGhQsMtkKJnj3w==}
 
-  dotenv@10.0.0:
-    resolution: {integrity: sha512-rlBi9d8jpv9Sf1klPjNfFAuWDjKLwTIJJ/VxtoTwIR6hnZxcEOQCZg2oIL3MWBYw5GpUDKOEnND7LXTbIpQ03Q==}
-    engines: {node: '>=10'}
+  dotenv@18.0.10:
+    resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
+    engines: {node: '>=12'}
+    hasBin: true
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -18158,7 +18159,7 @@ snapshots:
       no-case: 3.0.4
       tslib: 2.9.1
 
-  dotenv@10.0.0: {}
+  dotenv@18.0.10: {}
 
   dunder-proto@1.0.1:
     dependencies:
