@@ -119,7 +119,6 @@ body.graphiql-dark .graphiql-container {
   & input {
     color: oklch(var(--fg-default));
     font-family: var(--font-family);
-    font-size: var(--font-size-caption);
 
     &::placeholder {
       color: oklch(var(--fg-muted));
@@ -133,6 +132,11 @@ body.graphiql-dark .graphiql-container {
       outline: oklch(var(--accent-blue)) auto 1px;
     }
   }
+}
+
+/* Let component styles override the default input font size. */
+:where(.graphiql-container, .graphiql-dialog) input {
+  font-size: var(--font-size-caption, inherit);
 }
 
 /*
