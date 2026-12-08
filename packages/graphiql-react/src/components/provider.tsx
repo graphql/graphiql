@@ -159,7 +159,7 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
   externalFragments,
   onEditOperationName,
   onTabChange,
-  shouldPersistHeaders = false,
+  shouldPersistHeaders,
   onCopyQuery,
   onPrettifyQuery = DEFAULT_PRETTIFY_QUERY,
 
@@ -247,24 +247,27 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
         props.initialVariables ?? storage.get(STORAGE_KEY.variables);
       const headers = props.initialHeaders ?? storage.get(STORAGE_KEY.headers);
 
+      // The setting a user chose wins over the prop, unless the prop is `false`.
+      // An unset prop must not count as `false`, or the stored choice is lost
+      // on every reload.
+      const storedPersistHeaders = storage.get(STORAGE_KEY.persistHeaders);
+      const $shouldPersistHeaders =
+        shouldPersistHeaders !== false && storedPersistHeaders !== null
+          ? storedPersistHeaders === 'true'
+          : shouldPersistHeaders === true;
+
       const { tabs, activeTabIndex } = getDefaultTabState({
         defaultHeaders,
         defaultQuery,
         defaultTabs,
         headers,
         query,
-        shouldPersistHeaders,
+        shouldPersistHeaders: $shouldPersistHeaders,
         storage,
         variables,
       });
 
       const activeTab = tabs[activeTabIndex];
-      const isStored = storage.get(STORAGE_KEY.persistHeaders) !== null;
-
-      const $shouldPersistHeaders =
-        shouldPersistHeaders !== false && isStored
-          ? storage.get(STORAGE_KEY.persistHeaders) === 'true'
-          : shouldPersistHeaders;
 
       const store = create<SlicesWithActions>((...args) => {
         const storageSlice = createStorageSlice({ storage })(...args);
