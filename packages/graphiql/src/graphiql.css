@@ -351,3 +351,9 @@ button.graphiql-tab-strip-action {
 .graphiql-container svg {
   pointer-events: none;
 }
+
+.graphiql-tooltip-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-8);
+}

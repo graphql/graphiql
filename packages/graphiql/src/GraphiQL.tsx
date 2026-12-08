@@ -18,7 +18,10 @@ import {
   ChevronUpIcon,
   CopyIcon,
   GraphiQLProvider,
+  KeycapHint,
   MergeIcon,
+  MODIFIER,
+  type KeycapHintProps,
   PlusIcon,
   PortalProvider,
   PrettifyIcon,
@@ -231,6 +234,27 @@ const LABEL = {
   copy: 'Copy operation',
   save: 'Save operation',
 };
+
+// Keep in sync with `KEY_MAP` in `@graphiql/react`. Prettify, merge and copy
+// are bound to Ctrl on every platform; save uses Cmd on macOS.
+const SHORTCUT: Record<
+  'prettify' | 'merge' | 'copy' | 'save',
+  KeycapHintProps['keys']
+> = {
+  prettify: [MODIFIER.Shift, MODIFIER.Ctrl, 'P'],
+  merge: [MODIFIER.Shift, MODIFIER.Ctrl, 'M'],
+  copy: [MODIFIER.Shift, MODIFIER.Ctrl, 'C'],
+  save: [MODIFIER.Meta, 'S'],
+};
+
+function withShortcut(label: string, keys: KeycapHintProps['keys']): ReactNode {
+  return (
+    <span className="graphiql-tooltip-shortcut">
+      <span>{label}</span>
+      <KeycapHint keys={keys} ariaLabel={`${label} shortcut`} />
+    </span>
+  );
+}
 
 export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
   forcedTheme,
@@ -546,7 +570,12 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                         </UnStyledButton>
                       </Tooltip>
                       <div className="graphiql-tab-strip-actions">
-                        <Tooltip label={LABEL.prettify}>
+                        <Tooltip
+                          label={withShortcut(
+                            LABEL.prettify,
+                            SHORTCUT.prettify,
+                          )}
+                        >
                           <UnStyledButton
                             type="button"
                             className="graphiql-tab-strip-action"
@@ -556,7 +585,9 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                             <PrettifyIcon aria-hidden="true" />
                           </UnStyledButton>
                         </Tooltip>
-                        <Tooltip label={LABEL.merge}>
+                        <Tooltip
+                          label={withShortcut(LABEL.merge, SHORTCUT.merge)}
+                        >
                           <UnStyledButton
                             type="button"
                             className="graphiql-tab-strip-action"
@@ -566,7 +597,9 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                             <MergeIcon aria-hidden="true" />
                           </UnStyledButton>
                         </Tooltip>
-                        <Tooltip label={LABEL.copy}>
+                        <Tooltip
+                          label={withShortcut(LABEL.copy, SHORTCUT.copy)}
+                        >
                           <UnStyledButton
                             type="button"
                             className="graphiql-tab-strip-action"
@@ -578,7 +611,11 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                         </Tooltip>
                         {canSave && (
                           <Tooltip
-                            label={isSaving ? 'Saving operation' : LABEL.save}
+                            label={
+                              isSaving
+                                ? 'Saving operation'
+                                : withShortcut(LABEL.save, SHORTCUT.save)
+                            }
                           >
                             <UnStyledButton
                               type="button"
