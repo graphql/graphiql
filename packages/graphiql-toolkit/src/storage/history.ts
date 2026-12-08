@@ -157,6 +157,26 @@ export class HistoryStore {
     this.queries = [...this.history.items, ...this.favorite.items];
   }
 
+  /**
+   * Remove the headers from every saved history and favorite item, for when
+   * headers should not be persisted.
+   * @returns Whether any item had headers.
+   */
+  clearHeaders() {
+    let cleared = false;
+    for (const store of [this.history, this.favorite]) {
+      if (store.items.some(item => item.headers !== undefined)) {
+        store.items = store.items.map(({ headers: _headers, ...item }) => item);
+        store.save();
+        cleared = true;
+      }
+    }
+    if (cleared) {
+      this.queries = [...this.history.items, ...this.favorite.items];
+    }
+    return cleared;
+  }
+
   deleteHistory = (
     { query, variables, headers, operationName, favorite }: QueryStoreItem,
     clearFavorites = false,
