@@ -136,7 +136,11 @@ export const HistoryItem: FC<QueryHistoryItemProps> = props => {
     const { query, variables, headers } = props.item;
     queryEditor?.setValue(query ?? '');
     variableEditor?.setValue(variables ?? '');
-    headerEditor?.setValue(headers ?? '');
+    // An item saved without headers (`shouldPersistHeaders` was off) keeps
+    // the headers that are in the editor
+    if (headers !== undefined) {
+      headerEditor?.setValue(headers);
+    }
     setActive(props.item);
   };
 

@@ -39,4 +39,40 @@ describe('HistoryStore', () => {
       expect(store.history.items[0]?.operation).toBe('query');
     });
   });
+
+  describe('clearHeaders', () => {
+    const query = '{ user { id } }';
+    const headers = '{"Authorization":"Bearer secret"}';
+
+    it('removes the headers from saved history and favorites', () => {
+      const storage = createStorage();
+      const store = new HistoryStore(storage, 20);
+      store.updateHistory({ query, headers });
+      store.toggleFavorite({ query: '{ me { id } }', headers });
+
+      expect(store.clearHeaders()).toBe(true);
+
+      expect(store.queries.map(item => item.headers)).toEqual([
+        undefined,
+        undefined,
+      ]);
+      expect(storage.get('queries')).not.toContain('secret');
+      expect(storage.get('favorites')).not.toContain('secret');
+      const reloaded = new HistoryStore(storage, 20);
+      expect(reloaded.queries.map(item => item.query)).toEqual([
+        query,
+        '{ me { id } }',
+      ]);
+    });
+
+    it('leaves the storage alone when no item has headers', () => {
+      const storage = createStorage();
+      const store = new HistoryStore(storage, 20);
+      store.updateHistory({ query });
+      const saved = storage.get('queries');
+
+      expect(store.clearHeaders()).toBe(false);
+      expect(storage.get('queries')).toBe(saved);
+    });
+  });
 });

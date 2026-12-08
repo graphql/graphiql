@@ -117,15 +117,31 @@ export const HistoryStore: FC<HistoryStoreProps> = ({
   maxHistoryLength = 20,
   children,
 }) => {
-  const { isFetching, tabs, activeTabIndex, storage } = useGraphiQL(
-    pick('isFetching', 'tabs', 'activeTabIndex', 'storage'),
-  );
+  const { isFetching, tabs, activeTabIndex, storage, shouldPersistHeaders } =
+    useGraphiQL(
+      pick(
+        'isFetching',
+        'tabs',
+        'activeTabIndex',
+        'storage',
+        'shouldPersistHeaders',
+      ),
+    );
   const activeTab = tabs[activeTabIndex]!;
   const historyStorage = new ToolkitHistoryStore(storage, maxHistoryLength);
 
   useEffect(() => {
     historyStore.setState({ historyStorage });
   }, [historyStorage]); // eslint-disable-line react-hooks/exhaustive-deps -- false positive, code is optimized by React Compiler
+
+  useEffect(() => {
+    // Headers often hold credentials, so like the tabs, history keeps them
+    // only while `shouldPersistHeaders` is on. This also drops headers saved
+    // before it was turned off.
+    if (!shouldPersistHeaders && historyStorage.clearHeaders()) {
+      historyStore.setState({ historyStorage });
+    }
+  }, [shouldPersistHeaders, historyStorage]); // eslint-disable-line react-hooks/exhaustive-deps -- false positive, code is optimized by React Compiler
 
   useEffect(() => {
     if (!isFetching) {
@@ -135,10 +151,12 @@ export const HistoryStore: FC<HistoryStoreProps> = ({
     addToHistory({
       query: activeTab.query ?? undefined,
       variables: activeTab.variables ?? undefined,
-      headers: activeTab.headers ?? undefined,
+      headers: shouldPersistHeaders
+        ? (activeTab.headers ?? undefined)
+        : undefined,
       operationName: activeTab.operationName ?? undefined,
     });
-  }, [isFetching, activeTab]);
+  }, [isFetching, activeTab, shouldPersistHeaders]);
 
   return children as ReactElement;
 };
