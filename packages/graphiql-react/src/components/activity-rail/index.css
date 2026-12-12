@@ -83,6 +83,10 @@
   outline-offset: 2px;
 }
 
+.graphiql-activity-rail-settings + .graphiql-activity-rail-settings {
+  margin-top: var(--px-4);
+}
+
 .graphiql-activity-rail-settings svg {
   width: var(--icon-size-lg);
   height: var(--icon-size-lg);

@@ -901,7 +901,56 @@ describe('GraphiQL', () => {
     });
   });
 
+  describe('Short Keys dialog', () => {
+    it('opens from the activity rail and returns focus to its button', async () => {
+      const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+      const button = container.querySelector<HTMLButtonElement>(
+        '[aria-label="Keyboard shortcuts"]',
+      )!;
+      expect(button).toBeInTheDocument();
+
+      await act(async () => {
+        fireEvent.click(button);
+        await new Promise(resolve => setTimeout(resolve, 0));
+      });
+      const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
+      expect(dialog).toHaveTextContent('Short Keys');
+      expect(dialog).toHaveTextContent('Prettify editors');
+
+      await act(async () => {
+        fireEvent.keyDown(dialog, { key: 'Escape' });
+        await new Promise(resolve => setTimeout(resolve, 0));
+      });
+      await waitFor(() => {
+        expect(document.querySelector('[role="dialog"]')).toBeNull();
+      });
+      expect(button).toHaveFocus();
+    });
+  });
+
   describe('tab strip actions', () => {
+    it.each([
+      ['Prettify editors', 'Prettify editors shortcut'],
+      ['Merge fragments', 'Merge fragments shortcut'],
+      ['Copy operation', 'Copy operation shortcut'],
+      ['Save operation', 'Save operation shortcut'],
+    ])('shows the shortcut in the %s tooltip', async (label, hint) => {
+      const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+      const button = container.querySelector<HTMLButtonElement>(
+        `[aria-label="${label}"]`,
+      )!;
+
+      await act(async () => {
+        fireEvent.focus(button);
+        await new Promise(resolve => setTimeout(resolve, 0));
+      });
+      await waitFor(() => {
+        expect(
+          document.querySelector(`[aria-label="${hint}"]`),
+        ).toBeInTheDocument();
+      });
+    });
+
     it('renders exactly one prettify, merge, copy, and save action', async () => {
       const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
 
