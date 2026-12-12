@@ -248,8 +248,8 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
       const headers = props.initialHeaders ?? storage.get(STORAGE_KEY.headers);
 
       // The setting a user chose wins over the prop, unless the prop is `false`.
-      // An unset prop must not count as `false`, or the stored choice is lost
-      // on every reload.
+      // An unset prop must not count as `false`, or the stored choice will be
+      // lost on every reload.
       const storedPersistHeaders = storage.get(STORAGE_KEY.persistHeaders);
       const $shouldPersistHeaders =
         shouldPersistHeaders !== false && storedPersistHeaders !== null
