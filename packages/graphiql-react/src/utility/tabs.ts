@@ -127,21 +127,33 @@ export function getDefaultTabState({
         }
       }
 
-      // The individual query/variables/headers storage keys are only written
-      // on edit. When all of them are empty there is no editor state to
-      // restore into a tab — pushing one anyway would add an empty tab on
-      // every reload of a session that never touched the editors.
-      const hasStoredEditorState =
-        query != null || variables != null || headersForHash != null;
+      // The individual query/variables/headers storage keys are each written
+      // only when that editor changes, so a key can be empty while the tab
+      // it was written from has a value. When every key that was written
+      // matches the stored active tab, there is nothing new to restore:
+      // pushing a tab anyway would add one on every reload, including when
+      // no editor was touched at all.
+      const storedActiveTabIndex = Math.min(
+        Math.max(parsed.activeTabIndex, 0),
+        parsed.tabs.length - 1,
+      );
+      const storedActiveTab = parsed.tabs[storedActiveTabIndex];
+      const matchesStoredActiveTab =
+        storedActiveTab !== undefined &&
+        (
+          [
+            [query, storedActiveTab.query],
+            [variables, storedActiveTab.variables],
+            [headersForHash, storedActiveTab.headers],
+          ] as const
+        ).every(
+          ([stored, current]) => stored == null || stored === (current ?? ''),
+        );
 
       if (matchingTabIndex >= 0) {
         parsed.activeTabIndex = matchingTabIndex;
-      } else if (!hasStoredEditorState && parsed.tabs.length > 0) {
-        // Keep the stored active tab, but make sure the index is in range.
-        parsed.activeTabIndex = Math.min(
-          Math.max(parsed.activeTabIndex, 0),
-          parsed.tabs.length - 1,
-        );
+      } else if (matchesStoredActiveTab) {
+        parsed.activeTabIndex = storedActiveTabIndex;
       } else {
         const operationName = query ? fuzzyExtractOperationName(query) : null;
         parsed.tabs.push({
