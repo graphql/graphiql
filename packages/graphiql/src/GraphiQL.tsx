@@ -235,7 +235,7 @@ const LABEL = {
   save: 'Save operation',
 };
 
-// Keep in sync with `KEY_MAP` in `@graphiql/react`. Prettify, merge and copy
+// Keep in sync with `KEY_MAP` in `@graphiql/react`. Prettify, merge, and copy
 // are bound to Ctrl on every platform; save uses Cmd on macOS.
 const SHORTCUT: Record<
   'prettify' | 'merge' | 'copy' | 'save',
