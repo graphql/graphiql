@@ -115,7 +115,7 @@ function getToken(
   }
 
   // Consume spaces and ignored characters
-  if (eatWhitespace(stream)) {
+  if (stream.eol() || eatWhitespace(stream)) {
     return 'ws';
   }
 
