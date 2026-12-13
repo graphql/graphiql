@@ -285,6 +285,26 @@ describe('getAutocompleteSuggestions', () => {
       ]);
     });
 
+    it('offers fields on an empty line before the next field in an unfinished query', () => {
+      const query = '{ human(id: "1") {\n\n  secretBackstory';
+      const labels = getAutocompleteSuggestions(
+        schema,
+        query,
+        new Position(1, 0),
+      ).map(suggestion => suggestion.label);
+
+      expect(labels).toContain('id');
+      expect(labels).toContain('secretBackstory');
+    });
+
+    it('does not complete argument names on an empty line after an argument name', () => {
+      const query = '{ human(id\n\n: "1") { name } }';
+
+      expect(
+        getAutocompleteSuggestions(schema, query, new Position(1, 0)),
+      ).toEqual([]);
+    });
+
     it('provides correct field name suggestions with insertText', () => {
       const result = testSuggestions('{ ', new Position(0, 2), [], {
         ignoreInsert: false,

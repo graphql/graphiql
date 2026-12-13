@@ -131,6 +131,15 @@ describe('graphql-hint', () => {
     expect(suggestions?.list).toEqual(expectedSuggestions);
   });
 
+  it('does not complete argument names on an empty line after an argument name', async () => {
+    const suggestions = await getHintSuggestions(
+      '{ hasArgs(string\n\n: "value") }',
+      { line: 1, ch: 0 },
+    );
+
+    expect(suggestions?.list).toEqual([]);
+  });
+
   it('provides correct field name suggestions', async () => {
     const suggestions = await getHintSuggestions('{ ', { line: 0, ch: 2 });
     const list = [
