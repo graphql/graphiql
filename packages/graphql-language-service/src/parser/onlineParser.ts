@@ -100,13 +100,7 @@ function getToken(
   }
 
   const { lexRules, parseRules, eatWhitespace, editorConfig } = options;
-  // Restore state after an empty-rule.
-  if (state.rule && state.rule.length === 0) {
-    popRule(state);
-  } else if (state.needsAdvance) {
-    state.needsAdvance = false;
-    advanceRule(state, true);
-  }
+  advancePastToken(state);
 
   // Remember initial indentation
   if (stream.sol()) {
@@ -167,6 +161,33 @@ function getToken(
     }
   }
 
+  const matched = matchToken(token, stream, state, parseRules);
+  if (matched) {
+    return matched.style!;
+  }
+
+  // The parser does not know how to interpret this token, do not affect state.
+  assign(state, backupState);
+  pushRule(SpecialParseRules, state, 'Invalid');
+  return 'invalidchar';
+}
+
+function advancePastToken(state: State): void {
+  // Restore state after an empty-rule.
+  if (state.rule && state.rule.length === 0) {
+    popRule(state);
+  } else if (state.needsAdvance) {
+    state.needsAdvance = false;
+    advanceRule(state, true);
+  }
+}
+
+function matchToken(
+  token: Token,
+  stream: CharacterStream,
+  state: State,
+  parseRules: ParserOptions['parseRules'],
+): Rule | undefined {
   while (state.rule) {
     // If this is a forking rule, determine what rule to use based on
     // the current token, otherwise expect based on the current step.
@@ -209,16 +230,11 @@ function getToken(
           state.needsAdvance = true;
         }
 
-        return expected.style;
+        return expected;
       }
     }
     unsuccessful(state);
   }
-
-  // The parser does not know how to interpret this token, do not affect state.
-  assign(state, backupState);
-  pushRule(SpecialParseRules, state, 'Invalid');
-  return 'invalidchar';
 }
 
 // Utility function to assign from object to another object.
