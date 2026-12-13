@@ -16,6 +16,7 @@ import {
 import fs from 'node:fs';
 import {
   buildSchema,
+  extendSchema,
   FragmentDefinitionNode,
   GraphQLSchema,
   parse,
@@ -302,6 +303,67 @@ describe('getAutocompleteSuggestions', () => {
 
       expect(
         getAutocompleteSuggestions(schema, query, new Position(1, 0)),
+      ).toEqual([]);
+    });
+
+    it.each([
+      ['...HumanName', '\n', false],
+      ['...HumanName', '  ', false],
+      ['...HumanName', ', ', false],
+      ['...HumanName(enabled: true)', '\n', true],
+      ['...HumanName @tag', '  ', false],
+      ['alias: id @tag', '  ', false],
+      ['id @tag', ', ', false],
+    ] as const)(
+      'suggests sibling fields after %s followed by %j (fragment arguments: %s)',
+      (selection, separator, experimentalFragmentArguments) => {
+        const fragment = experimentalFragmentArguments
+          ? 'fragment HumanName($enabled: Boolean!) on Human { name @include(if: $enabled) }'
+          : 'fragment HumanName on Human { name }';
+        const prefix = `${fragment}\n{ human(id: "1") {\n  ${selection}${separator}`;
+        const lines = prefix.split('\n');
+        const position = new Position(lines.length - 1, lines.at(-1)!.length);
+        const schemaWithDirective = extendSchema(
+          schema,
+          parse('directive @tag on FIELD | FRAGMENT_SPREAD'),
+        );
+        const labels = getAutocompleteSuggestions(
+          schemaWithDirective,
+          `${prefix}\n} }`,
+          position,
+          undefined,
+          undefined,
+          { experimentalFragmentArguments },
+        ).map(item => item.label);
+
+        expect(labels).toContain('name');
+        expect(labels).not.toContain('tag');
+      },
+    );
+
+    it.each(['{ human(id ', '{ human(id: "1") { ... on Human '])(
+      'does not skip required syntax to offer fields in %s',
+      query => {
+        expect(testSuggestions(query, new Position(0, query.length))).toEqual(
+          [],
+        );
+      },
+    );
+
+    it('offers the field name after an alias colon', () => {
+      const query = '{ human(id: "1") { alias: ';
+      const labels = testSuggestions(query, new Position(0, query.length)).map(
+        item => item.label,
+      );
+
+      expect(labels).toContain('name');
+    });
+
+    it('waits for the colon before offering the aliased field name', () => {
+      const prefix = '{ human(id: "1") { alias ';
+
+      expect(
+        testSuggestions(`${prefix}: name } }`, new Position(0, prefix.length)),
       ).toEqual([]);
     });
 
