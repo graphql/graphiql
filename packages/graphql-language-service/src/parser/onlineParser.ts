@@ -56,9 +56,7 @@ export default function onlineParser(options: OnlineParserOptions = {}): {
   const parserOptions: ParserOptions = {
     eatWhitespace: stream => stream.eatWhile(isIgnored),
     lexRules: LexRules,
-    parseRules: options.experimentalFragmentArguments
-      ? ExperimentalFragmentArgumentParseRules
-      : ParseRules,
+    parseRules: getParseRules(options.experimentalFragmentArguments),
     editorConfig: {},
     ...options,
   };
@@ -82,6 +80,47 @@ export default function onlineParser(options: OnlineParserOptions = {}): {
       return getToken(stream, state, parserOptions);
     },
   };
+}
+
+function getParseRules(experimentalFragmentArguments?: boolean) {
+  return experimentalFragmentArguments
+    ? ExperimentalFragmentArgumentParseRules
+    : ParseRules;
+}
+
+/** Try a token at the end of the parsed prefix without skipping required syntax. */
+export function lookahead(
+  state: State,
+  token: Token,
+  experimentalFragmentArguments?: boolean,
+): State | undefined {
+  if (state.inBlockstring) {
+    return;
+  }
+  const nextState = { ...state };
+  advancePastToken(nextState);
+
+  // Recovery can discard a rule that was already open. A lookahead may only
+  // back out of rules it entered while trying the token.
+  const activeParents = new Set<State['prevState']>();
+  for (
+    let frame: State | null | undefined = nextState;
+    frame;
+    frame = frame.prevState
+  ) {
+    activeParents.add(frame.prevState);
+  }
+
+  const matched = matchToken(
+    token,
+    new CharacterStream(''),
+    nextState,
+    getParseRules(experimentalFragmentArguments),
+    activeParents,
+  );
+  if (matched) {
+    return nextState;
+  }
 }
 
 function getToken(
@@ -187,6 +226,7 @@ function matchToken(
   stream: CharacterStream,
   state: State,
   parseRules: ParserOptions['parseRules'],
+  activeParents?: ReadonlySet<State['prevState']>,
 ): Rule | undefined {
   while (state.rule) {
     // If this is a forking rule, determine what rule to use based on
@@ -233,7 +273,9 @@ function matchToken(
         return expected;
       }
     }
-    unsuccessful(state);
+    if (!unsuccessful(state, activeParents)) {
+      return;
+    }
   }
 }
 
@@ -346,7 +388,10 @@ function isList(state: State): boolean | null | undefined {
 }
 
 // Unwind the state after an unsuccessful match.
-function unsuccessful(state: State): void {
+function unsuccessful(
+  state: State,
+  activeParents?: ReadonlySet<State['prevState']>,
+): boolean {
   // Fall back to the parent rule until you get to an optional or list rule or
   // until the entire stack of rules is empty.
   while (
@@ -355,6 +400,9 @@ function unsuccessful(state: State): void {
     // @ts-ignore
     !(Array.isArray(state.rule) && state.rule[state.step].ofRule)
   ) {
+    if (activeParents?.has(state.prevState)) {
+      return false;
+    }
     popRule(state);
   }
 
@@ -363,6 +411,7 @@ function unsuccessful(state: State): void {
   if (state.rule) {
     advanceRule(state, false);
   }
+  return true;
 }
 
 // Given a stream, returns a { kind, value } pair, or null.
