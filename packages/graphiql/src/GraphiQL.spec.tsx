@@ -588,6 +588,68 @@ describe('GraphiQL', () => {
       expect(dialog).not.toHaveTextContent('Persist headers');
     });
 
+    describe('the persist-headers setting a user chose', () => {
+      const persistHeadersValue = (dialog: HTMLElement) =>
+        dialog.querySelector<HTMLInputElement>('fieldset input[value="on"]')!
+          .checked
+          ? 'on'
+          : 'off';
+
+      // Tab state is written after a debounce, so a test that ended just
+      // before can still write its tabs. Wait for the tab of this test.
+      const storedTab = (query: string) =>
+        waitFor(() => {
+          const stored = JSON.parse(
+            localStorage.getItem('graphiql:tabState') ?? '{"tabs":[]}',
+          );
+          const tab = stored.tabs.find(
+            (t: { query: string | null }) => t.query === query,
+          );
+          expect(tab).toBeDefined();
+          return tab as { headers?: string | null };
+        });
+
+      it('keeps it on after a reload when shouldPersistHeaders is not set', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'true');
+        const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+        const dialog = await openSettings(container);
+        expect(persistHeadersValue(dialog)).toBe('on');
+      });
+
+      it('keeps the headers in storage when shouldPersistHeaders is not set', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'true');
+        localStorage.setItem('graphiql:headers', '{"X-Test":"1"}');
+        render(
+          <GraphiQL initialQuery="# headers-kept" fetcher={noOpFetcher} />,
+        );
+        const tab = await storedTab('# headers-kept');
+        expect(tab.headers).toBe('{"X-Test":"1"}');
+      });
+
+      it('keeps it off after a reload when shouldPersistHeaders is true', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'false');
+        const { container } = render(
+          <GraphiQL shouldPersistHeaders fetcher={noOpFetcher} />,
+        );
+        const dialog = await openSettings(container);
+        expect(persistHeadersValue(dialog)).toBe('off');
+      });
+
+      it('is ignored when shouldPersistHeaders is false', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'true');
+        localStorage.setItem('graphiql:headers', '{"X-Test":"1"}');
+        render(
+          <GraphiQL
+            shouldPersistHeaders={false}
+            initialQuery="# headers-dropped"
+            fetcher={noOpFetcher}
+          />,
+        );
+        const tab = await storedTab('# headers-dropped');
+        expect(tab.headers ?? null).toBeNull();
+      });
+    });
+
     it('hides the theme control when forcedTheme is set', async () => {
       const { container } = render(
         <GraphiQL forcedTheme="dark" fetcher={noOpFetcher} />,
