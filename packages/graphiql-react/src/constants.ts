@@ -12,14 +12,18 @@ export function formatShortcutForOS(key: string, replaced = '⌘') {
   return isMacOs ? key.replace('Ctrl', replaced) : key;
 }
 
+// Ctrl on every platform. `KeyMod.WinCtrl` is Ctrl only on macOS and the
+// Windows/Super key elsewhere, and `KeyMod.CtrlCmd` is Cmd on macOS.
+const ctrlOnly = isMacOs ? KeyMod.WinCtrl : KeyMod.CtrlCmd;
+
 export const KEY_MAP = Object.freeze({
   prettify: {
     key: 'Shift-Ctrl-P',
-    keybindings: [KeyMod.Shift | KeyMod.WinCtrl | KeyCode.KeyP],
+    keybindings: [KeyMod.Shift | ctrlOnly | KeyCode.KeyP],
   },
   mergeFragments: {
     key: 'Shift-Ctrl-M',
-    keybindings: [KeyMod.Shift | KeyMod.WinCtrl | KeyCode.KeyM],
+    keybindings: [KeyMod.Shift | ctrlOnly | KeyCode.KeyM],
   },
   runQuery: {
     key: 'Ctrl-Enter',
@@ -30,7 +34,7 @@ export const KEY_MAP = Object.freeze({
   },
   copyQuery: {
     key: 'Shift-Ctrl-C',
-    keybindings: [KeyMod.Shift | KeyMod.WinCtrl | KeyCode.KeyC],
+    keybindings: [KeyMod.Shift | ctrlOnly | KeyCode.KeyC],
   },
   saveQuery: {
     key: 'Ctrl-S',

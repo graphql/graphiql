@@ -929,12 +929,14 @@ describe('GraphiQL', () => {
   });
 
   describe('tab strip actions', () => {
+    // jsdom's user agent is not macOS, so the keys render as on Windows and
+    // Linux, where all four bindings use Ctrl.
     it.each([
-      ['Prettify editors', 'Prettify editors shortcut'],
-      ['Merge fragments', 'Merge fragments shortcut'],
-      ['Copy operation', 'Copy operation shortcut'],
-      ['Save operation', 'Save operation shortcut'],
-    ])('shows the shortcut in the %s tooltip', async (label, hint) => {
+      ['Prettify editors', 'Prettify editors shortcut', ['Shift', 'Ctrl', 'P']],
+      ['Merge fragments', 'Merge fragments shortcut', ['Shift', 'Ctrl', 'M']],
+      ['Copy operation', 'Copy operation shortcut', ['Shift', 'Ctrl', 'C']],
+      ['Save operation', 'Save operation shortcut', ['Ctrl', 'S']],
+    ])('shows the shortcut in the %s tooltip', async (label, hint, keys) => {
       const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
       const button = container.querySelector<HTMLButtonElement>(
         `[aria-label="${label}"]`,
@@ -949,6 +951,10 @@ describe('GraphiQL', () => {
           document.querySelector(`[aria-label="${hint}"]`),
         ).toBeInTheDocument();
       });
+      const shown = [
+        ...document.querySelectorAll(`[aria-label="${hint}"] kbd`),
+      ].map(kbd => kbd.textContent);
+      expect(shown).toEqual(keys);
     });
 
     it('renders exactly one prettify, merge, copy, and save action', async () => {
