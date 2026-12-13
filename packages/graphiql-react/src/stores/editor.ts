@@ -525,7 +525,20 @@ export const createEditorSlice: CreateEditorSlice = initial => (set, get) => {
           { tabs, activeTabIndex },
           partialTab,
         );
-        actions.storeTabs(updated);
+        // Clearing an editor removes its storage key, which on reload reads
+        // the same as a key that was never written. Store the cleared tab
+        // right away, so a reload before the debounced write doesn't restore
+        // the old value from the stored tab.
+        if (
+          partialTab.query === '' ||
+          partialTab.variables === '' ||
+          partialTab.headers === ''
+        ) {
+          scheduleTabPersistence.cancel();
+          persistTabs(updated);
+        } else {
+          actions.storeTabs(updated);
+        }
         onTabChange?.(updated);
         return updated;
       });

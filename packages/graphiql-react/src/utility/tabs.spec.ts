@@ -225,6 +225,41 @@ describe('getDefaultTabState', () => {
       expect(reloaded.activeTabIndex).toBe(0);
     });
 
+    describe('when the written keys also match another tab', () => {
+      const variables = '{"id":1}';
+      const active = createTab({ query: '{ field }', variables });
+      const inactive = createTab({ variables });
+      const restore = (hasInitialValues: boolean) => {
+        const storage = new StorageAPI();
+        storage.set(
+          STORAGE_KEY.tabs,
+          serializeTabState({ tabs: [active, inactive], activeTabIndex: 0 }),
+        );
+        const restored = getDefaultTabState({
+          defaultQuery: '# Default',
+          query: null,
+          variables,
+          headers: null,
+          hasInitialValues,
+          storage,
+        });
+        storage.clear();
+        return restored;
+      };
+
+      it('keeps the stored active tab on a plain reload', () => {
+        const restored = restore(false);
+        expect(restored.tabs).toHaveLength(2);
+        expect(restored.tabs[restored.activeTabIndex]!.id).toBe(active.id);
+      });
+
+      it('selects the matching tab for explicit initial values', () => {
+        const restored = restore(true);
+        expect(restored.tabs).toHaveLength(2);
+        expect(restored.tabs[restored.activeTabIndex]!.id).toBe(inactive.id);
+      });
+    });
+
     it('still opens a new tab for a query that differs from the active tab', () => {
       const reloaded = reload({
         tab: { variables: '{"id":1}' },

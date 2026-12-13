@@ -88,6 +88,7 @@ export function getDefaultTabState({
   ],
   shouldPersistHeaders,
   storage,
+  hasInitialValues = false,
 }: {
   defaultQuery: string;
   defaultHeaders?: string;
@@ -97,6 +98,11 @@ export function getDefaultTabState({
   variables: string | null;
   shouldPersistHeaders?: boolean;
   storage: AllSlices['storage'];
+  /**
+   * Whether `query`, `variables` or `headers` were passed in explicitly, such
+   * as from a shared URL, rather than read from storage on reload.
+   */
+  hasInitialValues?: boolean;
 }) {
   const storedState = storage.get(STORAGE_KEY.tabs);
   try {
@@ -150,10 +156,16 @@ export function getDefaultTabState({
           ([stored, current]) => stored == null || stored === (current ?? ''),
         );
 
-      if (matchingTabIndex >= 0) {
-        parsed.activeTabIndex = matchingTabIndex;
-      } else if (matchesStoredActiveTab) {
+      // On a plain reload, keep the stored active tab even when the keys that
+      // were written also match another tab, for example one with an empty
+      // query. Explicit initial values open or select the tab they match.
+      if (
+        matchesStoredActiveTab &&
+        (!hasInitialValues || matchingTabIndex < 0)
+      ) {
         parsed.activeTabIndex = storedActiveTabIndex;
+      } else if (matchingTabIndex >= 0) {
+        parsed.activeTabIndex = matchingTabIndex;
       } else {
         const operationName = query ? fuzzyExtractOperationName(query) : null;
         parsed.tabs.push({
