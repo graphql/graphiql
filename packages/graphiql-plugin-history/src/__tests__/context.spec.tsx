@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render } from '@testing-library/react';
+import { act, render, renderHook } from '@testing-library/react';
 import { StorageAPI } from '@graphiql/toolkit';
-import { HistoryStore } from '../context';
+import { HistoryStore, useHistoryActions } from '../context';
 
 const headers = '{"Authorization":"Bearer secret"}';
 
@@ -90,4 +90,26 @@ describe('HistoryStore', () => {
     expect(savedHeaders(storage, 'queries')).toEqual([undefined]);
     expect(savedHeaders(storage, 'favorites')).toEqual([undefined]);
   });
+
+  it.each([
+    [false, [undefined]],
+    [true, [headers]],
+  ])(
+    'applies shouldPersistHeaders=%s to rows that the exported actions write',
+    (shouldPersistHeaders, expected) => {
+      state.isFetching = false;
+      state.shouldPersistHeaders = shouldPersistHeaders;
+      const { result } = renderHook(() => useHistoryActions(), {
+        wrapper: ({ children }) => <HistoryStore>{children}</HistoryStore>,
+      });
+
+      act(() => {
+        result.current.addToHistory({ query: '{ user { id } }', headers });
+        result.current.toggleFavorite({ query: '{ me { id } }', headers });
+      });
+
+      expect(savedHeaders(storage, 'queries')).toEqual(expected);
+      expect(savedHeaders(storage, 'favorites')).toEqual(expected);
+    },
+  );
 });
