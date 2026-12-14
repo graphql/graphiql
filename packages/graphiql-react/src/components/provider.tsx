@@ -260,6 +260,10 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
         defaultHeaders,
         defaultQuery,
         defaultTabs,
+        hasInitialValues:
+          props.initialQuery != null ||
+          props.initialVariables != null ||
+          props.initialHeaders != null,
         headers,
         query,
         shouldPersistHeaders: $shouldPersistHeaders,
