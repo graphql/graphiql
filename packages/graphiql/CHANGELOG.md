@@ -1,5 +1,14 @@
 # Change Log
 
+## 6.1.1
+
+### Patch Changes
+
+- [#4852](https://github.com/graphql/graphiql/pull/4852) [`a918a6d`](https://github.com/graphql/graphiql/commit/a918a6d3e9513643c777f567c5ae75b845d0d84c) Thanks [@josunghoon53](https://github.com/josunghoon53)! - Make keyboard shortcuts discoverable again. The prettify, merge, copy, and save tooltips in the tab strip show their shortcut, as the Run button does, and a keyboard button in the activity rail opens the Short Keys dialog, which nothing could open since 6.0. `ActivityRail` takes `onShortKeysClick` and `shortKeysButtonRef` for that button. On Windows and Linux, prettify, merge, and copy are now bound to Shift+Ctrl, as shown, rather than to Shift with the Windows/Super key.
+- Updated dependencies [[`69d64e7`](https://github.com/graphql/graphiql/commit/69d64e74346643d2447e88ebcf1c0316cd7e1f43), [`0c05d96`](https://github.com/graphql/graphiql/commit/0c05d96cad133e151c7e60754f0575655f4f8407), [`409363d`](https://github.com/graphql/graphiql/commit/409363d7206164e12d77d5dd0e422333f49b67ef), [`a918a6d`](https://github.com/graphql/graphiql/commit/a918a6d3e9513643c777f567c5ae75b845d0d84c)]:
+  - @graphiql/plugin-history@1.0.3
+  - @graphiql/react@1.2.0
+
 ## 6.1.0
 
 ### Minor Changes
