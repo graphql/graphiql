@@ -1,5 +1,11 @@
 # @graphiql/toolkit
 
+## 1.1.0
+
+### Minor Changes
+
+- [#4853](https://github.com/graphql/graphiql/pull/4853) [`69d64e7`](https://github.com/graphql/graphiql/commit/69d64e74346643d2447e88ebcf1c0316cd7e1f43) Thanks [@josunghoon53](https://github.com/josunghoon53)! - History no longer saves the headers of a run unless `shouldPersistHeaders` is on, and removes headers it saved before. Selecting an item saved without headers keeps the headers in the editor. Saved items now get an `id`, so deleting, favoriting or relabeling one no longer affects another item with the same contents. `HistoryStore` from `@graphiql/toolkit` gets `clearHeaders()`, which also gives older items an `id`.
+
 ## 1.0.1
 
 ### Patch Changes
