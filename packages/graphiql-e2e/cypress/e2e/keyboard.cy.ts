@@ -78,6 +78,7 @@ describe('keyboard navigation', () => {
     { ariaLabel: 'Show History' },
     { ariaLabel: 'Show Query Builder' },
     { ariaLabel: 'Show Collections' },
+    { ariaLabel: 'Keyboard shortcuts' },
     { ariaLabel: 'Settings' },
   ];
 

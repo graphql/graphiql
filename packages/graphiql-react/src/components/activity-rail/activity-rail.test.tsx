@@ -129,4 +129,23 @@ describe('ActivityRail', () => {
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     expect(onSettingsClick).toHaveBeenCalledOnce();
   });
+
+  it('does not render the keyboard shortcuts button without onShortKeysClick', () => {
+    setup();
+    renderWithProvider(<ActivityRail onSettingsClick={vi.fn()} />);
+    expect(
+      screen.queryByRole('button', { name: 'Keyboard shortcuts' }),
+    ).toBeNull();
+  });
+
+  it('calls onShortKeysClick when the keyboard shortcuts button is clicked', async () => {
+    const user = userEvent.setup();
+    const onShortKeysClick = vi.fn();
+    setup();
+    renderWithProvider(<ActivityRail onShortKeysClick={onShortKeysClick} />);
+    await user.click(
+      screen.getByRole('button', { name: 'Keyboard shortcuts' }),
+    );
+    expect(onShortKeysClick).toHaveBeenCalledOnce();
+  });
 });

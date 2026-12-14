@@ -4,7 +4,7 @@ import type { FC, RefObject } from 'react';
 import { useGraphiQL, useGraphiQLActions } from '../provider';
 import type { GraphiQLPlugin } from '../../stores/plugin';
 import { Tooltip } from '../tooltip';
-import { SettingsIcon } from '../../icons';
+import { KeyboardShortcutIcon, SettingsIcon } from '../../icons';
 import '../../style/selection.css';
 import './index.css';
 
@@ -14,6 +14,16 @@ export interface ActivityRailProps {
    * Receives the plugin that is now visible, or `null` if the panel was closed.
    */
   onPluginToggle?: (nextPlugin: GraphiQLPlugin | null) => void;
+  /**
+   * Called when the keyboard shortcuts button is clicked. The button is only
+   * shown when this is set.
+   */
+  onShortKeysClick?: () => void;
+  /**
+   * Attached to the keyboard shortcuts button so the dialog it opens can
+   * restore focus to it on close.
+   */
+  shortKeysButtonRef?: RefObject<HTMLButtonElement | null>;
   /** Called when the settings gear button is clicked. */
   onSettingsClick?: () => void;
   /**
@@ -25,6 +35,8 @@ export interface ActivityRailProps {
 
 export const ActivityRail: FC<ActivityRailProps> = ({
   onPluginToggle,
+  onShortKeysClick,
+  shortKeysButtonRef,
   onSettingsClick,
   settingsButtonRef,
 }) => {
@@ -61,6 +73,19 @@ export const ActivityRail: FC<ActivityRailProps> = ({
         })}
       </ul>
       <div className="graphiql-activity-rail-spacer" />
+      {onShortKeysClick && (
+        <Tooltip label="Keyboard shortcuts" side="right" align="center">
+          <button
+            ref={shortKeysButtonRef}
+            type="button"
+            className="graphiql-activity-rail-settings"
+            aria-label="Keyboard shortcuts"
+            onClick={onShortKeysClick}
+          >
+            <KeyboardShortcutIcon aria-hidden="true" />
+          </button>
+        </Tooltip>
+      )}
       {onSettingsClick && (
         <Tooltip label="Settings" side="right" align="center">
           <button
