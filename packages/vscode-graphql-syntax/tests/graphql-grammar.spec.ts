@@ -161,4 +161,19 @@ describe('source.graphql grammar', () => {
       ).toContain(expected);
     }
   });
+
+  it('ends definitions with and without a body', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/definition-boundaries.txt',
+      scope,
+    );
+    for (const text of ['id', 'name', 'email', 'active', 'amount']) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        'variable.graphql',
+      );
+    }
+    expect(
+      tokens.find(token => token.text === 'Account details')?.scopes,
+    ).toContain('comment.block.documentation.graphql');
+  });
 });

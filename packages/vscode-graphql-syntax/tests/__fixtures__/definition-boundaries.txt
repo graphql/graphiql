@@ -1,0 +1,9 @@
+extend schema @link(url: "example")
+type Query { id: ID } type User { name: String }
+extend enum Role @tag
+"""Account details"""
+type Account { email: String }
+extend input Filter @tag
+input Options { active: Boolean }
+extend type Product implements & Node & Named
+type Price { amount: Float }
