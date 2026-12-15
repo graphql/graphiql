@@ -222,4 +222,42 @@ describe('source.graphql grammar', () => {
       );
     }
   });
+
+  it('distinguishes scalars, defaults and literals inside nested input values', async () => {
+    const tokens = await tokenizeFile('__fixtures__/nested-values.txt', scope);
+    const textsForScope = (name: string) =>
+      tokens
+        .filter(token => token.scopes.includes(name))
+        .map(token => token.text.trim());
+
+    expect(textsForScope('keyword.scalar.graphql')).toEqual(['scalar']);
+    expect(textsForScope('entity.scalar.graphql')).toEqual(['Date']);
+    expect(textsForScope('support.type.graphql')).toEqual(['Date']);
+    expect(textsForScope('constant.language.null.graphql')).toEqual([
+      'null',
+      'null',
+    ]);
+    expect(textsForScope('constant.language.boolean.graphql')).toEqual([
+      'true',
+      'false',
+    ]);
+    expect(textsForScope('constant.character.enum.graphql')).toEqual([
+      'nullValue',
+      'trueValue',
+    ]);
+    expect(textsForScope('constant.character.escape.graphql')).toEqual([
+      '\\n',
+      '\\u0041',
+    ]);
+    expect(textsForScope('variable.parameter.graphql')).toEqual([
+      '$since',
+      'filters',
+      'limit',
+    ]);
+    expect(textsForScope('variable.graphql')).toEqual([
+      'results',
+      '$since',
+      'id',
+    ]);
+  });
 });
