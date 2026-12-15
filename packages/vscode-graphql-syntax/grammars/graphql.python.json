@@ -4,7 +4,7 @@
   "patterns": [
     {
       "contentName": "meta.embedded.block.graphql",
-      "begin": "\\s+(gql)\\s*\\(\\s*('''|\"\"\")",
+      "begin": "\\s*\\b(gql)\\s*\\(\\s*('''|\"\"\")",
       "beginCaptures": {
         "1": {
           "name": "entity.name.function"
@@ -27,7 +27,7 @@
     },
     {
       "contentName": "meta.embedded.block.graphql",
-      "begin": "\\s+(gql)\\s*\\(\\s*$",
+      "begin": "\\s*\\b(gql)\\s*\\(\\s*$",
       "beginCaptures": {
         "1": {
           "name": "entity.name.function"
