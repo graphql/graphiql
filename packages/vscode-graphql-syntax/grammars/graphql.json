@@ -9,7 +9,6 @@
         { "include": "#graphql-comment" },
         { "include": "#graphql-description-docstring" },
         { "include": "#graphql-description-string" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-fragment-definition" },
         { "include": "#graphql-directive-definition" },
         { "include": "#graphql-type-interface" },
@@ -17,8 +16,7 @@
         { "include": "#graphql-scalar" },
         { "include": "#graphql-union" },
         { "include": "#graphql-schema" },
-        { "include": "#graphql-operation-def" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-operation-def" }
       ]
     },
     "graphql-operation-def": {
@@ -49,11 +47,9 @@
         { "include": "#graphql-variable-definitions" },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-selection-set" },
         { "include": "#graphql-directive" },
-        { "include": "#graphql-skip-newlines" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-skip-newlines" }
       ]
     },
     "graphql-query-mutation-subscription": {
@@ -90,7 +86,6 @@
             },
             { "include": "#graphql-comment" },
             { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-directive" },
             { "include": "#graphql-ampersand" },
             { "include": "#graphql-comma" }
@@ -98,10 +93,8 @@
         },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-type-object" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-ignore-spaces" }
       ]
     },
@@ -122,10 +115,7 @@
         { "include": "#graphql-comment" },
         { "include": "#graphql-description-docstring" },
         { "include": "#graphql-description-string" },
-        { "include": "#graphql-description-singleline" },
-        { "include": "#graphql-object-type" },
-        { "include": "#graphql-type-definition" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-type-definition" }
       ]
     },
     "graphql-type-definition": {
@@ -141,14 +131,12 @@
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-variable-definitions" },
         { "include": "#graphql-type-object" },
         { "include": "#graphql-colon" },
         { "include": "#graphql-input-types" },
-        { "include": "#graphql-variable-assignment" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-variable-assignment" }
       ]
     },
     "graphql-schema": {
@@ -186,20 +174,17 @@
                 },
                 { "include": "#graphql-comment" },
                 { "include": "#graphql-block-string-value" },
-                { "include": "#graphql-description-singleline" },
                 { "include": "#graphql-colon" },
                 { "include": "#graphql-skip-newlines" }
               ]
             },
             { "include": "#graphql-comment" },
             { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-skip-newlines" }
           ]
         },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-skip-newlines" }
       ]
@@ -229,10 +214,6 @@
         }
       }
     },
-    "graphql-description-singleline": {
-      "name": "comment.line.number-sign.graphql",
-      "match": "#(?=([^\"]*\"[^\"]*\")*[^\"]*$).*$"
-    },
     "graphql-description-docstring": {
       "name": "comment.block.documentation.graphql",
       "begin": "\"\"\"",
@@ -255,8 +236,7 @@
         {
           "name": "constant.character.escape.graphql",
           "match": "\\\\\"\"\""
-        },
-        { "include": "#literal-quasi-embedded" }
+        }
       ]
     },
     "graphql-variable-definitions": {
@@ -269,9 +249,7 @@
         { "include": "#graphql-comment" },
         { "include": "#graphql-description-docstring" },
         { "include": "#graphql-description-string" },
-        { "include": "#graphql-description-singleline" },
-        { "include": "#graphql-variable-definition" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-variable-definition" }
       ]
     },
     "graphql-variable-definition": {
@@ -288,12 +266,10 @@
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-colon" },
         { "include": "#graphql-input-types" },
         { "include": "#graphql-variable-assignment" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -318,10 +294,8 @@
           "patterns": [
             { "include": "#graphql-comment" },
             { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-input-types" },
-            { "include": "#graphql-comma" },
-            { "include": "#literal-quasi-embedded" }
+            { "include": "#graphql-comma" }
           ]
         }
       ]
@@ -366,12 +340,6 @@
         "1": { "name": "punctuation.colon.graphql" }
       }
     },
-    "graphql-union-mark": {
-      "match": "\\s*(\\|)",
-      "captures": {
-        "1": { "name": "punctuation.union.graphql" }
-      }
-    },
     "graphql-name": {
       "match": "\\s*([_A-Za-z][_0-9A-Za-z]*)",
       "captures": {
@@ -387,9 +355,7 @@
       },
       "patterns": [
         { "include": "#graphql-comment" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-arguments" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -403,15 +369,6 @@
         },
         "2": {
           "name": "entity.name.function.directive.graphql"
-        },
-        "3": {
-          "name": "keyword.repeatable.graphql"
-        },
-        "4": {
-          "name": "keyword.on.graphql"
-        },
-        "5": {
-          "name": "support.type.graphql"
         }
       },
       "patterns": [
@@ -441,9 +398,6 @@
               "include": "#graphql-comment"
             },
             {
-              "include": "#literal-quasi-embedded"
-            },
-            {
               "match": "\\s*(\\|)\\s*([_A-Za-z]*)",
               "captures": {
                 "2": {
@@ -458,9 +412,6 @@
         },
         {
           "include": "#graphql-comment"
-        },
-        {
-          "include": "#literal-quasi-embedded"
         }
       ]
     },
@@ -477,13 +428,11 @@
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-field" },
         { "include": "#graphql-fragment-spread" },
         { "include": "#graphql-inline-fragment" },
         { "include": "#graphql-comma" },
-        { "include": "#native-interpolation" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#native-interpolation" }
       ]
     },
     "graphql-field": {
@@ -504,7 +453,6 @@
         { "include": "#graphql-arguments" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-selection-set" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -520,10 +468,8 @@
         { "include": "#graphql-arguments" },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-selection-set" },
         { "include": "#graphql-directive" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -539,11 +485,9 @@
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-selection-set" },
         { "include": "#graphql-directive" },
-        { "include": "#graphql-skip-newlines" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-skip-newlines" }
       ]
     },
     "graphql-arguments": {
@@ -559,7 +503,6 @@
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         {
           "begin": "\\s*([_A-Za-z][_0-9A-Za-z]*)(?:\\s*(:))",
           "end": "(?=\\s*(?:(?:([_A-Za-z][_0-9A-Za-z]*)\\s*(:))|\\)))|\\s*(,)",
@@ -571,15 +514,11 @@
             "3": { "name": "punctuation.comma.graphql" }
           },
           "patterns": [
-            { "include": "#graphql-comment" },
-            { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-directive" },
             { "include": "#graphql-value" },
             { "include": "#graphql-skip-newlines" }
           ]
-        },
-        { "include": "#literal-quasi-embedded" }
+        }
       ]
     },
     "graphql-variable-name": {
@@ -619,10 +558,7 @@
         "2": { "name": "punctuation.definition.string.end.graphql" },
         "3": { "name": "invalid.illegal.newline.graphql" }
       },
-      "patterns": [
-        { "include": "#graphql-string-content" },
-        { "include": "#literal-quasi-embedded" }
-      ]
+      "patterns": [{ "include": "#graphql-string-content" }]
     },
     "graphql-string-content": {
       "patterns": [
@@ -656,20 +592,15 @@
             "1": { "name": "punctuation.operation.graphql" }
           },
           "patterns": [
-            { "include": "#graphql-object-type" },
-
             { "include": "#graphql-comment" },
             { "include": "#graphql-description-docstring" },
             { "include": "#graphql-description-string" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-directive" },
-            { "include": "#graphql-enum-value" },
-            { "include": "#literal-quasi-embedded" }
+            { "include": "#graphql-enum-value" }
           ]
         },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" }
       ]
     },
@@ -688,8 +619,7 @@
         { "include": "#graphql-null-value" },
         { "include": "#graphql-enum-value" },
         { "include": "#graphql-list-value" },
-        { "include": "#graphql-object-value" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-object-value" }
       ]
     },
     "graphql-list-value": {
@@ -755,9 +685,7 @@
           "patterns": [
             { "include": "#graphql-comment" },
             { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-skip-newlines" },
-            { "include": "#literal-quasi-embedded" },
             {
               "match": "\\s*(\\|)\\s*([_A-Za-z][_0-9A-Za-z]*)",
               "captures": {
@@ -769,9 +697,7 @@
         },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
-        { "include": "#graphql-skip-newlines" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-skip-newlines" }
       ]
     },
     "native-interpolation": {
