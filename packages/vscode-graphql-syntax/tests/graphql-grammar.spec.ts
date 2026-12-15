@@ -204,4 +204,22 @@ describe('source.graphql grammar', () => {
       'keyword.type.graphql',
     );
   });
+
+  it('recovers from an unfinished single-line string on the next line', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/unfinished-strings.txt',
+      scope,
+    );
+    for (const [text, expected] of [
+      ['Query', 'support.type.graphql'],
+      ['lookup', 'variable.graphql'],
+      ['unfinished value', 'string.quoted.double.graphql'],
+      ['next', 'variable.graphql'],
+      ['After', 'entity.name.function.graphql'],
+    ]) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        expected,
+      );
+    }
+  });
 });

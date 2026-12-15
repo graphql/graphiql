@@ -197,7 +197,7 @@
       "comment": "single-line string description; included only in definition positions, never where a string value can appear",
       "name": "comment.line.documentation.graphql",
       "begin": "(\")",
-      "end": "(\")",
+      "end": "\"|\n",
       "beginCaptures": {
         "1": {
           "name": "punctuation.whitespace.comment.leading.graphql"
@@ -542,7 +542,7 @@
     "graphql-string-value": {
       "contentName": "string.quoted.double.graphql",
       "begin": "\\s*+((\"))",
-      "end": "\\s*+(?:((\"))|(\n))",
+      "end": "[ \\t]*+(?:((\"))|(\n))",
       "beginCaptures": {
         "1": { "name": "string.quoted.double.graphql" },
         "2": { "name": "punctuation.definition.string.begin.graphql" }
