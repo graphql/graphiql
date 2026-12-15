@@ -122,4 +122,20 @@ describe('source.graphql grammar', () => {
     );
     expect(result).toMatchSnapshot();
   });
+
+  it('allows whitespace before definition colons', async () => {
+    const tokens = await tokenizeFile('__fixtures__/spaced-colons.txt', scope);
+    for (const [text, expected] of [
+      ['query', 'variable.arguments.graphql'],
+      ['key', 'variable.parameter.graphql'],
+      ['name', 'variable.graphql'],
+      ['active', 'variable.graphql'],
+      ['$id', 'variable.parameter.graphql'],
+      [',', 'punctuation.comma.graphql'],
+    ]) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        expected,
+      );
+    }
+  });
 });
