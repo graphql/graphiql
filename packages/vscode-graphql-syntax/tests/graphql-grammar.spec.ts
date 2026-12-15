@@ -56,6 +56,7 @@ describe('source.graphql grammar', () => {
       scope,
     );
     for (const text of [
+      'multiline default',
       'compact input default',
       'first input default',
       'compact argument default',
@@ -66,6 +67,7 @@ describe('source.graphql grammar', () => {
       );
     }
     for (const text of [
+      'default after comment',
       'compact input block default',
       'third input default',
       'compact argument block default',
@@ -76,6 +78,7 @@ describe('source.graphql grammar', () => {
       );
     }
     for (const text of [
+      'After multiline default',
       'Single-line input description',
       'After input list default',
       'After input object default',

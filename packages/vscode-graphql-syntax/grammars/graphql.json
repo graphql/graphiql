@@ -184,7 +184,7 @@
         {
           "comment": "need to prefix comment space with a scope else Atom's reflow cmd doesn't work",
           "name": "comment.line.graphql.js",
-          "match": "(\\s*)(#).*",
+          "match": "(\\s*)#.*\n?",
           "captures": {
             "1": {
               "name": "punctuation.whitespace.comment.leading.graphql"
@@ -310,8 +310,9 @@
       }
     },
     "graphql-variable-assignment": {
+      "comment": "Wait for a value across line breaks. Comments consume their newline so their last character cannot end the assignment.",
       "begin": "\\s*(=)",
-      "end": "(?=[\n,)])|(?<=[_0-9A-Za-z\"])|(?<=\\])|(?<=})",
+      "end": "(?=[,)}])|(?<=[_0-9A-Za-z\"\\]}])",
       "beginCaptures": {
         "1": { "name": "punctuation.assignment.graphql" }
       },
