@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mode=${1:-all}
+version=${2:-minimum}
+case "$mode" in
+  doctor) mode=syntax ;;
+  language|execution|all) ;;
+  *) echo "Usage: $0 [doctor|language|execution|all] [minimum|stable]" >&2; exit 2 ;;
+esac
+if [[ $# -gt 2 || ( $version != minimum && $version != stable ) ]]; then
+  echo "Expected a mode and optionally minimum or stable." >&2
+  exit 2
+fi
+
+cd "$(dirname "$0")/../../.."
+if [[ ! -d out/vsix ]]; then
+  echo "Build the extensions and run pnpm test:vscode --package-only first." >&2
+  exit 1
+fi
+
+proof=$(mktemp -d "${TMPDIR:-/tmp}/verify-vscode.$mode.$version.XXXXXXXX")
+echo "Evidence: $proof"
+command=(pnpm test:vscode --extension "$mode" --version "$version" --output-dir "$proof")
+if [[ $(uname -s) == Linux ]]; then
+  command=(xvfb-run -a "${command[@]}")
+fi
+
+{
+  printf '%q ' "${command[@]}"
+  printf '\n'
+  "${command[@]}"
+} 2>&1 | tee "$proof/run.log"
