@@ -1,0 +1,11 @@
+union Result @tag(name: "example") =
+  # the first pipe is optional
+  | User
+  | Organization
+
+union More =
+  Team |
+  # a comment before a member
+  Project
+
+type Query { result: Result }

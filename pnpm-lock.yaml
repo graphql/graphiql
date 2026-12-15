@@ -1528,6 +1528,9 @@ importers:
 
   packages/vscode-graphql-syntax:
     devDependencies:
+      '@shikijs/langs':
+        specifier: ^3.23.0
+        version: 3.23.0
       '@typescript/native':
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2

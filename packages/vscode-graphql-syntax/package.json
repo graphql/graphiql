@@ -154,6 +154,7 @@
     "directory": "packages/vscode-graphql-syntax"
   },
   "devDependencies": {
+    "@shikijs/langs": "^3.23.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vscode/vsce": "^4.1.1",
     "ovsx": "^1.4.0",
