@@ -141,4 +141,24 @@ describe('source.graphql grammar', () => {
       );
     }
   });
+
+  it('keeps escaped delimiters inside descriptions and string values', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/escaped-descriptions.txt',
+      scope,
+    );
+    for (const [text, expected] of [
+      ['quoted', 'comment.line.documentation.graphql'],
+      ['delimiter', 'comment.block.documentation.graphql'],
+      ['title', 'variable.graphql'],
+      ['subtitle', 'variable.graphql'],
+      ['phrase', 'string.quoted.double.graphql'],
+      ['content', 'string.quoted.triple.graphql'],
+      ['query', 'keyword.operation.graphql'],
+    ]) {
+      expect(
+        tokens.find(token => token.text.trim() === text)?.scopes,
+      ).toContain(expected);
+    }
+  });
 });

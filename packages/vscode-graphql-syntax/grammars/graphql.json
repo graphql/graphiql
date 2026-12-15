@@ -209,12 +209,14 @@
         "1": {
           "name": "punctuation.whitespace.comment.leading.graphql"
         }
-      }
+      },
+      "patterns": [{ "include": "#graphql-string-content" }]
     },
     "graphql-description-docstring": {
       "name": "comment.block.documentation.graphql",
       "begin": "\"\"\"",
-      "end": "\"\"\""
+      "end": "\"\"\"",
+      "patterns": [{ "include": "#graphql-block-string-escape" }]
     },
     "graphql-block-string-value": {
       "comment": "triple-quoted block string used as a value; not a description",
@@ -229,12 +231,11 @@
         "1": { "name": "string.quoted.triple.graphql" },
         "2": { "name": "punctuation.definition.string.end.graphql" }
       },
-      "patterns": [
-        {
-          "name": "constant.character.escape.graphql",
-          "match": "\\\\\"\"\""
-        }
-      ]
+      "patterns": [{ "include": "#graphql-block-string-escape" }]
+    },
+    "graphql-block-string-escape": {
+      "name": "constant.character.escape.graphql",
+      "match": "\\\\\"\"\""
     },
     "graphql-variable-definitions": {
       "begin": "\\s*(\\()",
