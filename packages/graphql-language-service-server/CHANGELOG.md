@@ -1,5 +1,37 @@
 # graphql-language-service-server
 
+## 4.1.0
+
+### Minor Changes
+
+- [#4839](https://github.com/graphql/graphiql/pull/4839) [`d000e78`](https://github.com/graphql/graphiql/commit/d000e78092dbbc21521c6ae33c0b7201af6339ac) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Warn about unquoted `#` characters in files loaded through `graphql-config.dotEnvPath`. A future major version will treat an unquoted `#` as the start of a comment. Quote values that contain a literal `#`, for example `TOKEN="abc#def"`.
+
+## 4.0.0
+
+### Major Changes
+
+- [#4827](https://github.com/graphql/graphiql/pull/4827) [`37dce7c`](https://github.com/graphql/graphiql/commit/37dce7c0de6a43c9c51ad02c70243074f29f0a0d) Thanks [@dependabot](https://github.com/apps/dependabot)! - Upgrade configuration loading to `graphql-config` 6. Run the language server and `graphql-lsp` CLI with Node.js 22.18.0 or newer. Both packages continue to support GraphQL 16 and 17.
+
+- [#4829](https://github.com/graphql/graphiql/pull/4829) [`7ec5c16`](https://github.com/graphql/graphiql/commit/7ec5c16793f841c056f5c53ab9b7b097879b5183) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `vscode-languageserver` to version 11. The connection returned by `startServer` now requires notification handlers to return `void` or `Promise<void>`; callbacks that return a value must discard it before returning.
+
+## 3.0.2
+
+### Patch Changes
+
+- [#4617](https://github.com/graphql/graphiql/pull/4617) [`e6c67f6`](https://github.com/graphql/graphiql/commit/e6c67f668a1013788a7075a1eb8193cd4e9d1108) Thanks [@lazerg](https://github.com/lazerg)! - Bind the `textDocument/didClose` handler to the message processor. It was passed as an unbound method, so every file close failed with `Cannot read properties of undefined (reading '_isInitialized')` and closed documents were never removed from the cache.
+
+- [#4618](https://github.com/graphql/graphiql/pull/4618) [`7c7baaa`](https://github.com/graphql/graphiql/commit/7c7baaa44a0f25070fb77da6ebc54ceb67919a3b) Thanks [@lazerg](https://github.com/lazerg)! - Pass the project through when caching schema files, so their object types are indexed under the project that declared them. Previously the project was looked up again by file path, which could pick the first project in a multi-project config or fail with `doesn't match any project`.
+
+- [#4619](https://github.com/graphql/graphiql/pull/4619) [`ec1e270`](https://github.com/graphql/graphiql/commit/ec1e27091bcd5e78e2e05ff40eea84a1784d7696) Thanks [@lazerg](https://github.com/lazerg)! - Run only one cache initialization at a time while the server starts. File events that arrive before initialization finishes now wait for the in-flight run instead of starting another one, which replaced the cache several times and made go-to-definition unreliable until the last run finished.
+
+## 3.0.1
+
+### Patch Changes
+
+- [#4734](https://github.com/graphql/graphiql/pull/4734) [`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Update dependencies, including upstream security fixes.
+- Updated dependencies [[`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06)]:
+  - graphql-language-service@6.0.1
+
 ## 3.0.0
 
 ### Major Changes

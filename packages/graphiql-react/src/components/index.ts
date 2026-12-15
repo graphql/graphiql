@@ -13,6 +13,14 @@ export { Button, UnStyledButton } from './button';
 export { ButtonGroup } from './button-group';
 export { Dialog } from './dialog';
 export { DropdownMenu } from './dropdown-menu';
+export {
+  Input,
+  Select,
+  Textarea,
+  type InputProps,
+  type SelectProps,
+  type TextareaProps,
+} from './form-control';
 export { MarkdownContent } from './markdown-content';
 export { PortalProvider, usePortalContainer } from './portal';
 export { Spinner } from './spinner';
@@ -21,6 +29,7 @@ export { Tooltip } from './tooltip';
 export { Root as VisuallyHidden } from '@radix-ui/react-visually-hidden';
 export { KeycapHint, MODIFIER } from './keycap-hint';
 export type { KeycapHintProps, ModifierKey } from './keycap-hint';
+export { SearchInput, type SearchInputProps } from './search-input';
 export { PanelHeader } from './panel-header';
 export type { PanelHeaderProps } from './panel-header';
 export { SegmentedControl } from './segmented-control';

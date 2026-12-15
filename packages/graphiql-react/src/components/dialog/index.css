@@ -58,16 +58,16 @@
   /* Less padding on the close-button side so the icon optically aligns with the
      title (button padding + this ≈ --dialog-padding-x); the button carries its
      own padding for the hit target. */
-  padding: var(--dialog-bar-padding-y) var(--px-12) var(--dialog-bar-padding-y)
-    var(--dialog-padding-x);
+  padding-block: calc(var(--dialog-padding-y) - var(--px-4));
+  padding-inline: var(--dialog-padding-x) var(--px-12);
 }
 
 .graphiql-dialog-title {
   color: oklch(var(--fg-strong));
   font-family: var(--font-family);
-  font-size: var(--font-size-body);
+  font-size: calc(var(--font-size-body) + 3px);
   font-weight: 600;
-  line-height: var(--line-height-body);
+  line-height: calc(var(--line-height-body) + 3px);
   margin: 0;
 }
 

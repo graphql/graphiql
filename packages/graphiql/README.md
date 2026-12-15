@@ -196,6 +196,8 @@ Overriding these variables is the only officially supported way of customizing
 the appearance of GraphiQL. Starting from version 2, class names are no longer
 be considered stable and might change between minor or patch version updates.
 
+Dialogs, menus, and tooltips render inside the GraphiQL container by default. To render them elsewhere, pass a host element as the `portalContainer` prop on `GraphiQL` or `GraphiQLInterface`. Pass `null` while the host element is unavailable. To match the editor's appearance, keep the host's theme, density, and font size in sync with GraphiQL.
+
 ### Editor Theme
 
 The query, variables, headers, and response editors are built on

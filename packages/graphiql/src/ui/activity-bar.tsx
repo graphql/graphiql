@@ -31,6 +31,7 @@ export const ActivityBar: FC<ActivityBarProps> = ({
     'settings' | 'short-keys' | null
   >(null);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
+  const shortKeysButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function openSettings(event: KeyboardEvent) {
@@ -69,12 +70,15 @@ export const ActivityBar: FC<ActivityBarProps> = ({
     <>
       <ActivityRail
         onPluginToggle={handlePluginToggle}
+        onShortKeysClick={() => setShowDialog('short-keys')}
+        shortKeysButtonRef={shortKeysButtonRef}
         onSettingsClick={() => setShowDialog('settings')}
         settingsButtonRef={settingsButtonRef}
       />
       <Dialog
         open={showDialog === 'short-keys'}
         onOpenChange={handleOpenShortKeysDialog}
+        restoreFocusRef={shortKeysButtonRef}
       >
         <div className="graphiql-dialog-header">
           <Dialog.Title className="graphiql-dialog-title">

@@ -1,6 +1,7 @@
 @import 'tokens.css';
 @import 'auto-insertion.css';
 @import 'editor.css';
+@import 'form-control.css';
 
 /* a very simple box-model reset, intentionally does not include pseudo elements */
 .graphiql-container * {
@@ -116,7 +117,7 @@ body.graphiql-dark .graphiql-container {
     line-height: var(--line-height);
   }
 
-  & input {
+  & input:where(:not(.graphiql-form-control)) {
     color: oklch(var(--fg-default));
     font-family: var(--font-family);
     font-size: var(--font-size-caption);
@@ -142,7 +143,13 @@ body.graphiql-dark .graphiql-container {
  * need a different offset can still override `outline-offset` locally.
  */
 .graphiql-container :focus-visible,
-.graphiql-dialog :focus-visible {
+.graphiql-dialog :focus-visible,
+.graphiql-form-control:focus-visible {
   outline: 2px solid oklch(var(--accent-blue));
   outline-offset: 2px;
+}
+
+.graphiql-form-control:focus-visible {
+  /* Keep the ring inside fields that sit flush against a pane edge. */
+  outline-offset: -2px;
 }

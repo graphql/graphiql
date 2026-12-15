@@ -6,12 +6,26 @@ import {
 } from '@graphiql/toolkit';
 import { useGraphiQL, pick, createBoundedUseStore } from '@graphiql/react';
 
+// Headers often hold credentials, so like the tabs, history keeps them only
+// while `shouldPersistHeaders` is on.
+function withAllowedHeaders<T extends { headers?: string }>(
+  operation: T,
+  shouldPersistHeaders: boolean,
+): T {
+  return shouldPersistHeaders
+    ? operation
+    : { ...operation, headers: undefined };
+}
+
 const historyStore = createStore<HistoryStoreType>((set, get) => ({
   historyStorage: null,
+  shouldPersistHeaders: false,
   actions: {
     addToHistory(operation) {
-      const { historyStorage } = get();
-      historyStorage?.updateHistory(operation);
+      const { historyStorage, shouldPersistHeaders } = get();
+      historyStorage?.updateHistory(
+        withAllowedHeaders(operation, shouldPersistHeaders),
+      );
       set({}); // trigger rerender
     },
     editLabel(operation, index) {
@@ -20,8 +34,10 @@ const historyStore = createStore<HistoryStoreType>((set, get) => ({
       set({}); // trigger rerender
     },
     toggleFavorite(operation) {
-      const { historyStorage } = get();
-      historyStorage?.toggleFavorite(operation);
+      const { historyStorage, shouldPersistHeaders } = get();
+      historyStorage?.toggleFavorite(
+        withAllowedHeaders(operation, shouldPersistHeaders),
+      );
       set({}); // trigger rerender
     },
     setActive: item => item,
@@ -36,6 +52,11 @@ const historyStore = createStore<HistoryStoreType>((set, get) => ({
 type HistoryStoreType = {
   // Can be `null` if History plugin saved in `localStorage` as `visiblePlugin`
   historyStorage: ToolkitHistoryStore | null;
+  /**
+   * Whether headers are saved with history items, from the GraphiQL
+   * `shouldPersistHeaders` state.
+   */
+  shouldPersistHeaders: boolean;
   actions: {
     /**
      * Add an operation to the history.
@@ -117,15 +138,27 @@ export const HistoryStore: FC<HistoryStoreProps> = ({
   maxHistoryLength = 20,
   children,
 }) => {
-  const { isFetching, tabs, activeTabIndex, storage } = useGraphiQL(
-    pick('isFetching', 'tabs', 'activeTabIndex', 'storage'),
-  );
+  const { isFetching, tabs, activeTabIndex, storage, shouldPersistHeaders } =
+    useGraphiQL(
+      pick(
+        'isFetching',
+        'tabs',
+        'activeTabIndex',
+        'storage',
+        'shouldPersistHeaders',
+      ),
+    );
   const activeTab = tabs[activeTabIndex]!;
   const historyStorage = new ToolkitHistoryStore(storage, maxHistoryLength);
 
   useEffect(() => {
-    historyStore.setState({ historyStorage });
-  }, [historyStorage]); // eslint-disable-line react-hooks/exhaustive-deps -- false positive, code is optimized by React Compiler
+    // This also drops headers saved before `shouldPersistHeaders` was turned
+    // off.
+    if (!shouldPersistHeaders) {
+      historyStorage.clearHeaders();
+    }
+    historyStore.setState({ historyStorage, shouldPersistHeaders });
+  }, [historyStorage, shouldPersistHeaders]); // eslint-disable-line react-hooks/exhaustive-deps -- false positive, code is optimized by React Compiler
 
   useEffect(() => {
     if (!isFetching) {

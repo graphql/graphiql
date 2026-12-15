@@ -238,6 +238,7 @@ searchcursor
 selectionset
 sfc's
 sgrove
+shikijs
 simha
 singleline
 skywalker

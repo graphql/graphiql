@@ -1,5 +1,19 @@
 # graphql-language-service
 
+## 6.0.2
+
+### Patch Changes
+
+- [#4856](https://github.com/graphql/graphiql/pull/4856) [`a4b64f1`](https://github.com/graphql/graphiql/commit/a4b64f124b36daf3dd74cf03cde615b0b4221b2e) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Fix autocomplete on empty lines so suggestions use the grammar and text at the cursor.
+
+- [`c4b74c9`](https://github.com/graphql/graphiql/commit/c4b74c9ca750030f86287195d4589e94371cc0c9) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Suggest fields after fragment spreads and completed directives, and wait for the colon before suggesting a field for an alias.
+
+## 6.0.1
+
+### Patch Changes
+
+- [#4734](https://github.com/graphql/graphiql/pull/4734) [`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Update dependencies, including upstream security fixes.
+
 ## 6.0.0
 
 ### Major Changes

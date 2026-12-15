@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`source.graphql grammar > should preserve consecutive descriptions and subsequent definitions 1`] = `
-extend                                     | meta.type.interface.graphql keyword.type.graphql
+extend                                     | keyword.type.graphql
                                            | meta.type.interface.graphql
 type                                       | meta.type.interface.graphql keyword.type.graphql
                                            | meta.type.interface.graphql
@@ -380,13 +380,26 @@ RED                                                           | meta.selectionse
 int                                                           | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql variable.parameter.graphql
 :                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql punctuation.colon.graphql
                                                               | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql
-1                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql constant.numeric.float.graphql
+1                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql constant.numeric.integer.graphql
+                                                              | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql
+listInt                                                       | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql variable.parameter.graphql
+:                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql punctuation.colon.graphql
+                                                              | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
+[                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql meta.brace.square.graphql
+0                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql constant.numeric.integer.graphql
+,                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
+                                                              | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
+-2                                                            | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql constant.numeric.integer.graphql
+]                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql meta.brace.square.graphql
                                                               | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql
 listFloat                                                     | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql variable.parameter.graphql
 :                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql punctuation.colon.graphql
                                                               | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
 [                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql meta.brace.square.graphql
 1.23                                                          | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql constant.numeric.float.graphql
+,                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
+                                                              | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
+2E4                                                           | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql constant.numeric.float.graphql
 ,                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
                                                               | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql
 1.3e-1                                                        | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql meta.listvalues.graphql constant.numeric.float.graphql
@@ -403,7 +416,7 @@ true                                                          | meta.selectionse
 id                                                            | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql variable.parameter.graphql
 :                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql punctuation.colon.graphql
                                                               | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql
-123                                                           | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql constant.numeric.float.graphql
+123                                                           | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql constant.numeric.integer.graphql
                                                               | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql
 object                                                        | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql variable.parameter.graphql
 :                                                             | meta.selectionset.graphql meta.selectionset.graphql meta.arguments.graphql punctuation.colon.graphql
@@ -786,7 +799,7 @@ Int                    | meta.type.interface.graphql meta.type.object.graphql su
                        | meta.type.interface.graphql meta.type.object.graphql
 =                      | meta.type.interface.graphql meta.type.object.graphql punctuation.assignment.graphql
                        | meta.type.interface.graphql meta.type.object.graphql
-42                     | meta.type.interface.graphql meta.type.object.graphql constant.numeric.float.graphql
+42                     | meta.type.interface.graphql meta.type.object.graphql constant.numeric.integer.graphql
 }                      | meta.type.interface.graphql meta.type.object.graphql punctuation.operation.graphql
                        | 
 interface              | meta.type.interface.graphql keyword.interface.graphql
@@ -1034,7 +1047,7 @@ Int                              | meta.type.interface.graphql meta.type.object.
                                  | meta.type.interface.graphql meta.type.object.graphql
 =                                | meta.type.interface.graphql meta.type.object.graphql punctuation.assignment.graphql
                                  | meta.type.interface.graphql meta.type.object.graphql
-10                               | meta.type.interface.graphql meta.type.object.graphql constant.numeric.float.graphql
+10                               | meta.type.interface.graphql meta.type.object.graphql constant.numeric.integer.graphql
                                  | meta.type.interface.graphql meta.type.object.graphql
 name                             | meta.type.interface.graphql meta.type.object.graphql variable.graphql
 :                                | meta.type.interface.graphql meta.type.object.graphql punctuation.colon.graphql

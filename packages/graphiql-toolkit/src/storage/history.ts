@@ -9,6 +9,13 @@ import { QueryStore, QueryStoreItem } from './query';
 
 const MAX_QUERY_SIZE = 100000;
 
+function createId() {
+  return (
+    globalThis.crypto?.randomUUID?.() ??
+    `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+  );
+}
+
 export class HistoryStore {
   queries: QueryStoreItem[];
   history: QueryStore;
@@ -82,10 +89,14 @@ export class HistoryStore {
     if (!document) {
       return;
     }
-    const operation = document.definitions.find(
+    const operations = document.definitions.filter(
       (d): d is OperationDefinitionNode => d.kind === 'OperationDefinition',
+    );
+    const operation = (
+      operations.find(d => d.name?.value === operationName) ?? operations[0]
     )?.operation;
     this.history.push({
+      id: createId(),
       query,
       variables,
       headers,
@@ -98,6 +109,7 @@ export class HistoryStore {
   };
 
   toggleFavorite({
+    id,
     query,
     variables,
     headers,
@@ -107,6 +119,7 @@ export class HistoryStore {
     favorite,
   }: QueryStoreItem) {
     const item: QueryStoreItem = {
+      id,
       query,
       variables,
       headers,
@@ -128,6 +141,7 @@ export class HistoryStore {
 
   editLabel(
     {
+      id,
       query,
       variables,
       headers,
@@ -139,6 +153,7 @@ export class HistoryStore {
     index?: number,
   ) {
     const item = {
+      id,
       query,
       variables,
       headers,
@@ -154,21 +169,36 @@ export class HistoryStore {
     this.queries = [...this.history.items, ...this.favorite.items];
   }
 
+  /**
+   * Remove the headers from every saved history and favorite item, for when
+   * headers should not be persisted. Items without an `id` get one first, so
+   * that items that differed only in their headers can still be told apart.
+   * @returns Whether any item had headers.
+   */
+  clearHeaders() {
+    let cleared = false;
+    for (const store of [this.history, this.favorite]) {
+      if (store.items.some(item => item.headers !== undefined)) {
+        store.items = store.items.map(({ headers: _headers, ...item }) => ({
+          ...item,
+          id: item.id ?? createId(),
+        }));
+        store.save();
+        cleared = true;
+      }
+    }
+    if (cleared) {
+      this.queries = [...this.history.items, ...this.favorite.items];
+    }
+    return cleared;
+  }
+
   deleteHistory = (
-    { query, variables, headers, operationName, favorite }: QueryStoreItem,
+    { id, query, variables, headers, operationName, favorite }: QueryStoreItem,
     clearFavorites = false,
   ) => {
     function deleteFromStore(store: QueryStore) {
-      const found = store.items.find(
-        x =>
-          x.query === query &&
-          x.variables === variables &&
-          x.headers === headers &&
-          x.operationName === operationName,
-      );
-      if (found) {
-        store.delete(found);
-      }
+      store.delete({ id, query, variables, headers, operationName });
     }
 
     if (favorite || clearFavorites) {

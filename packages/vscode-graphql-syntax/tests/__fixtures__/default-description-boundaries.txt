@@ -1,4 +1,9 @@
 input DefaultBoundaries {
+  multiline: String =
+    "multiline default"
+  withComment: String = # a comment
+    """default after comment"""
+  "After multiline default"
   compact: String="compact input default"
   compactBlock: String="""compact input block default"""
 

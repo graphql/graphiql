@@ -30,7 +30,11 @@ declare global {
       | { errors: any[] };
 
     type EditorName = 'query' | 'variables' | 'headers';
-    type PluginName = 'Documentation Explorer' | 'History';
+    type PluginName =
+      | 'Documentation Explorer'
+      | 'History'
+      | 'Collections'
+      | 'Query Builder';
 
     interface Chainable {
       /**

@@ -6,6 +6,7 @@
  */
 import type {
   MouseEventHandler,
+  RefObject,
   ReactNode,
   FC,
   ComponentPropsWithoutRef,
@@ -17,7 +18,10 @@ import {
   ChevronUpIcon,
   CopyIcon,
   GraphiQLProvider,
+  KeycapHint,
   MergeIcon,
+  MODIFIER,
+  type KeycapHintProps,
   PlusIcon,
   PortalProvider,
   PrettifyIcon,
@@ -89,6 +93,7 @@ export type GraphiQLProps = GraphiQLInterfaceProps &
  */
 const GraphiQL_: FC<GraphiQLProps> = ({
   maxHistoryLength,
+  containerRef: providedContainerRef,
   plugins = DEFAULT_PLUGINS,
   referencePlugin = DOC_EXPLORER_PLUGIN,
   onEditQuery,
@@ -101,6 +106,7 @@ const GraphiQL_: FC<GraphiQLProps> = ({
   forcedTheme,
   confirmCloseTab,
   className,
+  portalContainer,
   brand,
 
   children,
@@ -116,7 +122,10 @@ const GraphiQL_: FC<GraphiQLProps> = ({
   if (props.readOnly) {
     throw new TypeError('The `readOnly` prop has been removed.');
   }
+  const defaultContainerRef = useRef<HTMLDivElement>(null);
+  const containerRef = providedContainerRef ?? defaultContainerRef;
   const interfaceProps: GraphiQLInterfaceProps = {
+    containerRef,
     // TODO check if `showPersistHeadersSettings` prop is needed, or we can just use `shouldPersistHeaders` instead
     showPersistHeadersSettings:
       showPersistHeadersSettings ?? props.shouldPersistHeaders !== false,
@@ -129,12 +138,13 @@ const GraphiQL_: FC<GraphiQLProps> = ({
     forcedTheme,
     confirmCloseTab,
     className,
+    portalContainer,
     brand,
   };
   const hasHistoryPlugin = plugins.includes(HISTORY_PLUGIN);
   const HistoryToUse = hasHistoryPlugin ? HistoryStore : Fragment;
-  const DocExplorerToUse =
-    referencePlugin === DOC_EXPLORER_PLUGIN ? DocExplorerStore : Fragment;
+  const hasDocExplorer = referencePlugin === DOC_EXPLORER_PLUGIN;
+  const DocExplorerToUse = hasDocExplorer ? DocExplorerStore : Fragment;
 
   return (
     <GraphiQLProvider
@@ -143,7 +153,9 @@ const GraphiQL_: FC<GraphiQLProps> = ({
       {...props}
     >
       <HistoryToUse {...(hasHistoryPlugin && { maxHistoryLength })}>
-        <DocExplorerToUse>
+        <DocExplorerToUse
+          {...(hasDocExplorer && { shortcutTarget: containerRef })}
+        >
           <GraphiQLInterface {...interfaceProps}>{children}</GraphiQLInterface>
         </DocExplorerToUse>
       </HistoryToUse>
@@ -173,6 +185,8 @@ export interface GraphiQLInterfaceProps
     >,
     Pick<ComponentPropsWithoutRef<typeof TopBar>, 'brand'> {
   children?: ReactNode;
+  /** Ref to the GraphiQL interface container. */
+  containerRef?: RefObject<HTMLDivElement | null>;
   /**
    * Set the default state for the editor tools.
    * - `false` hides the editor tools
@@ -192,6 +206,12 @@ export interface GraphiQLInterfaceProps
    * Additional class names which will be appended to the container element.
    */
   className?: string;
+
+  /**
+   * The element that hosts dialogs, menus, and tooltips. When omitted or `null`,
+   * overlays render inside GraphiQL's container.
+   */
+  portalContainer?: HTMLElement | null;
 
   /**
    * When the user clicks a close tab button, this function is invoked with
@@ -215,13 +235,36 @@ const LABEL = {
   save: 'Save operation',
 };
 
+// Keep in sync with `KEY_MAP` in `@graphiql/react`. Prettify, merge, and copy
+// are bound to Ctrl on every platform; save uses Cmd on macOS.
+const SHORTCUT: Record<
+  'prettify' | 'merge' | 'copy' | 'save',
+  KeycapHintProps['keys']
+> = {
+  prettify: [MODIFIER.Shift, MODIFIER.Ctrl, 'P'],
+  merge: [MODIFIER.Shift, MODIFIER.Ctrl, 'M'],
+  copy: [MODIFIER.Shift, MODIFIER.Ctrl, 'C'],
+  save: [MODIFIER.Meta, 'S'],
+};
+
+function withShortcut(label: string, keys: KeycapHintProps['keys']): ReactNode {
+  return (
+    <span className="graphiql-tooltip-shortcut">
+      <span>{label}</span>
+      <KeycapHint keys={keys} ariaLabel={`${label} shortcut`} />
+    </span>
+  );
+}
+
 export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
   forcedTheme,
   defaultEditorToolsVisibility,
   isHeadersEditorEnabled = true,
   children: $children,
+  containerRef: providedContainerRef,
   confirmCloseTab,
   className,
+  portalContainer,
   onEditQuery,
   onEditVariables,
   onEditHeaders,
@@ -271,13 +314,13 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
   );
   const hasMonaco = useMonaco(state => Boolean(state.monaco));
 
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(
-    null,
-  );
+  const defaultContainerRef = useRef<HTMLDivElement>(null);
+  const containerRef = providedContainerRef ?? defaultContainerRef;
+  const [defaultPortalContainer, setDefaultPortalContainer] =
+    useState<HTMLDivElement | null>(null);
   const setContainerRef = (node: HTMLDivElement | null) => {
     containerRef.current = node;
-    setPortalContainer(node);
+    setDefaultPortalContainer(node);
   };
   useGraphiQLSettings(containerRef);
 
@@ -440,7 +483,7 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
 
   return (
     <Tooltip.Provider>
-      <PortalProvider container={portalContainer}>
+      <PortalProvider container={portalContainer ?? defaultPortalContainer}>
         <div
           ref={setContainerRef}
           className={clsx('graphiql-container', className)}
@@ -527,7 +570,12 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                         </UnStyledButton>
                       </Tooltip>
                       <div className="graphiql-tab-strip-actions">
-                        <Tooltip label={LABEL.prettify}>
+                        <Tooltip
+                          label={withShortcut(
+                            LABEL.prettify,
+                            SHORTCUT.prettify,
+                          )}
+                        >
                           <UnStyledButton
                             type="button"
                             className="graphiql-tab-strip-action"
@@ -537,7 +585,9 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                             <PrettifyIcon aria-hidden="true" />
                           </UnStyledButton>
                         </Tooltip>
-                        <Tooltip label={LABEL.merge}>
+                        <Tooltip
+                          label={withShortcut(LABEL.merge, SHORTCUT.merge)}
+                        >
                           <UnStyledButton
                             type="button"
                             className="graphiql-tab-strip-action"
@@ -547,7 +597,9 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                             <MergeIcon aria-hidden="true" />
                           </UnStyledButton>
                         </Tooltip>
-                        <Tooltip label={LABEL.copy}>
+                        <Tooltip
+                          label={withShortcut(LABEL.copy, SHORTCUT.copy)}
+                        >
                           <UnStyledButton
                             type="button"
                             className="graphiql-tab-strip-action"
@@ -559,7 +611,11 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
                         </Tooltip>
                         {canSave && (
                           <Tooltip
-                            label={isSaving ? 'Saving operation' : LABEL.save}
+                            label={
+                              isSaving
+                                ? 'Saving operation'
+                                : withShortcut(LABEL.save, SHORTCUT.save)
+                            }
                           >
                             <UnStyledButton
                               type="button"

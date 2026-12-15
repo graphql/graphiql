@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 50
+    ignore:
+      # VS Code API types must follow the extensions' declared editor minimum.
+      - dependency-name: '@types/vscode'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
     groups:
       non-major-dependencies:
         applies-to: version-updates
@@ -13,6 +19,7 @@ updates:
         # Dependabot cannot exclude dependencies based on their current version, so keep this list in sync with current 0.x dependencies.
         exclude-patterns:
           - '@changesets/changelog-github'
+          - '@types/codemirror'
           - '@rolldown/plugin-babel'
           - '@types/copy'
           - copy

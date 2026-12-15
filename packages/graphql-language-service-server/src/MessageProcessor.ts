@@ -74,6 +74,7 @@ import { glob } from 'fast-glob';
 import { isProjectSDLOnly, unwrapProjectSchema } from './common';
 import { DefinitionQueryResponse } from 'graphql-language-service/src/interface';
 import { default as debounce } from 'debounce-promise';
+import { warnUnquotedEnvHashes } from './warnUnquotedEnvHashes';
 
 const configDocLink =
   'https://www.npmjs.com/package/graphql-language-service-server#user-content-graphql-configuration-file';
@@ -93,6 +94,7 @@ export class MessageProcessor {
   private _languageService!: GraphQLLanguageService;
   private _textDocumentCache = new Map<string, CachedDocumentType>();
   private _isInitialized = false;
+  private _initializingGraphQLCaches: Promise<void> | null = null;
   private _isGraphQLConfigMissing: boolean | null = null;
   private _willShutdown = false;
   private _logger: Logger | NoopLogger;
@@ -215,10 +217,10 @@ export class MessageProcessor {
       ? this._settings?.load?.rootDir
       : this._rootPath;
     if (settings?.dotEnvPath) {
-      require('dotenv').config({
-        quiet: true,
-        path: path.resolve(rootDir, settings.dotEnvPath),
-      });
+      const envPath = path.resolve(rootDir, settings.dotEnvPath);
+      const { parsed }: { parsed?: Record<string, string> } =
+        require('dotenv').config({ path: envPath });
+      warnUnquotedEnvHashes(envPath, parsed, this._logger);
     }
     this._rootPath = rootDir;
     this._loadConfigOptions = {
@@ -294,6 +296,13 @@ export class MessageProcessor {
       this._handleConfigError({ err });
     }
   }
+  private async _initializeGraphQLCachesOnce() {
+    try {
+      await this._initializeGraphQLCaches();
+    } finally {
+      this._initializingGraphQLCaches = null;
+    }
+  }
   private _handleConfigError({ err }: { err: unknown; uri?: string }) {
     if (err instanceof ConfigNotFoundError || err instanceof ConfigEmptyError) {
       // TODO: obviously this needs to become a map by workspace from uri
@@ -362,7 +371,8 @@ export class MessageProcessor {
         }
         // don't try to initialize again if we've already tried
         // and the graphql config file or package.json entry isn't even there
-        await this._initializeGraphQLCaches();
+        this._initializingGraphQLCaches ??= this._initializeGraphQLCachesOnce();
+        await this._initializingGraphQLCaches;
         return isGraphQLConfigFile;
       }
       // if it has initialized, but this is another config file change, then let's handle it
@@ -1064,7 +1074,7 @@ export class MessageProcessor {
           version = schemaDocument.version++;
         }
         const schemaText = await readFile(uri, 'utf-8');
-        await this._cacheSchemaText(schemaUri, schemaText, version);
+        await this._cacheSchemaText(schemaUri, schemaText, version, project);
       }
     } catch (err) {
       this._logger.error(String(err));

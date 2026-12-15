@@ -56,6 +56,7 @@ describe('source.graphql grammar', () => {
       scope,
     );
     for (const text of [
+      'multiline default',
       'compact input default',
       'first input default',
       'compact argument default',
@@ -66,6 +67,7 @@ describe('source.graphql grammar', () => {
       );
     }
     for (const text of [
+      'default after comment',
       'compact input block default',
       'third input default',
       'compact argument block default',
@@ -76,6 +78,7 @@ describe('source.graphql grammar', () => {
       );
     }
     for (const text of [
+      'After multiline default',
       'Single-line input description',
       'After input list default',
       'After input object default',
@@ -121,5 +124,140 @@ describe('source.graphql grammar', () => {
       scope,
     );
     expect(result).toMatchSnapshot();
+  });
+
+  it('allows whitespace before definition colons', async () => {
+    const tokens = await tokenizeFile('__fixtures__/spaced-colons.txt', scope);
+    for (const [text, expected] of [
+      ['query', 'variable.arguments.graphql'],
+      ['key', 'variable.parameter.graphql'],
+      ['name', 'variable.graphql'],
+      ['active', 'variable.graphql'],
+      ['$id', 'variable.parameter.graphql'],
+      [',', 'punctuation.comma.graphql'],
+    ]) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        expected,
+      );
+    }
+  });
+
+  it('keeps escaped delimiters inside descriptions and string values', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/escaped-descriptions.txt',
+      scope,
+    );
+    for (const [text, expected] of [
+      ['quoted', 'comment.line.documentation.graphql'],
+      ['delimiter', 'comment.block.documentation.graphql'],
+      ['title', 'variable.graphql'],
+      ['subtitle', 'variable.graphql'],
+      ['phrase', 'string.quoted.double.graphql'],
+      ['content', 'string.quoted.triple.graphql'],
+      ['query', 'keyword.operation.graphql'],
+    ]) {
+      expect(
+        tokens.find(token => token.text.trim() === text)?.scopes,
+      ).toContain(expected);
+    }
+  });
+
+  it('ends definitions with and without a body', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/definition-boundaries.txt',
+      scope,
+    );
+    for (const text of ['id', 'name', 'email', 'active', 'amount']) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        'variable.graphql',
+      );
+    }
+    expect(
+      tokens.find(token => token.text === 'Account details')?.scopes,
+    ).toContain('comment.block.documentation.graphql');
+  });
+
+  it('highlights extend only before a type system definition', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/definition-boundaries.txt',
+      scope,
+    );
+    const names = tokens.filter(token => token.text === 'extend');
+    expect(names).toHaveLength(8);
+    for (const keyword of names.slice(0, -1)) {
+      expect(keyword.scopes).toContain('keyword.type.graphql');
+    }
+    expect(names.at(-1)?.scopes).toContain('entity.name.function.graphql');
+  });
+
+  it('highlights union members across directives, comments and line breaks', async () => {
+    const tokens = await tokenizeFile('__fixtures__/union-members.txt', scope);
+    for (const text of ['User', 'Organization', 'Team', 'Project']) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        'support.type.graphql',
+      );
+    }
+    expect(
+      tokens.filter(token => token.scopes.includes('punctuation.or.graphql')),
+    ).toHaveLength(3);
+    expect(tokens.find(token => token.text === 'type')?.scopes).toContain(
+      'keyword.type.graphql',
+    );
+  });
+
+  it('recovers from an unfinished single-line string on the next line', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/unfinished-strings.txt',
+      scope,
+    );
+    for (const [text, expected] of [
+      ['Query', 'support.type.graphql'],
+      ['lookup', 'variable.graphql'],
+      ['unfinished value', 'string.quoted.double.graphql'],
+      ['next', 'variable.graphql'],
+      ['After', 'entity.name.function.graphql'],
+    ]) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        expected,
+      );
+    }
+  });
+
+  it('distinguishes scalars, defaults and literals inside nested input values', async () => {
+    const tokens = await tokenizeFile('__fixtures__/nested-values.txt', scope);
+    const textsForScope = (name: string) =>
+      tokens
+        .filter(token => token.scopes.includes(name))
+        .map(token => token.text.trim());
+
+    expect(textsForScope('keyword.scalar.graphql')).toEqual(['scalar']);
+    expect(textsForScope('entity.scalar.graphql')).toEqual(['Date']);
+    expect(textsForScope('support.type.graphql')).toEqual(['Date']);
+    expect(textsForScope('constant.language.null.graphql')).toEqual([
+      'null',
+      'null',
+    ]);
+    expect(textsForScope('constant.language.boolean.graphql')).toEqual([
+      'true',
+      'false',
+    ]);
+    expect(textsForScope('constant.character.enum.graphql')).toEqual([
+      'nullValue',
+      'trueValue',
+    ]);
+    expect(textsForScope('constant.character.escape.graphql')).toEqual([
+      '\\n',
+      '\\u0041',
+    ]);
+    expect(textsForScope('variable.parameter.graphql')).toEqual([
+      '$since',
+      'filters',
+      'limit',
+    ]);
+    expect(textsForScope('variable.graphql')).toEqual([
+      'results',
+      '$since',
+      'id',
+    ]);
   });
 });

@@ -16,6 +16,7 @@ import { buildSchema, introspectionFromSchema } from 'graphql';
 import {
   ToolbarButton,
   GraphiQLProvider,
+  PortalProvider,
   useGraphiQL,
   useMonaco,
   useOperationsEditorState,
@@ -315,31 +316,34 @@ describe('GraphiQL', () => {
       });
     });
 
-    it('reveals the plugin pane when Cmd/Ctrl+K opens the doc explorer', async () => {
-      const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+    it('opens and focuses Docs search only for Cmd/Ctrl+K inside GraphiQL', async () => {
+      const { container, getByRole } = render(
+        <>
+          <button type="button">Host search</button>
+          <GraphiQL fetcher={noOpFetcher} schema={simpleSchema} />
+        </>,
+      );
 
       const pane = container.querySelector('.graphiql-plugin');
       await waitFor(() => {
         expect(pane).not.toBeVisible();
       });
 
-      act(() => {
-        window.dispatchEvent(
-          new KeyboardEvent('keydown', {
-            code: 'KeyK',
-            metaKey: isMacOs,
-            ctrlKey: !isMacOs,
-            bubbles: true,
-            cancelable: true,
-          }),
-        );
-      });
+      const shortcut = {
+        code: 'KeyK',
+        metaKey: isMacOs,
+        ctrlKey: !isMacOs,
+      };
+      const hostButton = getByRole('button', { name: 'Host search' });
+      expect(fireEvent.keyDown(hostButton, shortcut)).toBe(true);
+      expect(pane).not.toBeVisible();
+
+      const settingsButton = getByRole('button', { name: 'Settings' });
+      expect(fireEvent.keyDown(settingsButton, shortcut)).toBe(false);
 
       await waitFor(() => {
         expect(pane).toBeVisible();
-        expect(
-          container.querySelector('.graphiql-doc-explorer'),
-        ).toBeInTheDocument();
+        expect(getByRole('combobox', { name: /^Search / })).toHaveFocus();
       });
     });
   }); // plugins
@@ -506,11 +510,13 @@ describe('GraphiQL', () => {
       });
 
       await waitFor(() => {
-        // 797 / (1200 - 797) = 1.977667493796526
+        // CSSOM serialization can round the resize ratio.
         expect(
-          container.querySelector<HTMLDivElement>('.graphiql-plugin')!.style
-            .flexGrow,
-        ).toBe('1.977667493796526');
+          Number(
+            container.querySelector<HTMLDivElement>('.graphiql-plugin')!.style
+              .flexGrow,
+          ),
+        ).toBeCloseTo(797 / (1200 - 797), 5);
       });
 
       clientWidthSpy.mockRestore();
@@ -524,8 +530,39 @@ describe('GraphiQL', () => {
         fireEvent.click(container.querySelector('[aria-label="Settings"]')!);
         await new Promise(resolve => setTimeout(resolve, 0));
       });
-      return document.querySelector('[role="dialog"]')!;
+      return document.querySelector<HTMLElement>('[role="dialog"]')!;
     }
+
+    it('renders Settings in the element passed as portalContainer', async () => {
+      const { container: portalHost } = render(<div />);
+      const { container: outerHost } = render(<div />);
+      const { container } = render(
+        <PortalProvider container={outerHost}>
+          <GraphiQL fetcher={noOpFetcher} portalContainer={portalHost} />
+        </PortalProvider>,
+      );
+
+      expect(portalHost).toContainElement(await openSettings(container));
+      expect(
+        portalHost.querySelector('.graphiql-dialog-overlay'),
+      ).toBeInTheDocument();
+    });
+
+    it.each([undefined, null])(
+      'renders Settings inside GraphiQL when portalContainer is %s',
+      async portalContainer => {
+        const { container: outerHost } = render(<div />);
+        const { container } = render(
+          <PortalProvider container={outerHost}>
+            <GraphiQL fetcher={noOpFetcher} portalContainer={portalContainer} />
+          </PortalProvider>,
+        );
+
+        expect(container.querySelector('.graphiql-container')).toContainElement(
+          await openSettings(container),
+        );
+      },
+    );
 
     it('shows the persist-headers control when shouldPersistHeaders is true', async () => {
       const { container } = render(
@@ -549,6 +586,68 @@ describe('GraphiQL', () => {
       // "Density" confirms the dialog is open before asserting absence.
       expect(dialog).toHaveTextContent('Density');
       expect(dialog).not.toHaveTextContent('Persist headers');
+    });
+
+    describe('the persist-headers setting a user chose', () => {
+      const persistHeadersValue = (dialog: HTMLElement) =>
+        dialog.querySelector<HTMLInputElement>('fieldset input[value="on"]')!
+          .checked
+          ? 'on'
+          : 'off';
+
+      // Tab state is written after a debounce, so a test that ended just
+      // before can still write its tabs. Wait for the tab of this test.
+      const storedTab = (query: string) =>
+        waitFor(() => {
+          const stored = JSON.parse(
+            localStorage.getItem('graphiql:tabState') ?? '{"tabs":[]}',
+          );
+          const tab = stored.tabs.find(
+            (t: { query: string | null }) => t.query === query,
+          );
+          expect(tab).toBeDefined();
+          return tab as { headers?: string | null };
+        });
+
+      it('keeps it on after a reload when shouldPersistHeaders is not set', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'true');
+        const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+        const dialog = await openSettings(container);
+        expect(persistHeadersValue(dialog)).toBe('on');
+      });
+
+      it('keeps the headers in storage when shouldPersistHeaders is not set', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'true');
+        localStorage.setItem('graphiql:headers', '{"X-Test":"1"}');
+        render(
+          <GraphiQL initialQuery="# headers-kept" fetcher={noOpFetcher} />,
+        );
+        const tab = await storedTab('# headers-kept');
+        expect(tab.headers).toBe('{"X-Test":"1"}');
+      });
+
+      it('keeps it off after a reload when shouldPersistHeaders is true', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'false');
+        const { container } = render(
+          <GraphiQL shouldPersistHeaders fetcher={noOpFetcher} />,
+        );
+        const dialog = await openSettings(container);
+        expect(persistHeadersValue(dialog)).toBe('off');
+      });
+
+      it('is ignored when shouldPersistHeaders is false', async () => {
+        localStorage.setItem('graphiql:shouldPersistHeaders', 'true');
+        localStorage.setItem('graphiql:headers', '{"X-Test":"1"}');
+        render(
+          <GraphiQL
+            shouldPersistHeaders={false}
+            initialQuery="# headers-dropped"
+            fetcher={noOpFetcher}
+          />,
+        );
+        const tab = await storedTab('# headers-dropped');
+        expect(tab.headers ?? null).toBeNull();
+      });
     });
 
     it('hides the theme control when forcedTheme is set', async () => {
@@ -864,7 +963,62 @@ describe('GraphiQL', () => {
     });
   });
 
+  describe('Short Keys dialog', () => {
+    it('opens from the activity rail and returns focus to its button', async () => {
+      const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+      const button = container.querySelector<HTMLButtonElement>(
+        '[aria-label="Keyboard shortcuts"]',
+      )!;
+      expect(button).toBeInTheDocument();
+
+      await act(async () => {
+        fireEvent.click(button);
+        await new Promise(resolve => setTimeout(resolve, 0));
+      });
+      const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
+      expect(dialog).toHaveTextContent('Short Keys');
+      expect(dialog).toHaveTextContent('Prettify editors');
+
+      await act(async () => {
+        fireEvent.keyDown(dialog, { key: 'Escape' });
+        await new Promise(resolve => setTimeout(resolve, 0));
+      });
+      await waitFor(() => {
+        expect(document.querySelector('[role="dialog"]')).toBeNull();
+      });
+      expect(button).toHaveFocus();
+    });
+  });
+
   describe('tab strip actions', () => {
+    // jsdom's user agent is not macOS, so the keys render as on Windows and
+    // Linux, where all four bindings use Ctrl.
+    it.each([
+      ['Prettify editors', 'Prettify editors shortcut', ['Shift', 'Ctrl', 'P']],
+      ['Merge fragments', 'Merge fragments shortcut', ['Shift', 'Ctrl', 'M']],
+      ['Copy operation', 'Copy operation shortcut', ['Shift', 'Ctrl', 'C']],
+      ['Save operation', 'Save operation shortcut', ['Ctrl', 'S']],
+    ])('shows the shortcut in the %s tooltip', async (label, hint, keys) => {
+      const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
+      const button = container.querySelector<HTMLButtonElement>(
+        `[aria-label="${label}"]`,
+      )!;
+
+      await act(async () => {
+        fireEvent.focus(button);
+        await new Promise(resolve => setTimeout(resolve, 0));
+      });
+      await waitFor(() => {
+        expect(
+          document.querySelector(`[aria-label="${hint}"]`),
+        ).toBeInTheDocument();
+      });
+      const shown = [
+        ...document.querySelectorAll(`[aria-label="${hint}"] kbd`),
+      ].map(kbd => kbd.textContent);
+      expect(shown).toEqual(keys);
+    });
+
     it('renders exactly one prettify, merge, copy, and save action', async () => {
       const { container } = render(<GraphiQL fetcher={noOpFetcher} />);
 

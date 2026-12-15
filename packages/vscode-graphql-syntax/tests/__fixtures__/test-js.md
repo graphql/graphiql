@@ -1,4 +1,4 @@
-# TODO: get tags inside of other code blocks working
+# Embedded GraphQL in fenced code blocks
 
 ```js
 const variable = 1;

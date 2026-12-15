@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+feature=${1:-all}
+case "$feature" in
+  doctor|run|prettify|docs|history|all) ;;
+  *) echo "Usage: $0 [doctor|run|prettify|docs|history|all]" >&2; exit 2 ;;
+esac
+
+skill=$(cd "$(dirname "$0")" && pwd)
+cd "$skill/../../../packages/graphiql-e2e"
+if [[ ! -f dist/index.html || ! -d dist/e2e/assets ]]; then
+  echo "Run pnpm build:graphiql from the repository root first." >&2
+  exit 1
+fi
+
+proof=$(mktemp -d "${TMPDIR:-/tmp}/verify-graphiql.$feature.XXXXXXXX")
+echo "Evidence: $proof"
+git rev-parse HEAD > "$proof/revision"
+cp dist/index.html "$proof/index.html"
+
+# Keep the spec inside Cypress's project but outside its normal suite.
+scratch=$(mktemp -d verify-XXXXXXXX)
+cleanup() {
+  if [[ -n ${server:-} ]]; then
+    kill "$server" 2>/dev/null || true
+    wait "$server" || true
+  fi
+  if [[ -f $scratch/journeys.cy.js ]]; then unlink "$scratch/journeys.cy.js"; fi
+  rmdir "$scratch"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+cp "$skill/cypress/journeys.cy.js" "$scratch/"
+
+export GRAPHIQL_E2E_TARGET=built
+PORT=0 node test/e2e-server.js > "$proof/server.log" 2>&1 &
+server=$!
+for ((attempt = 0; attempt < 300; attempt++)); do
+  grep -qx "PID $server" "$proof/server.log" && break
+  kill -0 "$server" 2>/dev/null || break
+  sleep 0.1
+done
+cat "$proof/server.log"
+grep -qx "PID $server" "$proof/server.log"
+url=$(awk '/^Started on / {print $3}' "$proof/server.log")
+[[ $url =~ ^http://localhost:[0-9]+$ ]]
+curl -fsS --max-time 10 "$url/" | cmp - "$proof/index.html"
+
+node_modules/.bin/cypress run --browser chrome --posix-exit-codes \
+  --expose "feature=$feature" \
+  --config "baseUrl=$url,specPattern=$scratch/journeys.cy.js,defaultCommandTimeout=15000,viewportWidth=1200,viewportHeight=600,videosFolder=$proof/videos,screenshotsFolder=$proof/screenshots,downloadsFolder=$proof/downloads" \
+  2>&1 | tee "$proof/cypress.log"

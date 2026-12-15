@@ -53,4 +53,11 @@ packages/graphiql/monaco/
 .react-router/
 
 storybook-static/
+
+# Share the project skills link, keeping local Claude files private.
 .claude
+!/.claude/
+/.claude/**
+!/.claude/skills
+
+.vscode-test/

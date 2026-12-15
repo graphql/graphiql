@@ -9,11 +9,18 @@ export type Token = {
   scopes: string[];
 };
 
+const defaultRegistry = createRegistry();
+
 export async function tokenizeFile(
   file: string,
   grammarScopeName: string,
+  registry = defaultRegistry,
 ): Promise<Token[]> {
-  const grammar = await getGrammar(grammarScopeName);
+  const grammar = await registry.loadGrammar(grammarScopeName);
+  if (!grammar) {
+    throw new Error(`Unknown grammar: ${grammarScopeName}`);
+  }
+
   const lines = (
     await readFile(path.join(__dirname, '..', file), 'utf8')
   ).split('\n');
@@ -37,55 +44,27 @@ export async function tokenizeFile(
   return tokens;
 }
 
-const grammarCache: Record<string, tm.IGrammar> = Object.create(null);
-
-async function getGrammar(scopeName: string) {
-  if (grammarCache[scopeName]) {
-    return grammarCache[scopeName];
-  }
-
+export function createRegistry(hostGrammars: { scopeName: string }[] = []) {
   const configuration = loadConfiguration();
-
-  const grammars = await Promise.all(
-    configuration.map(async grammar => ({
-      grammar,
-      content: await readFile(grammar.path, 'utf8'),
-    })),
-  );
-
-  const grammarMap: Record<string, tm.IRawGrammar> = Object.create(null);
-  const injections: { [scopeName: string]: string[] } = Object.create(null);
-
-  for (const { grammar, content } of grammars) {
-    const rawGrammar = tm.parseRawGrammar(content, grammar.path);
-    grammarMap[grammar.scopeName || rawGrammar.scopeName] = rawGrammar;
-
-    if (grammar.injectTo) {
-      for (const injectScope of grammar.injectTo) {
-        (injections[injectScope] ||= []).push(grammar.scopeName);
-      }
-    }
-  }
-
-  const registry = new tm.Registry({
+  return new tm.Registry({
     onigLib: vscodeOnigurumaLib(),
-    loadGrammar: async scope => grammarMap[scope],
+    async loadGrammar(scope) {
+      const grammar = configuration.find(entry => entry.scopeName === scope);
+      if (grammar) {
+        return tm.parseRawGrammar(
+          await readFile(grammar.path, 'utf8'),
+          grammar.path,
+        );
+      }
+
+      const host = hostGrammars.find(entry => entry.scopeName === scope);
+      return host && tm.parseRawGrammar(JSON.stringify(host), scope + '.json');
+    },
     getInjections: scope =>
-      scope
-        .split('.')
-        .flatMap(
-          (_, i, parts) => injections[parts.slice(0, i + 1).join('.')] || [],
-        ),
-  } as tm.RegistryOptions);
-
-  const grammar = await registry.loadGrammar(scopeName);
-
-  if (!grammar) {
-    throw new Error(`Unknown grammar: ${scopeName}`);
-  }
-
-  grammarCache[scopeName] = grammar;
-  return grammar;
+      configuration
+        .filter(grammar => grammar.injectTo?.includes(scope))
+        .map(grammar => grammar.scopeName),
+  });
 }
 
 async function vscodeOnigurumaLib() {

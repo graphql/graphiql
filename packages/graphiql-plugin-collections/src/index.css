@@ -11,7 +11,7 @@
 }
 
 .graphiql-collections-status {
-  padding: var(--px-4) var(--px-12);
+  padding-block: var(--px-4);
   font-size: var(--font-size-eyebrow);
   color: oklch(var(--accent-green));
 }
@@ -27,7 +27,7 @@
 
 .graphiql-collections-empty,
 .graphiql-collections-loading {
-  padding: var(--px-8) var(--px-12);
+  padding-block: var(--px-8);
   color: oklch(var(--fg-subtle));
   font-size: var(--font-size-eyebrow);
 }
@@ -36,7 +36,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--px-6) var(--px-8);
+  padding-block: var(--px-6);
   border-bottom: 1px solid oklch(var(--border-default) / 0.5);
   gap: var(--px-4);
   flex-shrink: 0;
@@ -77,7 +77,7 @@
   display: flex;
   align-items: center;
   gap: var(--px-8);
-  padding: var(--px-8) var(--px-12);
+  padding-block: var(--px-8);
   cursor: pointer;
   user-select: none;
 }
@@ -115,14 +115,10 @@
   white-space: nowrap;
 }
 
-.graphiql-collection-rename-input {
+.graphiql-collection-rename-field {
+  display: flex;
+  flex-direction: column;
   flex: 1;
-  font-size: var(--font-size-body);
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--border-radius-4);
-  padding: 2px var(--px-6);
-  color: oklch(var(--fg-default));
 }
 
 .graphiql-collection-badge {
@@ -198,7 +194,8 @@
 }
 
 .graphiql-collection-empty-hint {
-  padding: var(--px-6) var(--px-12) var(--px-8) var(--px-20);
+  padding-block: var(--px-6) var(--px-8);
+  padding-inline-start: var(--px-8);
   font-size: var(--font-size-eyebrow);
   color: oklch(var(--fg-subtle));
   font-style: italic;
@@ -208,7 +205,8 @@
   display: flex;
   align-items: center;
   gap: var(--px-8);
-  padding: var(--px-6) var(--px-12) var(--px-6) var(--px-20);
+  padding-block: var(--px-6);
+  padding-inline-start: var(--px-8);
   cursor: pointer;
 }
 
@@ -279,16 +277,6 @@
   gap: var(--px-4);
 }
 
-.graphiql-collection-item-edit-input {
-  font-size: var(--font-size-body);
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--border-radius-4);
-  padding: 2px var(--px-6);
-  color: oklch(var(--fg-default));
-  width: 100%;
-}
-
 /* Save dialog */
 .graphiql-save-dialog-field {
   display: flex;
@@ -298,39 +286,11 @@
   color: oklch(var(--fg-subtle));
 }
 
-.graphiql-save-dialog-input,
-.graphiql-save-dialog-select {
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--radius-sm);
-  padding: var(--px-6) var(--px-8);
-  color: oklch(var(--fg-default));
-  font-size: var(--font-size-body);
-}
-
-.graphiql-save-dialog-input:focus-visible,
-.graphiql-save-dialog-select:focus-visible {
-  outline: 2px solid oklch(var(--accent-blue));
-  outline-offset: -1px;
-}
-
 /* Import and export dialogs */
 .graphiql-import-export-section {
   display: flex;
   flex-direction: column;
   gap: var(--px-8);
-}
-
-.graphiql-import-export-textarea {
-  width: 100%;
-  background: oklch(var(--bg-subtle));
-  border: 1px solid oklch(var(--border-default));
-  border-radius: var(--radius-sm);
-  padding: var(--px-8);
-  color: oklch(var(--fg-default));
-  font-family: var(--font-family-mono);
-  font-size: 12px;
-  resize: vertical;
 }
 
 .graphiql-import-export-actions {
