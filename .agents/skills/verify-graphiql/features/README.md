@@ -1,6 +1,6 @@
 # GraphiQL verification map
 
-Read this index and the relevant recipe before driving GraphiQL. Each ID below is a Cypress test title and screenshot prefix in [journeys.cy.js](../journeys.cy.js).
+Read this index and the relevant recipe before driving GraphiQL. Each ID below is a Cypress test title and screenshot prefix in [journeys.cy.js](../cypress/journeys.cy.js).
 
 ## Baseline preconditions
 

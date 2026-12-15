@@ -18,7 +18,7 @@ pnpm build:graphiql
 .agents/skills/verify-graphiql/verify doctor
 ```
 
-On headless Linux, install Cypress's system libraries, Xvfb and xauth. For a private display, prefix each verification command as follows.
+On headless Linux, install Cypress's system libraries and the dependencies for `xvfb-run`. For a private display, prefix each verification command as follows.
 
 ```sh
 xvfb-run -a -s '-screen 0 1920x1080x24' .agents/skills/verify-graphiql/verify all
@@ -44,7 +44,7 @@ If the build is stale, rerun `pnpm build:graphiql`. If Cypress fails before open
 .agents/skills/verify-graphiql/verify all
 ```
 
-Choose the matching command. `all` covers every mapped entry. The runner loads [journeys.cy.js](journeys.cy.js) as a Cypress spec with the workspace's own support commands. To extend it, use `cy.visitGraphiQL({ query })` to open a share URL, `cy.typeInEditor` for user typing, `cy.clickExecuteQuery()` for Run, and `cy.showPlugin('History')` or `cy.showPlugin('Documentation Explorer')` for the side rail. Reuse selectors from `packages/graphiql-e2e/cypress/support/commands.ts` and the adjacent E2E specs.
+Choose the matching command. `all` covers every mapped entry. The runner loads [journeys.cy.js](cypress/journeys.cy.js) as a Cypress spec with the workspace's own support commands. To extend it, use `cy.visitGraphiQL({ query })` to open a share URL, `cy.typeInEditor` for user typing, `cy.clickExecuteQuery()` for Run, and `cy.showPlugin('History')` or `cy.showPlugin('Documentation Explorer')` for the side rail. Reuse selectors from `packages/graphiql-e2e/cypress/support/commands.ts` and the adjacent E2E specs.
 
 ## Evidence
 

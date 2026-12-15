@@ -30,7 +30,9 @@ if (feature === 'doctor') {
 
 function observeProof() {
   cy.intercept('POST', '/graphql', request => {
-    if (request.body.operationName === 'Proof') request.alias = 'proof';
+    if (request.body.operationName === 'Proof') {
+      request.alias = 'proof';
+    }
   });
 }
 
@@ -85,7 +87,9 @@ function editorActions(label, shortcut, click) {
 }
 
 function journey(group, actions, drive) {
-  if (feature !== 'all' && feature !== group) return;
+  if (feature !== 'all' && feature !== group) {
+    return;
+  }
   for (const [entry, action] of Object.entries(actions)) {
     const id = group + '-' + entry;
     it(id, () => {

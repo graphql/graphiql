@@ -32,7 +32,7 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-cp "$skill/journeys.cy.js" "$scratch/"
+cp "$skill/cypress/journeys.cy.js" "$scratch/"
 
 export GRAPHIQL_E2E_TARGET=built
 PORT=0 node test/e2e-server.js > "$proof/server.log" 2>&1 &
