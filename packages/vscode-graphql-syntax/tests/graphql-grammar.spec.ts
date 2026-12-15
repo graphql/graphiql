@@ -189,4 +189,19 @@ describe('source.graphql grammar', () => {
     }
     expect(names.at(-1)?.scopes).toContain('entity.name.function.graphql');
   });
+
+  it('highlights union members across directives, comments and line breaks', async () => {
+    const tokens = await tokenizeFile('__fixtures__/union-members.txt', scope);
+    for (const text of ['User', 'Organization', 'Team', 'Project']) {
+      expect(tokens.find(token => token.text === text)?.scopes).toContain(
+        'support.type.graphql',
+      );
+    }
+    expect(
+      tokens.filter(token => token.scopes.includes('punctuation.or.graphql')),
+    ).toHaveLength(3);
+    expect(tokens.find(token => token.text === 'type')?.scopes).toContain(
+      'keyword.type.graphql',
+    );
+  });
 });
