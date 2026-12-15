@@ -511,11 +511,21 @@
         "1": { "name": "variable.graphql" }
       }
     },
-    "graphql-float-value": {
-      "match": "\\s*(-?(0|[1-9][0-9]*)(\\.[0-9]+)?((e|E)(\\+|-)?[0-9]+)?)",
-      "captures": {
-        "1": { "name": "constant.numeric.float.graphql" }
-      }
+    "graphql-number-value": {
+      "patterns": [
+        {
+          "match": "\\s*(-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+(?:[eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+))",
+          "captures": {
+            "1": { "name": "constant.numeric.float.graphql" }
+          }
+        },
+        {
+          "match": "\\s*(-?(?:0|[1-9][0-9]*))",
+          "captures": {
+            "1": { "name": "constant.numeric.integer.graphql" }
+          }
+        }
+      ]
     },
     "graphql-boolean-value": {
       "match": "\\s*\\b(true|false)\\b",
@@ -591,7 +601,7 @@
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
         { "include": "#graphql-variable-name" },
-        { "include": "#graphql-float-value" },
+        { "include": "#graphql-number-value" },
         { "include": "#graphql-string-value" },
         { "include": "#graphql-boolean-value" },
         { "include": "#graphql-null-value" },
