@@ -176,4 +176,17 @@ describe('source.graphql grammar', () => {
       tokens.find(token => token.text === 'Account details')?.scopes,
     ).toContain('comment.block.documentation.graphql');
   });
+
+  it('highlights extend only before a type system definition', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/definition-boundaries.txt',
+      scope,
+    );
+    const names = tokens.filter(token => token.text === 'extend');
+    expect(names).toHaveLength(8);
+    for (const keyword of names.slice(0, -1)) {
+      expect(keyword.scopes).toContain('keyword.type.graphql');
+    }
+    expect(names.at(-1)?.scopes).toContain('entity.name.function.graphql');
+  });
 });

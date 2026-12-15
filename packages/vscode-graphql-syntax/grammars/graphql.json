@@ -9,6 +9,12 @@
         { "include": "#graphql-description" },
         { "include": "#graphql-fragment-definition" },
         { "include": "#graphql-directive-definition" },
+        {
+          "match": "\\s*\\b(extend)\\b(?=\\s+(?:schema|type|interface|input|enum|scalar|union)\\b)",
+          "captures": {
+            "1": { "name": "keyword.type.graphql" }
+          }
+        },
         { "include": "#graphql-type-interface" },
         { "include": "#graphql-enum" },
         { "include": "#graphql-scalar" },
@@ -58,14 +64,13 @@
     },
     "graphql-type-interface": {
       "name": "meta.type.interface.graphql",
-      "begin": "\\s*\\b(?:(extends?)?\\b\\s*\\b(type)|(interface)|(input))\\b\\s*([_A-Za-z][_0-9A-Za-z]*)?",
+      "begin": "\\s*\\b(?:(type)|(interface)|(input))\\b\\s*([_A-Za-z][_0-9A-Za-z]*)?",
       "end": "(?<=})|(?=[^\\s,#@{&])(?!implements\\b)",
       "captures": {
         "1": { "name": "keyword.type.graphql" },
-        "2": { "name": "keyword.type.graphql" },
-        "3": { "name": "keyword.interface.graphql" },
-        "4": { "name": "keyword.input.graphql" },
-        "5": { "name": "support.type.graphql" }
+        "2": { "name": "keyword.interface.graphql" },
+        "3": { "name": "keyword.input.graphql" },
+        "4": { "name": "support.type.graphql" }
       },
       "patterns": [
         {

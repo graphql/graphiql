@@ -7,3 +7,7 @@ extend input Filter @tag
 input Options { active: Boolean }
 extend type Product implements & Node & Named
 type Price { amount: Float }
+extend interface Node @tag
+extend scalar Date @tag
+extend union Result = User
+query extend { id }
