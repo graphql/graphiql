@@ -44,6 +44,7 @@ import {
   EditorProps,
   useGraphiQLActions,
   useMonaco,
+  isMacOs,
   VariableEditor,
   HeaderEditor,
   type GraphiQLPlugin,
@@ -401,6 +402,34 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
       setPluginHiddenElement(null);
     }
   }, [visiblePlugin, pluginHiddenElement, setPluginHiddenElement]);
+
+  // The operation editor binds Cmd/Ctrl+S in Monaco. Handle it for the rest of
+  // this GraphiQL instance too, so it doesn't open the browser's "Save page"
+  // dialog when focus is in another editor, the response or a panel.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !canSave) {
+      return;
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        !event[isMacOs ? 'metaKey' : 'ctrlKey'] ||
+        event.shiftKey ||
+        event.altKey ||
+        // `event.code`, because `event.key` depends on the keyboard layout
+        event.code !== 'KeyS'
+      ) {
+        return;
+      }
+      event.preventDefault();
+      saveQuery();
+    }
+    container.addEventListener('keydown', handleKeyDown);
+    return () => {
+      container.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [containerRef, canSave, saveQuery]);
 
   const toggleEditorTools: ButtonHandler = () => {
     setEditorToolsHiddenElement(
