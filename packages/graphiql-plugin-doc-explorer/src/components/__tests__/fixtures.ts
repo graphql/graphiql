@@ -8,8 +8,16 @@ import {
   GraphQLUnionType,
 } from 'graphql';
 
-const ExampleInterface = new GraphQLInterfaceType({
+export const ExampleInterface = new GraphQLInterfaceType({
   name: 'exampleInterface',
+  fields: {
+    name: { type: GraphQLString },
+  },
+});
+
+export const ExampleSubInterface = new GraphQLInterfaceType({
+  name: 'exampleSubInterface',
+  interfaces: [ExampleInterface],
   fields: {
     name: { type: GraphQLString },
   },
@@ -68,4 +76,5 @@ export const ExampleQuery = new GraphQLObjectType({
 export const ExampleSchema = new GraphQLSchema({
   query: ExampleQuery,
   description: 'GraphQL Schema for testing',
+  types: [ExampleSubInterface],
 });
