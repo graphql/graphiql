@@ -20,9 +20,31 @@ Before the first HTTP operation, `createTransport` sends an `OPTIONS` request wi
 
 If discovery fails, takes more than two seconds, or provides no usable `Allow` header, the transport falls back to POST (or the configured `method` override). A valid `Allow` header with no supported GraphQL HTTP methods causes HTTP operations to fail without sending them. Operations whose type cannot be determined also require POST.
 
-To skip discovery and configure the available methods yourself, pass a nonempty `supportedMethods` array. For example, `supportedMethods: ['POST']` keeps every HTTP operation on POST and makes no OPTIONS request. The order of this array does not change the automatic preference.
+To skip discovery and configure the available methods yourself, pass a nonempty `supportedMethods` array. For example, `supportedMethods: ['POST']` keeps every HTTP operation on POST and skips transport discovery. The order of this array does not change the automatic preference.
 
 For cross-origin discovery, the server must allow the OPTIONS request and expose `Allow` with `Access-Control-Expose-Headers: Allow`. Browser CORS preflight is separate from this discovery request. Discovery checks HTTP methods only; it does not negotiate QUERY formats through `Accept-Query` or automatically retry an operation with another method.
+
+### Troubleshooting cross-origin requests
+
+In browser or server logs, an OPTIONS request with the
+`Access-Control-Request-Method` header is a browser CORS preflight. The
+transport's explicit OPTIONS request reads `Allow` to select a method. If
+the browser requires a preflight for that request, the preflight comes first.
+
+For example, consider a query with no method override. A cross-origin test
+endpoint permits the app origin, accepts GET and POST requests, and sends
+`Allow: GET` in its discovery response. These are the results in a
+[two-origin Chromium example](https://gist.github.com/defcron/9e00a5df211692dcd7c2514be670aff2):
+
+| Configuration                                 | Result                                                      |
+| --------------------------------------------- | ----------------------------------------------------------- |
+| The server exposes `Allow`.                   | Discovery reads `Allow` and selects GET.                    |
+| The server sends `Allow` without exposing it. | Discovery cannot read `Allow` and falls back to POST.       |
+| The client sets `supportedMethods: ['POST']`. | The transport skips discovery. The JSON POST can preflight. |
+
+When configuring methods on the client, make sure the server actually supports
+those methods and permits the app origin, method, and request headers through
+its CORS policy.
 
 ## Overriding the query method
 
