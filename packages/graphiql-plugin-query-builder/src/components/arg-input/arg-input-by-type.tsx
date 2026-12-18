@@ -11,6 +11,7 @@ import {
 } from 'graphql';
 import { type FC, type ReactNode, useState } from 'react';
 import { type ArgValue } from '../../lib/document-mutator';
+import { randomId } from '../../lib/random-id';
 import { BooleanArgControl, ScalarArgControl } from './scalar-arg-control';
 import { EnumArgControl } from './enum-arg-control';
 
@@ -219,7 +220,7 @@ type ListArgInputProps = {
 type ListItem = { id: string; value: ArgValue };
 
 const withIds = (values: ArgValue[]): ListItem[] =>
-  values.map(value => ({ id: crypto.randomUUID(), value }));
+  values.map(value => ({ id: randomId(), value }));
 
 // The non-empty projection: items that survive into the document. Only empty
 // scalar leaves are dropped; objects and nested lists print fine.
@@ -279,7 +280,7 @@ const ListArgInput: FC<ListArgInputProps> = ({
         onClick={() =>
           emit([
             ...items,
-            { id: crypto.randomUUID(), value: defaultValueForType(itemType) },
+            { id: randomId(), value: defaultValueForType(itemType) },
           ])
         }
         aria-label="Add item"
