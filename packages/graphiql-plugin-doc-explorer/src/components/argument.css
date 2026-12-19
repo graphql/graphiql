@@ -18,5 +18,5 @@
 
 .graphiql-doc-explorer-argument-deprecation-label {
   font-size: var(--font-size-eyebrow);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }

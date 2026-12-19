@@ -9,7 +9,7 @@
   padding: var(--px-6) var(--graphiql-doc-explorer-item-inset, var(--px-16))
     var(--px-4);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: oklch(var(--fg-subtle));
@@ -21,7 +21,7 @@
 
 .graphiql-doc-explorer-schema-type-count {
   color: oklch(var(--fg-dim));
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* Root type rows */

@@ -2,7 +2,7 @@
   align-items: center;
   display: flex;
   font-size: var(--font-size-eyebrow);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1;
 
   & > svg {

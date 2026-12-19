@@ -18,7 +18,7 @@
   cursor: pointer;
   color: oklch(var(--fg-subtle));
   font-size: var(--font-size-eyebrow);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   width: 100%;
@@ -42,7 +42,7 @@
 
 .graphiql-doc-explorer-fields-list-count {
   color: oklch(var(--fg-dim));
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .graphiql-doc-explorer-fields-list-body {

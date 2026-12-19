@@ -108,7 +108,7 @@
   flex: 1;
   min-width: 0;
   font-size: var(--font-size-body);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: oklch(var(--fg-default));
   overflow: hidden;
   text-overflow: ellipsis;
