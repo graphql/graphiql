@@ -110,6 +110,36 @@ describe('Theme', () => {
     );
   });
 
+  it('applies font weight overrides in the editor and external dialogs', () => {
+    cy.visitGraphiQL({
+      query: 'query Test { __typename }',
+      portalContainer: 'body',
+    });
+    cy.document().then(document => {
+      const style = document.createElement('style');
+      style.textContent = `
+        .graphiql-container, .graphiql-theme {
+          --font-weight-regular: 350;
+          --font-weight-medium: 550;
+          --font-weight-semibold: 650;
+          --font-weight-bold: 750;
+        }
+      `;
+      document.head.append(style);
+    });
+
+    cy.get('.graphiql-container').should('have.css', 'font-weight', '350');
+    cy.get('.graphiql-execute-button').should('have.css', 'font-weight', '550');
+    cy.get('.graphiql-execute-button .graphiql-method-pill').should(
+      'have.css',
+      'font-weight',
+      '750',
+    );
+    cy.get('[aria-label="Settings"]').click();
+    cy.get('[role="dialog"]').should('have.css', 'font-weight', '350');
+    cy.get('.graphiql-dialog-title').should('have.css', 'font-weight', '650');
+  });
+
   it('styles inline code in an external Query Builder tooltip', () => {
     cy.visitGraphiQL({ portalContainer: 'body' });
     cy.showPlugin('Query Builder');
