@@ -16,13 +16,32 @@
 }
 
 .graphiql-code-exporter {
+  /* The exporter uses a shadow in light mode and a menu border in dark mode. */
+  --exporter-shadow:
+    0 6px 20px rgba(59, 76, 106, 0.13),
+    0 1.34018px 4.46726px rgba(59, 76, 106, 0.0774939),
+    0 0.399006px 1.33002px rgba(59, 76, 106, 0.0525061);
+  --exporter-menu-border: none;
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.graphiql-light) & {
+      --exporter-shadow: none;
+      --exporter-menu-border: 1px solid hsl(219 29% 78%);
+    }
+  }
+
+  body.graphiql-dark & {
+    --exporter-shadow: none;
+    --exporter-menu-border: 1px solid hsl(219 29% 78%);
+  }
+
   min-width: unset !important;
   position: relative;
   padding: var(--px-16) 0;
   & > div {
     font-family: var(--font-family) !important;
     padding: 0 !important;
-    font-size: var(--font-size-body-legacy) !important;
+    font-size: calc(15rem / 16) !important;
   }
   & > div:first-of-type {
     display: flex;
@@ -47,9 +66,9 @@
     }
   }
   & button.toolbar-button {
-    height: var(--toolbar-width) !important;
-    width: var(--toolbar-width) !important;
-    border-radius: var(--border-radius-4) !important;
+    height: 40px !important;
+    width: 40px !important;
+    border-radius: var(--radius-sm) !important;
     cursor: pointer;
     display: inline-flex;
     font-size: unset !important;
@@ -81,16 +100,16 @@
     text-decoration: none;
     padding: var(--px-8) var(--px-12);
     color: oklch(var(--fg-default)) !important;
-    border-radius: var(--border-radius-4) !important;
+    border-radius: var(--radius-sm) !important;
     &:hover {
       background-color: oklch(var(--bg-overlay)) !important;
     }
   }
   & .toolbar-menu-items {
     background-color: oklch(var(--bg-elevated)) !important;
-    border: var(--popover-border);
-    border-radius: var(--border-radius-8);
-    box-shadow: var(--popover-box-shadow) !important;
+    border: var(--exporter-menu-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--exporter-shadow) !important;
     padding: var(--px-4);
     max-width: 250px;
     font-size: inherit;
@@ -111,7 +130,7 @@
       color: inherit;
       font: inherit;
       text-decoration: initial;
-      border-radius: var(--border-radius-4);
+      border-radius: var(--radius-sm);
       margin: var(--px-4);
       overflow: hidden;
       padding: var(--px-6) var(--px-8);
@@ -124,8 +143,8 @@
     }
   }
   & .CodeMirror {
-    box-shadow: var(--popover-box-shadow);
-    border-radius: var(--border-radius-12);
+    box-shadow: var(--exporter-shadow);
+    border-radius: 12px;
     padding: var(--px-16);
   }
 }
