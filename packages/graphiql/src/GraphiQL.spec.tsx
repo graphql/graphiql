@@ -8,7 +8,13 @@ import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
  *  This source code is licensed under the MIT license found in the
  *  LICENSE file in the root directory of this source tree.
  */
-import { act, render, waitFor, fireEvent } from '@testing-library/react';
+import {
+  act,
+  render,
+  waitFor,
+  fireEvent,
+  within,
+} from '@testing-library/react';
 import { Component, FC, useEffect } from 'react';
 import { DEFAULT_PLUGINS, GraphiQL } from './GraphiQL';
 import { StorageAPI, type Fetcher, type Transport } from '@graphiql/toolkit';
@@ -533,8 +539,9 @@ describe('GraphiQL', () => {
       return document.querySelector<HTMLElement>('[role="dialog"]')!;
     }
 
-    it('renders Settings in the element passed as portalContainer', async () => {
+    it('updates the open Settings dialog without styling the portal host', async () => {
       const { container: portalHost } = render(<div />);
+      portalHost.dataset.theme = 'light';
       const { container: outerHost } = render(<div />);
       const { container } = render(
         <PortalProvider container={outerHost}>
@@ -542,11 +549,56 @@ describe('GraphiQL', () => {
         </PortalProvider>,
       );
 
-      expect(portalHost).toContainElement(await openSettings(container));
+      const dialog = await openSettings(container);
+      expect(portalHost).toContainElement(dialog);
       expect(
         portalHost.querySelector('.graphiql-dialog-overlay'),
       ).toBeInTheDocument();
+
+      const settings = within(dialog);
+      const density = settings.getByRole('group', { name: 'Density' });
+      fireEvent.click(within(density).getByLabelText('Compact'));
+      fireEvent.click(settings.getByLabelText('Large'));
+      fireEvent.click(settings.getByLabelText('Dark'));
+
+      const theme = dialog.closest('.graphiql-theme');
+      expect(theme).toHaveAttribute('data-theme', 'dark');
+      expect(theme).toHaveAttribute('data-density', 'compact');
+      expect(theme).toHaveAttribute('data-font-size', 'large');
+      expect(portalHost).toHaveAttribute('data-theme', 'light');
+      expect(portalHost).not.toHaveAttribute('data-density');
+      expect(portalHost).not.toHaveAttribute('data-font-size');
     });
+
+    it('keeps separate portal scopes for instances sharing a host', () => {
+      const first = render(
+        <GraphiQL fetcher={noOpFetcher} portalContainer={document.body} />,
+      );
+      const second = render(
+        <GraphiQL fetcher={noOpFetcher} portalContainer={document.body} />,
+      );
+      const scopes = document.getElementsByClassName('graphiql-theme');
+      expect(scopes).toHaveLength(2);
+      first.unmount();
+      expect(scopes).toHaveLength(1);
+      second.unmount();
+      expect(scopes).toHaveLength(0);
+    });
+
+    it.each(['graphiql-theme', 'graphiql-container'])(
+      'preserves the theme of a portal host inside .%s',
+      async className => {
+        const { container: scope } = render(<div />);
+        scope.className = className;
+        const portalHost = scope.firstElementChild as HTMLElement;
+        const { container } = render(
+          <GraphiQL fetcher={noOpFetcher} portalContainer={portalHost} />,
+        );
+
+        expect(portalHost).toContainElement(await openSettings(container));
+        expect(portalHost.querySelector('.graphiql-theme')).toBeNull();
+      },
+    );
 
     it.each([undefined, null])(
       'renders Settings inside GraphiQL when portalContainer is %s',
