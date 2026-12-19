@@ -116,6 +116,8 @@ const props: ComponentProps<typeof GraphiQL> = {
   onPrettifyQuery:
     parameters.onPrettifyQuery === 'true' ? onPrettifyQuery : undefined,
   onTabChange,
+  portalContainer:
+    parameters.portalContainer === 'body' ? document.body : undefined,
   forcedTheme: parameters.forcedTheme,
   defaultTheme: parameters.defaultTheme,
   customScalarSchemas: {

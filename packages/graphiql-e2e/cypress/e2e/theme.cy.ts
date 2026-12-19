@@ -76,6 +76,35 @@ describe('Theme', () => {
     });
   });
 
+  it('keeps overlay styles in sync with document.body as the portal host', () => {
+    cy.visitGraphiQL({ query: '{ __typename }', portalContainer: 'body' });
+    cy.get('[aria-label="Settings"]').click();
+    cy.get('[role="dialog"]')
+      .should('be.visible')
+      .parents('.graphiql-container')
+      .should('not.exist');
+    cy.contains('fieldset', 'Density').contains('label', 'Compact').click();
+    cy.contains('label', 'Large').click();
+    cy.get('[role="dialog"]')
+      .should('have.css', 'font-size', '14px')
+      .and('have.css', 'line-height', '21px');
+    cy.get('.graphiql-settings-section')
+      .first()
+      .should('have.css', 'padding-left', '12px');
+    cy.realPress('Escape');
+    cy.get('[role="dialog"]').should('not.exist');
+
+    cy.get('button[aria-label="Keyboard shortcuts"]').focus();
+    cy.get('.graphiql-tooltip').should('have.css', 'line-height', '18px');
+    cy.realPress('Enter');
+    cy.get('.graphiql-key').first().should('have.css', 'border-radius', '4px');
+    cy.realPress('Escape');
+    cy.get('[role="dialog"]').should('not.exist');
+
+    cy.get('button.graphiql-execute-button-method').click();
+    cy.get('[role="menu"]').should('have.css', 'line-height', '21px');
+  });
+
   describe('`defaultTheme`', () => {
     it('should have light theme', () => {
       cy.visitGraphiQL({ defaultTheme: 'light' });
