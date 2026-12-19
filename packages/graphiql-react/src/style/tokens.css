@@ -86,9 +86,11 @@
   /* Typography */
   --font-family: 'Roboto', ui-sans-serif, system-ui, sans-serif;
   --font-family-mono: 'Fira Code', ui-monospace, monospace;
+  --font-size-inline-code: calc(13rem / 16);
   --letter-spacing-ui: -0.005em;
 
   /* Spacing scale */
+  --px-2: 2px;
   --px-4: 4px;
   --px-6: 6px;
   --px-8: 8px;

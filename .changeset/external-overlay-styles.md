@@ -1,6 +1,7 @@
 ---
 '@graphiql/react': patch
 'graphiql': patch
+'@graphiql/plugin-collections': patch
 ---
 
-Match the line height of dialogs, menus, and tooltips in an external `portalContainer` to GraphiQL and restore rounded corners on keyboard shortcut keys.
+Keep line heights, menu selection weight, Markdown code styling, and rounded corners consistent when dialogs, menus, and tooltips render in an external `portalContainer`.
