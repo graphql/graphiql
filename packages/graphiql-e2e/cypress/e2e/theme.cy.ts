@@ -110,6 +110,37 @@ describe('Theme', () => {
     );
   });
 
+  it('keeps editor and response headers aligned as density changes', () => {
+    cy.visitGraphiQL();
+    cy.get('[aria-label="Settings"]').click();
+    cy.contains('label', 'Extra Large').click();
+
+    for (const [density, height] of [
+      ['Compact', 34],
+      ['Comfortable', 40],
+      ['Spacious', 48],
+    ] as const) {
+      cy.contains('fieldset', 'Density').contains('label', density).click();
+      cy.get('.graphiql-session-header, .graphiql-response-header').should(
+        $headers => {
+          expect($headers).to.have.length(2);
+          const [editor, response] = $headers
+            .toArray()
+            .map(header => header.getBoundingClientRect());
+          expect(editor.height, density).to.equal(height);
+          expect(response.height, density).to.equal(height);
+          expect(response.bottom).to.equal(editor.bottom);
+
+          for (const control of $headers.children(':visible').toArray()) {
+            const rect = control.getBoundingClientRect();
+            expect(rect.top, control.className).to.be.at.least(editor.top);
+            expect(rect.bottom, control.className).to.be.below(editor.bottom);
+          }
+        },
+      );
+    }
+  });
+
   it('applies font weight overrides in the editor and external dialogs', () => {
     cy.visitGraphiQL({
       query: 'query Test { __typename }',
