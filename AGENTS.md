@@ -17,4 +17,6 @@ Use the package name from its `package.json` in Turbo filters. For example, `pnp
 - When changing **package exports or dependencies**, run `pnpm build` then `pnpm test:consumers` to check packed packages outside the workspace.
 - For **repository checks**, `pnpm test` runs script and package tests. `pnpm types:check` checks types. `pnpm lint` checks lint, formatting and spelling.
 
+When opening or updating a pull request, use [graphiql-pr](.agents/skills/graphiql-pr/SKILL.md) to choose verification steps and attach before and after screenshots when useful.
+
 Keep shared instructions in `AGENTS.md` and project skills in `.agents/skills/`. `CLAUDE.md` and `.claude/skills` link to those sources.
