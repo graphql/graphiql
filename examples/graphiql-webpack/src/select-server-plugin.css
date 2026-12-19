@@ -1,6 +1,6 @@
 .plugin-title {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-medium);
+  font-size: calc(29rem / 16);
+  font-weight: 500;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -8,8 +8,8 @@
 }
 
 .plugin-subheading {
-  font-size: var(--font-size-h3);
-  font-weight: var(--font-weight-medium);
+  font-size: calc(22rem / 16);
+  font-weight: 500;
   display: flex;
   justify-content: space-between;
   align-items: center;
