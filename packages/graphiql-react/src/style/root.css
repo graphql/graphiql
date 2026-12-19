@@ -65,7 +65,6 @@
   /* Layout */
   --sidebar-width: 60px;
   --toolbar-width: 40px;
-  --session-header-height: 38.5px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -121,7 +120,7 @@ body.graphiql-dark .graphiql-container {
   & input:where(:not(.graphiql-form-control)) {
     color: oklch(var(--fg-default));
     font-family: var(--font-family);
-    font-size: var(--font-size-caption);
+    font-size: inherit;
 
     &::placeholder {
       color: oklch(var(--fg-muted));

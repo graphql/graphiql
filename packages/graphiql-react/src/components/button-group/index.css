@@ -1,7 +1,7 @@
 .graphiql-button-group {
   background-color: oklch(var(--bg-subtle));
   /* Border radius of button plus padding */
-  border-radius: calc(var(--border-radius-4) + var(--px-4));
+  border-radius: calc(var(--radius-sm) + var(--px-4));
   display: flex;
   padding: var(--px-4);
 

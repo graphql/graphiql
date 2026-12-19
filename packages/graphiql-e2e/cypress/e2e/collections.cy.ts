@@ -98,12 +98,16 @@ describe('Collections saves', () => {
 
   it('uses the body font size when editing a saved operation inline', () => {
     cy.visitGraphiQL({ defaultQuery: '' });
-    cy.get('.graphiql-container').invoke('css', '--font-size-caption', '11px');
     setQuery('query Saved { id }');
     saveNewOperation();
 
     cy.get('[aria-label="Show Collections"]').click();
     cy.get('[aria-label="Rename Saved operation"]').click();
+    cy.get('.graphiql-collection-item-edit-form').invoke(
+      'css',
+      'font-size',
+      '11px',
+    );
     expectBodyFontSize('.graphiql-collection-item-edit-form input');
   });
 

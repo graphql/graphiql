@@ -11,12 +11,12 @@
 .graphiql-doc-explorer-argument-deprecation {
   background-color: oklch(var(--accent-orange) / 0.1);
   border: 1px solid oklch(var(--accent-orange));
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
   color: oklch(var(--accent-orange));
   padding: var(--px-8);
 }
 
 .graphiql-doc-explorer-argument-deprecation-label {
   font-size: var(--font-size-eyebrow);
-  font-weight: var(--font-weight-medium);
+  font-weight: 500;
 }

@@ -103,6 +103,7 @@
 
   /* Layout dimensions (fixed; density-controlled dimensions live below) */
   --side-panel-width: 340px;
+  --session-header-height: 38.5px;
 
   /* Radii */
   --radius-sm: 4px;
