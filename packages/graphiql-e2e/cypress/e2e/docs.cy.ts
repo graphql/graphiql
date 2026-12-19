@@ -86,7 +86,7 @@ describe('GraphQL DocExplorer - deprecated fields', () => {
 
     // Click into the deprecated field to view its documentation
     cy.contains(
-      'button.graphiql-doc-explorer-field-row--deprecated',
+      '.graphiql-doc-explorer-field-row--deprecated .graphiql-doc-explorer-field-row-name',
       'deprecatedField',
     ).click();
 

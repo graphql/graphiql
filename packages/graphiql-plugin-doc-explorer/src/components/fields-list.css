@@ -50,18 +50,22 @@
   flex-direction: column;
 }
 
-/* Individual field row */
+/* Individual field row. The row is a plain container: the field name inside it
+   is the button, and its hit area is stretched over the whole row below, so the
+   type links can be real links next to it instead of nested inside a button. */
 .graphiql-doc-explorer-field-row {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--px-4);
+  /* The row used to be a button, which resets this; keep the rows the same height. */
+  line-height: normal;
   padding-block: 5px;
   padding-inline: calc(
       var(--graphiql-doc-explorer-item-inset, var(--px-16)) + var(--px-8)
     )
     var(--graphiql-doc-explorer-item-inset, var(--px-12));
   background: transparent;
-  border: none;
   border-left: 2px solid transparent;
   cursor: pointer;
   text-align: left;
@@ -70,11 +74,6 @@
 
   &:hover {
     background: oklch(var(--bg-subtle));
-  }
-
-  &:focus-visible {
-    outline: 2px solid oklch(var(--accent-blue));
-    outline-offset: -2px;
   }
 }
 
@@ -103,7 +102,29 @@
 }
 
 .graphiql-doc-explorer-field-row-name {
+  padding: 0;
+  background: transparent;
+  border: none;
+  font: inherit;
   color: oklch(var(--accent-green-light));
+  cursor: pointer;
+  text-align: left;
+
+  /* Stretch the hit area over the whole row. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid oklch(var(--accent-blue));
+    outline-offset: -2px;
+  }
 }
 
 .graphiql-doc-explorer-field-row-colon {
@@ -114,6 +135,12 @@
    wrapper only styles the surrounding list/non-null punctuation ([, ], !). */
 .graphiql-doc-explorer-field-row-type {
   color: oklch(var(--fg-default));
+
+  /* Keep the type links above the stretched name button. */
+  & a {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 /* Optional description */
