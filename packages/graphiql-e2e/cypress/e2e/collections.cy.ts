@@ -58,6 +58,33 @@ describe('Collections saves', () => {
     expectBodyFontSize('[role="dialog"] :is(input, select)');
   });
 
+  it('rounds the conflict list in an external import dialog', () => {
+    cy.visitGraphiQL({ query: 'query Saved { id }', portalContainer: 'body' });
+    saveNewOperation();
+    cy.showPlugin('Collections');
+    cy.get('[aria-label="Export collections"]').click();
+    cy.get('[role="dialog"] textarea').then($export => {
+      const changed = String($export.val()).replace(
+        'Saved operation',
+        'Renamed operation',
+      );
+      cy.realPress('Escape');
+      cy.get('[role="dialog"]').should('not.exist');
+      cy.get('[aria-label="Import collections"]').click();
+      cy.get('input[type="file"]').selectFile({
+        contents: Cypress.Buffer.from(changed),
+        fileName: 'collections.json',
+      });
+    });
+    cy.contains('button', /^Import$/).click();
+    cy.contains('button', 'Review each').click();
+    cy.get('.graphiql-conflict-review-list').should(
+      'have.css',
+      'border-radius',
+      '4px',
+    );
+  });
+
   it('uses the body font size when editing a saved operation inline', () => {
     cy.visitGraphiQL({ defaultQuery: '' });
     cy.get('.graphiql-container').invoke('css', '--font-size-caption', '11px');

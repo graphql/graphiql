@@ -103,6 +103,23 @@ describe('Theme', () => {
 
     cy.get('button.graphiql-execute-button-method').click();
     cy.get('[role="menu"]').should('have.css', 'line-height', '21px');
+    cy.get('[role="menuitemradio"][aria-checked="true"]').should(
+      'have.css',
+      'font-weight',
+      '500',
+    );
+  });
+
+  it('styles inline code in an external Query Builder tooltip', () => {
+    cy.visitGraphiQL({ portalContainer: 'body' });
+    cy.showPlugin('Query Builder');
+    cy.contains('.graphiql-qb-field-header', 'deprecatedField')
+      .find('[aria-label="deprecated"]')
+      .realHover();
+    cy.contains('.graphiql-tooltip code', 'test')
+      .should('have.css', 'font-size', '13px')
+      .and('have.css', 'padding', '2px')
+      .and('have.css', 'border-radius', '4px');
   });
 
   describe('`defaultTheme`', () => {
