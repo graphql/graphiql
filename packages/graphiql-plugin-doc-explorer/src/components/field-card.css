@@ -13,7 +13,7 @@
 .graphiql-doc-explorer-field-card-name {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-mono);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   color: oklch(var(--accent-green-light));
 }
 

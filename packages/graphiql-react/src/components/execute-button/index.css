@@ -5,7 +5,7 @@
   color: oklch(var(--fg-default));
   font-family: var(--font-family);
   font-size: var(--font-size-body);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
   min-width: 0;
   max-width: 100%;
@@ -126,7 +126,7 @@
 }
 
 .graphiql-execute-button-option[aria-checked='true'] {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .graphiql-execute-button-option:focus-visible {

@@ -190,6 +190,8 @@ The full set is defined in `tokens.css`.
 
 **Run button** — `--btn-primary` and `--btn-primary-border`: fill and border for the primary action (Run). A fixed mid-tone green tuned to keep light text legible in both themes — reserve it for the main call-to-action rather than general buttons.
 
+**Font weights** — `--font-weight-regular` (400), `--font-weight-medium` (500), `--font-weight-semibold` (600), and `--font-weight-bold` (700).
+
 **Radii** — `--radius-sm` (4px; small controls: buttons, inputs, chips), `--radius-md` (6px; menus and cards), `--radius-lg` (8px; dialogs and large panels).
 
 **Shadow** — `--shadow-popover`: the elevation shadow for floating surfaces (menus, tooltips, dialogs).

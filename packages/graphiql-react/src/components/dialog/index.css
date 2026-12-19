@@ -66,7 +66,7 @@
   color: oklch(var(--fg-strong));
   font-family: var(--font-family);
   font-size: calc(var(--font-size-body) + 3px);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: calc(var(--line-height-body) + 3px);
   margin: 0;
 }

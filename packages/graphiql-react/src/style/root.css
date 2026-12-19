@@ -35,8 +35,6 @@
   --font-size-h4: calc(18rem / 16);
   --font-size-h3: calc(22rem / 16);
   --font-size-h2: calc(29rem / 16);
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
   --line-height: 1.5;
 
   /* Spacing */
@@ -104,7 +102,7 @@ body.graphiql-dark .graphiql-container {
 .graphiql-dialog,
 .graphiql-dropdown-content,
 .graphiql-tooltip {
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: 1.5;
 }
 

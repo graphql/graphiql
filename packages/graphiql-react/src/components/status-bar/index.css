@@ -19,7 +19,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--px-6);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .graphiql-status-bar-conn-dot {
