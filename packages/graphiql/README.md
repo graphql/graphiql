@@ -196,7 +196,9 @@ Overriding these variables is the only officially supported way of customizing
 the appearance of GraphiQL. Starting from version 2, class names are no longer
 be considered stable and might change between minor or patch version updates.
 
-Dialogs, menus, and tooltips render inside the GraphiQL container by default. To render them elsewhere, pass a host element as the `portalContainer` prop on `GraphiQL` or `GraphiQLInterface`. Pass `null` while the host element is unavailable. To match the editor's appearance, keep the host's theme, density, and font size in sync with GraphiQL.
+Dialogs, menus, and tooltips render inside the GraphiQL container by default. To render them elsewhere, pass a host element as the `portalContainer` prop on `GraphiQL` or `GraphiQLInterface`. Pass `null` while the host element is unavailable.
+
+Overlays follow GraphiQL's theme, density, and font size without changing the host element. If the host has a `graphiql-theme` or `graphiql-container` class or sits inside an element with either class, overlays inherit that element's styles instead.
 
 ### Editor Theme
 

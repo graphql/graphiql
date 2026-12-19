@@ -12,6 +12,7 @@ import type {
   ComponentPropsWithoutRef,
 } from 'react';
 import { Children, useEffect, useRef, useState, Fragment } from 'react';
+import { createPortal } from 'react-dom';
 import { clsx } from 'clsx';
 import {
   ChevronDownIcon,
@@ -209,7 +210,9 @@ export interface GraphiQLInterfaceProps
 
   /**
    * The element that hosts dialogs, menus, and tooltips. When omitted or `null`,
-   * overlays render inside GraphiQL's container.
+   * overlays render inside GraphiQL's container. External overlays follow
+   * GraphiQL's appearance settings unless the host is already inside a
+   * `.graphiql-theme` or `.graphiql-container` scope.
    */
   portalContainer?: HTMLElement | null;
 
@@ -322,7 +325,12 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
     containerRef.current = node;
     setDefaultPortalContainer(node);
   };
-  useGraphiQLSettings(containerRef);
+  const { resolvedTheme, density, fontSize } =
+    useGraphiQLSettings(containerRef);
+  const [portalScope, setPortalScope] = useState<HTMLDivElement | null>(null);
+  const needsPortalScope =
+    portalContainer &&
+    !portalContainer.closest('.graphiql-theme, .graphiql-container');
 
   const {
     hiddenElement: pluginHiddenElement,
@@ -483,7 +491,25 @@ export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
 
   return (
     <Tooltip.Provider>
-      <PortalProvider container={portalContainer ?? defaultPortalContainer}>
+      {needsPortalScope &&
+        createPortal(
+          <div
+            ref={setPortalScope}
+            className="graphiql-theme"
+            style={{ display: 'contents' }}
+            data-theme={resolvedTheme}
+            data-density={density}
+            data-font-size={fontSize}
+          />,
+          portalContainer,
+        )}
+      <PortalProvider
+        container={
+          needsPortalScope
+            ? portalScope
+            : (portalContainer ?? defaultPortalContainer)
+        }
+      >
         <div
           ref={setContainerRef}
           className={clsx('graphiql-container', className)}
