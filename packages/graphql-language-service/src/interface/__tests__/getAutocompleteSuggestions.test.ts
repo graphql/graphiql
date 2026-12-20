@@ -148,6 +148,41 @@ describe('getAutocompleteSuggestions', () => {
       expectedDirectiveSuggestions.push({ label: 'test' });
     }
 
+    it('completes enum defaults without offering variables as constants', () => {
+      const text = 'query Q($other: Episode, $ep: Episode! = ) { hero }';
+      const suggestions = getAutocompleteSuggestions(
+        schema,
+        text,
+        new Position(0, text.indexOf(')')),
+      );
+      expect(suggestions.map(s => s.label).sort()).toEqual([
+        'EMPIRE',
+        'JEDI',
+        'NEWHOPE',
+      ]);
+    });
+
+    it('does not complete a variable reference in a default value', () => {
+      const text = 'query Q($other: Episode, $ep: Episode = $) { hero }';
+      expect(
+        getAutocompleteSuggestions(
+          schema,
+          text,
+          new Position(0, text.indexOf(')')),
+        ),
+      ).toEqual([]);
+    });
+
+    it('filters variable default suggestions by the typed prefix', () => {
+      const text = 'query Q($ep: Episode = JE) { hero }';
+      const suggestions = getAutocompleteSuggestions(
+        schema,
+        text,
+        new Position(0, text.indexOf(')')),
+      );
+      expect(suggestions.map(s => s.label)).toEqual(['JEDI']);
+    });
+
     it('provides correct sortText response', () => {
       const result = getAutocompleteSuggestions(
         schema,

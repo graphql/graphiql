@@ -381,6 +381,11 @@ function type(style: string) {
       if (state.prevState?.prevState) {
         state.name = token.value;
         state.prevState.prevState.type = token.value;
+        // The Type rule is popped before a variable's default value is read.
+        const definition = state.prevState.prevState.prevState;
+        if (definition?.kind === Kind.VARIABLE_DEFINITION) {
+          definition.type = token.value;
+        }
       }
     },
   };
