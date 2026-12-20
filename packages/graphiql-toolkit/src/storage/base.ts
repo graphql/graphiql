@@ -63,6 +63,15 @@ export class StorageAPI {
     } else if (typeof window === 'undefined') {
       this.storage = null;
     } else {
+      let localStorage: Window['localStorage'];
+      try {
+        localStorage = window.localStorage;
+      } catch {
+        // Sandboxed frames can throw a SecurityError on access.
+        this.storage = null;
+        return;
+      }
+
       this.storage = {
         getItem: localStorage.getItem.bind(localStorage),
         setItem: localStorage.setItem.bind(localStorage),
