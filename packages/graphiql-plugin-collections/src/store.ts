@@ -1,7 +1,7 @@
 import { createStore } from 'zustand';
 import { createBoundedUseStore } from '@graphiql/react';
 import { z } from 'zod';
-import { randomId } from './utility/uuid';
+import { randomId } from '@graphiql/toolkit';
 import type {
   Collection,
   CollectionItem,

@@ -4,17 +4,11 @@ import {
   type OperationDefinitionNode,
 } from 'graphql';
 
+import { randomId } from '../random-id';
 import { StorageAPI } from './base';
 import { QueryStore, QueryStoreItem } from './query';
 
 const MAX_QUERY_SIZE = 100000;
-
-function createId() {
-  return (
-    globalThis.crypto?.randomUUID?.() ??
-    `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
-  );
-}
 
 export class HistoryStore {
   queries: QueryStoreItem[];
@@ -96,7 +90,7 @@ export class HistoryStore {
       operations.find(d => d.name?.value === operationName) ?? operations[0]
     )?.operation;
     this.history.push({
-      id: createId(),
+      id: randomId(),
       query,
       variables,
       headers,
@@ -181,7 +175,7 @@ export class HistoryStore {
       if (store.items.some(item => item.headers !== undefined)) {
         store.items = store.items.map(({ headers: _headers, ...item }) => ({
           ...item,
-          id: item.id ?? createId(),
+          id: item.id ?? randomId(),
         }));
         store.save();
         cleared = true;

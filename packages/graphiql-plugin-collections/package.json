@@ -38,6 +38,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@graphiql/toolkit": "^1.1.0",
     "zod": "^4.6.6",
     "zustand": "^5"
   },

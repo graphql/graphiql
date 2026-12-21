@@ -784,6 +784,9 @@ importers:
 
   packages/graphiql-plugin-collections:
     dependencies:
+      '@graphiql/toolkit':
+        specifier: ^1.1.0
+        version: link:../graphiql-toolkit
       zod:
         specifier: ^4.6.6
         version: 4.6.7
@@ -1000,6 +1003,9 @@ importers:
 
   packages/graphiql-plugin-query-builder:
     dependencies:
+      '@graphiql/toolkit':
+        specifier: ^1.1.0
+        version: link:../graphiql-toolkit
       react-compiler-runtime:
         specifier: ^1.0.0
         version: 1.0.0(react@19.3.1)

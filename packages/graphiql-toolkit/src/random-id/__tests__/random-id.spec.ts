@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { randomId } from '../random-id';
+import { randomId } from '..';
 
 describe('randomId', () => {
   afterEach(() => {

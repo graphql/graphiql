@@ -1,4 +1,5 @@
 import { ChevronDownIcon, CloseIcon, PlusIcon } from '@graphiql/react';
+import { randomId } from '@graphiql/toolkit';
 import {
   getNamedType,
   isEnumType,
@@ -11,7 +12,6 @@ import {
 } from 'graphql';
 import { type FC, type ReactNode, useState } from 'react';
 import { type ArgValue } from '../../lib/document-mutator';
-import { randomId } from '../../lib/random-id';
 import { BooleanArgControl, ScalarArgControl } from './scalar-arg-control';
 import { EnumArgControl } from './enum-arg-control';
 
