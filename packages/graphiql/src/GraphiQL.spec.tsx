@@ -28,6 +28,7 @@ import {
   useOperationsEditorState,
   MonacoEditor,
   isMacOs,
+  useGraphiQLActions,
 } from '@graphiql/react';
 import '@graphiql/react/setup-workers/vite';
 
@@ -1087,6 +1088,59 @@ describe('GraphiQL', () => {
         expect(
           container.querySelectorAll('[aria-label="Save operation"]'),
         ).toHaveLength(1);
+      });
+    });
+
+    describe('Cmd/Ctrl+S', () => {
+      const shortcut = { code: 'KeyS', metaKey: isMacOs, ctrlKey: !isMacOs };
+
+      it('saves from anywhere inside GraphiQL when a save handler is registered', async () => {
+        const saveHandler = vi.fn(async () => true);
+        const RegisterSaveHandler: FC = () => {
+          const { registerSaveHandler } = useGraphiQLActions();
+          useEffect(
+            () => registerSaveHandler(saveHandler),
+            [registerSaveHandler],
+          );
+          return null;
+        };
+        const { getByRole } = render(
+          <>
+            <button type="button">Host save</button>
+            <GraphiQL fetcher={noOpFetcher} plugins={[]}>
+              <RegisterSaveHandler />
+            </GraphiQL>
+          </>,
+        );
+        await waitFor(() => {
+          expect(getByRole('button', { name: 'Save operation' })).toBeVisible();
+        });
+
+        const hostButton = getByRole('button', { name: 'Host save' });
+        expect(fireEvent.keyDown(hostButton, shortcut)).toBe(true);
+        expect(saveHandler).not.toHaveBeenCalled();
+
+        const settingsButton = getByRole('button', { name: 'Settings' });
+        expect(
+          fireEvent.keyDown(settingsButton, { ...shortcut, shiftKey: true }),
+        ).toBe(true);
+        expect(saveHandler).not.toHaveBeenCalled();
+
+        expect(fireEvent.keyDown(settingsButton, shortcut)).toBe(false);
+        expect(saveHandler).toHaveBeenCalledTimes(1);
+      });
+
+      it("leaves the browser's shortcut alone without a save handler", async () => {
+        const { getByRole, queryByRole } = render(
+          <GraphiQL fetcher={noOpFetcher} plugins={[]} />,
+        );
+        const settingsButton = getByRole('button', { name: 'Settings' });
+        await waitFor(() => {
+          expect(settingsButton).toBeVisible();
+        });
+        expect(queryByRole('button', { name: 'Save operation' })).toBeNull();
+
+        expect(fireEvent.keyDown(settingsButton, shortcut)).toBe(true);
       });
     });
 
