@@ -22,6 +22,8 @@ pnpm test:vscode --extension all --version stable
 
 Each run creates a temporary profile, installed-extension directory, and fixture workspace outside the repository. A separate test driver verifies that the subject extensions load from the installed VSIX files. The fixture server runs in the parent development Node process; the config fixture records `process.versions` from the actual extension host or language-server process loading it. The checks require Node 22.18.0 or newer in both the extension host and every recorded configuration/server process.
 
+On Windows and Linux, the VS Code 1.104.0 CLI can report a successful VSIX install and then abort in `getPackageScopeConfig` with exit code 134. The runner logs and retries that install up to twice. It requires a clean exit before starting the host. Other errors and extension tests are never retried.
+
 Reports in `out/vscode-tests` include the checkout SHA, VSIX SHA-256 checksums, requested and actual editor versions, host and config-process runtimes, per-check results, and known limitations. Failed runs also retain VS Code logs. Setup, host startup, and extension-test failures are distinguished. `--output-dir` changes the report location.
 
 ## Coverage and limits
