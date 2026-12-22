@@ -8,6 +8,13 @@ import type { EditorSlice } from './stores';
 export const isMacOs =
   typeof navigator !== 'undefined' && navigator.userAgent.includes('Mac');
 
+/** Checks for Command on macOS and Control elsewhere. */
+export function isModKeyPressed(
+  event: Pick<KeyboardEvent, 'metaKey' | 'ctrlKey'>,
+) {
+  return isMacOs ? event.metaKey : event.ctrlKey;
+}
+
 export function formatShortcutForOS(key: string, replaced = '⌘') {
   return isMacOs ? key.replace('Ctrl', replaced) : key;
 }
