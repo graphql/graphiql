@@ -1,5 +1,15 @@
 # @graphiql/toolkit
 
+## 1.2.0
+
+### Minor Changes
+
+- [#4869](https://github.com/graphql/graphiql/pull/4869) [`4d2e30c`](https://github.com/graphql/graphiql/commit/4d2e30ccec06a6231f620320da98d9325c5cd736) Thanks [@stech-mostafa](https://github.com/stech-mostafa)! - Add a shared `randomId()` helper to `@graphiql/toolkit`. It uses `crypto.randomUUID` when available and falls back to a timestamp + random suffix in non-secure contexts (plain HTTP), where `crypto.randomUUID` is undefined. `HistoryStore` and `@graphiql/plugin-collections` now use it instead of their own copies.
+
+### Patch Changes
+
+- [#4880](https://github.com/graphql/graphiql/pull/4880) [`9e1fda7`](https://github.com/graphql/graphiql/commit/9e1fda7a78d8adc5304b7495878ae64e565a5f3d) Thanks [@adityamourya-hub](https://github.com/adityamourya-hub)! - Disable persistence when the browser blocks access to localStorage so StorageAPI can still initialize.
+
 ## 1.1.0
 
 ### Minor Changes

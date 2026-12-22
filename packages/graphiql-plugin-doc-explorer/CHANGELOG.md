@@ -1,5 +1,21 @@
 # @graphiql/plugin-doc-explorer
 
+## 1.0.3
+
+### Patch Changes
+
+- [#4870](https://github.com/graphql/graphiql/pull/4870) [`0a93c05`](https://github.com/graphql/graphiql/commit/0a93c0593776b741bf8a91f16b1b2d921ca528d8) Thanks [@josunghoon53](https://github.com/josunghoon53)! - The rows of the field list in the documentation explorer no longer put the type links inside a button. The field name is the button, its click area still covers the whole row, and the type links stay links next to it.
+
+- [#4865](https://github.com/graphql/graphiql/pull/4865) [`47e1b69`](https://github.com/graphql/graphiql/commit/47e1b6923632076231f1fc6fe046057b51b19607) Thanks [@josunghoon53](https://github.com/josunghoon53)! - The documentation explorer shows the interfaces an interface implements, and lists interfaces among the implementations of an interface.
+
+- [#4874](https://github.com/graphql/graphiql/pull/4874) [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Customize font weights across GraphiQL and its panels with `--font-weight-regular` (400), `--font-weight-medium` (500), `--font-weight-semibold` (600), and `--font-weight-bold` (700). The session header and small rounded corners now use current design tokens. Custom styles can still read the v5 variables.
+
+- [#4883](https://github.com/graphql/graphiql/pull/4883) [`155520f`](https://github.com/graphql/graphiql/commit/155520f2c31d6a89cf5b4f4635be7498396cb541) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Export `isModKeyPressed(event)` from `@graphiql/react` to check for Command on macOS and Control elsewhere. The Settings and documentation search shortcuts now use this helper.
+
+- [#4882](https://github.com/graphql/graphiql/pull/4882) [`0b72217`](https://github.com/graphql/graphiql/commit/0b72217dbe6dbeb0179275fdbd3d2b4261900724) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Underline type links in inline arguments so they're distinguishable from surrounding text without relying on color.
+- Updated dependencies [[`b0918f8`](https://github.com/graphql/graphiql/commit/b0918f8fc52974afed9bf922e73f2e14e7430c9e), [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2), [`ffdd9ee`](https://github.com/graphql/graphiql/commit/ffdd9eea86f473aa038c01fd4058b8d84e380111), [`155520f`](https://github.com/graphql/graphiql/commit/155520f2c31d6a89cf5b4f4635be7498396cb541)]:
+  - @graphiql/react@1.3.0
+
 ## 1.0.2
 
 ### Patch Changes

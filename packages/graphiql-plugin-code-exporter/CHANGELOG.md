@@ -1,5 +1,13 @@
 # @graphiql/plugin-code-exporter
 
+## 6.0.2
+
+### Patch Changes
+
+- [#4875](https://github.com/graphql/graphiql/pull/4875) [`ce8add8`](https://github.com/graphql/graphiql/commit/ce8add80f8a358a4e224b7ad1386892158ea4f97) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Keep the Code Exporter's toolbar, menus, and code preview styled without relying on GraphiQL's deprecated v5 CSS variables.
+- Updated dependencies [[`b0918f8`](https://github.com/graphql/graphiql/commit/b0918f8fc52974afed9bf922e73f2e14e7430c9e), [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2), [`ffdd9ee`](https://github.com/graphql/graphiql/commit/ffdd9eea86f473aa038c01fd4058b8d84e380111), [`155520f`](https://github.com/graphql/graphiql/commit/155520f2c31d6a89cf5b4f4635be7498396cb541)]:
+  - @graphiql/react@1.3.0
+
 ## 6.0.1
 
 ### Patch Changes

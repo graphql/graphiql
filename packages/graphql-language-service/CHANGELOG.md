@@ -1,5 +1,15 @@
 # graphql-language-service
 
+## 6.0.3
+
+### Patch Changes
+
+- [#4621](https://github.com/graphql/graphiql/pull/4621) [`14944fc`](https://github.com/graphql/graphiql/commit/14944fcc1180e8523c12f778a405de5f9bd2bbc9) Thanks [@cpruijsen](https://github.com/cpruijsen)! - Stop reporting a bogus `Syntax Error: Unexpected <EOF>` diagnostic for documents that only contain comments or whitespace. `getDiagnostics` now detects input with no GraphQL tokens and returns no diagnostics, so comment-only editor contents no longer show a syntax error in `monaco-graphql` and `codemirror-graphql`.
+
+- [#4886](https://github.com/graphql/graphiql/pull/4886) [`2648827`](https://github.com/graphql/graphiql/commit/2648827049b8549016a2e69d0cb69d7d7f538edc) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Skip external fragments when the editor contains only comments, whitespace, commas or a byte order mark. This prevents diagnostics from pointing past the end of the document.
+
+- [#4764](https://github.com/graphql/graphiql/pull/4764) [`294dcef`](https://github.com/graphql/graphiql/commit/294dcefd1f535c35ae6338f11cd606084b82aee8) Thanks [@khangb2306668](https://github.com/khangb2306668)! - Do not require non-null variables with default values in JSON schema ([#4762](https://github.com/graphql/graphiql/issues/4762))
+
 ## 6.0.2
 
 ### Patch Changes

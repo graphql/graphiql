@@ -13,7 +13,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@graphiql/toolkit": "^1.1.0",
+    "@graphiql/toolkit": "^1.2.0",
     "graphql": "^17.1.0",
     "jsonc-parser": "^3",
     "monaco-editor": "0.58.0",

@@ -1,5 +1,16 @@
 # @graphiql/plugin-query-builder
 
+## 1.0.3
+
+### Patch Changes
+
+- [#4874](https://github.com/graphql/graphiql/pull/4874) [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Customize font weights across GraphiQL and its panels with `--font-weight-regular` (400), `--font-weight-medium` (500), `--font-weight-semibold` (600), and `--font-weight-bold` (700). The session header and small rounded corners now use current design tokens. Custom styles can still read the v5 variables.
+
+- [#4869](https://github.com/graphql/graphiql/pull/4869) [`4d2e30c`](https://github.com/graphql/graphiql/commit/4d2e30ccec06a6231f620320da98d9325c5cd736) Thanks [@stech-mostafa](https://github.com/stech-mostafa)! - Fix adding and rendering list argument items on pages that are not a secure context (plain HTTP on a non-localhost host). `crypto.randomUUID` is only available in secure contexts, so list row ids now come from the shared `randomId()` helper in `@graphiql/toolkit`, which falls back to a timestamp + random suffix when it is missing.
+- Updated dependencies [[`b0918f8`](https://github.com/graphql/graphiql/commit/b0918f8fc52974afed9bf922e73f2e14e7430c9e), [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2), [`9e1fda7`](https://github.com/graphql/graphiql/commit/9e1fda7a78d8adc5304b7495878ae64e565a5f3d), [`ffdd9ee`](https://github.com/graphql/graphiql/commit/ffdd9eea86f473aa038c01fd4058b8d84e380111), [`155520f`](https://github.com/graphql/graphiql/commit/155520f2c31d6a89cf5b4f4635be7498396cb541), [`4d2e30c`](https://github.com/graphql/graphiql/commit/4d2e30ccec06a6231f620320da98d9325c5cd736)]:
+  - @graphiql/react@1.3.0
+  - @graphiql/toolkit@1.2.0
+
 ## 1.0.2
 
 ### Patch Changes

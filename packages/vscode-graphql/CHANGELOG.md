@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.0.1
+
+### Patch Changes
+
+- [#4563](https://github.com/graphql/graphiql/pull/4563) [`de5af9e`](https://github.com/graphql/graphiql/commit/de5af9e4c9f214ae5abba335bcd2d52832fb7f9e) Thanks [@unrevised6419](https://github.com/unrevised6419)! - Document loading `.env` with a path resolved from the config file, since the language server's working directory is not the workspace folder
+
 ## 2.0.0
 
 ### Major Changes

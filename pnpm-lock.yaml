@@ -156,10 +156,10 @@ importers:
   examples/graphiql-vite:
     dependencies:
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../../packages/graphiql-toolkit
       graphiql:
-        specifier: ^6.1.1
+        specifier: ^6.1.2
         version: link:../../packages/graphiql
       graphql:
         specifier: ^17.1.0
@@ -181,19 +181,19 @@ importers:
   examples/graphiql-vite-react-router:
     dependencies:
       '@graphiql/plugin-collections':
-        specifier: ^1.0.2
+        specifier: ^1.0.3
         version: link:../../packages/graphiql-plugin-collections
       '@graphiql/plugin-history':
         specifier: ^1.0.3
         version: link:../../packages/graphiql-plugin-history
       '@graphiql/plugin-query-builder':
-        specifier: ^1.0.2
+        specifier: ^1.0.3
         version: link:../../packages/graphiql-plugin-query-builder
       '@graphiql/react':
-        specifier: ^1.2.0
+        specifier: ^1.3.0
         version: link:../../packages/graphiql-react
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../../packages/graphiql-toolkit
       '@react-router/fs-routes':
         specifier: ^8.5.3
@@ -205,7 +205,7 @@ importers:
         specifier: ^8.5.3
         version: 8.5.3(@typescript/typescript6@6.0.2)(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       graphiql:
-        specifier: ^6.1.1
+        specifier: ^6.1.2
         version: link:../../packages/graphiql
       isbot:
         specifier: ^5
@@ -242,16 +242,16 @@ importers:
   examples/graphiql-webpack:
     dependencies:
       '@graphiql/plugin-code-exporter':
-        specifier: ^6.0.1
+        specifier: ^6.0.2
         version: link:../../packages/graphiql-plugin-code-exporter
       '@graphiql/react':
-        specifier: ^1.2.0
+        specifier: ^1.3.0
         version: link:../../packages/graphiql-react
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../../packages/graphiql-toolkit
       graphiql:
-        specifier: ^6.1.1
+        specifier: ^6.1.2
         version: link:../../packages/graphiql
       graphql:
         specifier: ^17.1.0
@@ -321,7 +321,7 @@ importers:
   examples/monaco-graphql-nextjs:
     dependencies:
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../../packages/graphiql-toolkit
       graphql:
         specifier: ^17.1.0
@@ -361,13 +361,13 @@ importers:
   examples/monaco-graphql-react-vite:
     dependencies:
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../../packages/graphiql-toolkit
       graphql:
         specifier: ^17.1.0
         version: 17.1.0
       graphql-language-service:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: link:../../packages/graphql-language-service
       jsonc-parser:
         specifier: ^3
@@ -398,7 +398,7 @@ importers:
         specifier: ^17.1.0
         version: 17.1.0
       graphql-language-service:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: link:../../packages/graphql-language-service
       json-schema:
         specifier: ^0.4
@@ -541,7 +541,7 @@ importers:
         specifier: ^0.0.90
         version: 0.0.90
       graphql-language-service:
-        specifier: 6.0.2
+        specifier: 6.0.3
         version: link:../graphql-language-service
     devDependencies:
       '@codemirror/language':
@@ -560,19 +560,19 @@ importers:
   packages/graphiql:
     dependencies:
       '@graphiql/plugin-collections':
-        specifier: ^1.0.2
+        specifier: ^1.0.3
         version: link:../graphiql-plugin-collections
       '@graphiql/plugin-doc-explorer':
-        specifier: ^1.0.2
+        specifier: ^1.0.3
         version: link:../graphiql-plugin-doc-explorer
       '@graphiql/plugin-history':
         specifier: ^1.0.3
         version: link:../graphiql-plugin-history
       '@graphiql/plugin-query-builder':
-        specifier: ^1.0.2
+        specifier: ^1.0.3
         version: link:../graphiql-plugin-query-builder
       '@graphiql/react':
-        specifier: ^1.2.0
+        specifier: ^1.3.0
         version: link:../graphiql-react
       clsx:
         specifier: ^2.1.1
@@ -585,7 +585,7 @@ importers:
         specifier: ^7.29.6
         version: 7.29.16
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../graphiql-toolkit
       '@rolldown/plugin-babel':
         specifier: ^0.3.2
@@ -651,13 +651,13 @@ importers:
   packages/graphiql-e2e:
     dependencies:
       '@graphiql/react':
-        specifier: 1.2.0
+        specifier: 1.3.0
         version: link:../graphiql-react
       '@graphiql/toolkit':
-        specifier: 1.1.0
+        specifier: 1.2.0
         version: link:../graphiql-toolkit
       graphiql:
-        specifier: 6.1.1
+        specifier: 6.1.2
         version: link:../graphiql
       graphql:
         specifier: ^17.1.0
@@ -749,7 +749,7 @@ importers:
         version: 3.0.3(codemirror@5.65.21)(graphql@17.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@graphiql/react':
-        specifier: ^1.1.0
+        specifier: ^1.3.0
         version: link:../graphiql-react
       '@types/react':
         specifier: ^19
@@ -785,7 +785,7 @@ importers:
   packages/graphiql-plugin-collections:
     dependencies:
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../graphiql-toolkit
       zod:
         specifier: ^4.6.6
@@ -795,7 +795,7 @@ importers:
         version: 5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@graphiql/react':
-        specifier: ^1.1.0
+        specifier: ^1.3.0
         version: link:../graphiql-react
       '@storybook/react-vite':
         specifier: ^10.6.9
@@ -859,7 +859,7 @@ importers:
         specifier: ^7.29.6
         version: 7.29.16
       '@graphiql/react':
-        specifier: ^1.1.0
+        specifier: ^1.3.0
         version: link:../graphiql-react
       '@rolldown/plugin-babel':
         specifier: ^0.3.2
@@ -1004,7 +1004,7 @@ importers:
   packages/graphiql-plugin-query-builder:
     dependencies:
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../graphiql-toolkit
       react-compiler-runtime:
         specifier: ^1.0.0
@@ -1014,7 +1014,7 @@ importers:
         specifier: ^7.29.6
         version: 7.29.16
       '@graphiql/react':
-        specifier: ^1.1.0
+        specifier: ^1.3.0
         version: link:../graphiql-react
       '@rolldown/plugin-babel':
         specifier: ^0.3.2
@@ -1080,7 +1080,7 @@ importers:
   packages/graphiql-react:
     dependencies:
       '@graphiql/toolkit':
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../graphiql-toolkit
       '@radix-ui/react-dialog':
         specifier: ^1.1
@@ -1104,7 +1104,7 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0
       graphql-language-service:
-        specifier: ^6.0.2
+        specifier: ^6.0.3
         version: link:../graphql-language-service
       jsonc-parser:
         specifier: ^3.3.1
