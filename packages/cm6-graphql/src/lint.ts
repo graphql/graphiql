@@ -64,7 +64,7 @@ export const lint: Extension = linter(
         );
         const calculatedRo = posToOffset(
           view.state.doc,
-          new Position(item.range.end.line, item.range.end.character - 1),
+          new Position(item.range.end.line, item.range.end.character),
         );
         const to = Math.min(
           Math.max(from + 1, calculatedRo),
