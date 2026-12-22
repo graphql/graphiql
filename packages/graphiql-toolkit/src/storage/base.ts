@@ -63,14 +63,23 @@ export class StorageAPI {
     } else if (typeof window === 'undefined') {
       this.storage = null;
     } else {
+      let browserStorage: typeof localStorage;
+      try {
+        browserStorage = localStorage;
+      } catch {
+        // Sandboxed frames can throw a SecurityError on access.
+        this.storage = null;
+        return;
+      }
+
       this.storage = {
-        getItem: localStorage.getItem.bind(localStorage),
-        setItem: localStorage.setItem.bind(localStorage),
-        removeItem: localStorage.removeItem.bind(localStorage),
+        getItem: browserStorage.getItem.bind(browserStorage),
+        setItem: browserStorage.setItem.bind(browserStorage),
+        removeItem: browserStorage.removeItem.bind(browserStorage),
 
         get length() {
           let keys = 0;
-          for (const key in localStorage) {
+          for (const key in browserStorage) {
             if (key.indexOf(`${STORAGE_NAMESPACE}:`) === 0) {
               keys += 1;
             }
@@ -80,9 +89,9 @@ export class StorageAPI {
 
         clear() {
           // We only want to clear the namespaced items
-          for (const key in localStorage) {
+          for (const key in browserStorage) {
             if (key.indexOf(`${STORAGE_NAMESPACE}:`) === 0) {
-              localStorage.removeItem(key);
+              browserStorage.removeItem(key);
             }
           }
         },

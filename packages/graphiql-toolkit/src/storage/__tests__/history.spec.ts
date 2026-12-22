@@ -39,4 +39,87 @@ describe('HistoryStore', () => {
       expect(store.history.items[0]?.operation).toBe('query');
     });
   });
+
+  describe('clearHeaders', () => {
+    const query = '{ user { id } }';
+    const headers = '{"Authorization":"Bearer secret"}';
+
+    it('removes the headers from saved history and favorites', () => {
+      const storage = createStorage();
+      const store = new HistoryStore(storage, 20);
+      store.updateHistory({ query, headers });
+      store.toggleFavorite({ query: '{ me { id } }', headers });
+
+      expect(store.clearHeaders()).toBe(true);
+
+      expect(store.queries.map(item => item.headers)).toEqual([
+        undefined,
+        undefined,
+      ]);
+      expect(storage.get('queries')).not.toContain('secret');
+      expect(storage.get('favorites')).not.toContain('secret');
+      const reloaded = new HistoryStore(storage, 20);
+      expect(reloaded.queries.map(item => item.query)).toEqual([
+        query,
+        '{ me { id } }',
+      ]);
+    });
+
+    describe('for rows that differed only in their headers', () => {
+      const setUp = () => {
+        const storage = createStorage();
+        storage.set(
+          'queries',
+          JSON.stringify({
+            queries: [
+              { query, label: 'A', headers: '{"X-Env":"a"}' },
+              { query, label: 'B', headers: '{"X-Env":"b"}' },
+            ],
+          }),
+        );
+        new HistoryStore(storage, 20).clearHeaders();
+        const store = new HistoryStore(storage, 20);
+        expect(store.history.items.map(item => item.headers)).toEqual([
+          undefined,
+          undefined,
+        ]);
+        return store;
+      };
+
+      it('favorites the selected row after clearing headers and reloading', () => {
+        const store = setUp();
+
+        store.toggleFavorite(store.history.items[1]!);
+
+        expect(store.history.items.map(item => item.label)).toEqual(['A']);
+        expect(store.favorite.items.map(item => item.label)).toEqual(['B']);
+      });
+
+      it('deletes the selected row after clearing headers and reloading', () => {
+        const store = setUp();
+
+        store.deleteHistory(store.history.items[1]!);
+
+        expect(store.history.items.map(item => item.label)).toEqual(['A']);
+      });
+
+      it('edits the label of the selected row after clearing headers and reloading', () => {
+        const store = setUp();
+
+        store.editLabel({ ...store.history.items[1]!, label: 'C' });
+
+        expect(store.history.items.map(item => item.label)).toEqual(['A', 'C']);
+      });
+    });
+
+    it('leaves the storage alone when no item has headers', () => {
+      const storage = createStorage();
+      const store = new HistoryStore(storage, 20);
+      store.updateHistory({ query });
+      const saved = storage.get('queries');
+
+      expect(store.clearHeaders()).toBe(false);
+      expect(storage.get('queries')).toBe(saved);
+    });
+  });
 });

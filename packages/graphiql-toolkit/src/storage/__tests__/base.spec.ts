@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { StorageAPI } from '../base';
 
 describe('StorageAPI', () => {
@@ -6,6 +6,26 @@ describe('StorageAPI', () => {
 
   beforeEach(() => {
     storage = new StorageAPI();
+  });
+
+  it('disables persistence when access to localStorage is blocked', () => {
+    const getter = vi
+      .spyOn(window, 'localStorage', 'get')
+      .mockImplementation(() => {
+        throw new DOMException('Access denied', 'SecurityError');
+      });
+
+    try {
+      const api = new StorageAPI();
+      expect(api.set('key', 'value')).toEqual({
+        error: null,
+        isQuotaError: false,
+      });
+      expect(api.get('key')).toBeNull();
+      api.clear();
+    } finally {
+      getter.mockRestore();
+    }
   });
 
   it('returns nothing if no value set', () => {

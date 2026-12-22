@@ -1,5 +1,41 @@
 # vscode-graphql-syntax
 
+## 2.0.1
+
+### Patch Changes
+
+- [#4415](https://github.com/graphql/graphiql/pull/4415) [`eb89957`](https://github.com/graphql/graphiql/commit/eb899578a6b05858436305ad39292755ec66076c) Thanks [@mvanhorn](https://github.com/mvanhorn)! - Prevent GraphQL syntax highlighting from leaking into JavaScript and TypeScript after `.graphql()` member calls.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Keep highlighting subsequent definitions after a schema, enum or type extension without a body, or a type on the same line.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Prevent escaped quotes in descriptions from changing the highlighting of the rest of the schema. Recover on the next line after an unfinished single-line description or string value.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Highlight `extend` for every kind of GraphQL type extension and schema extension.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Keep default values highlighted as values when a newline or comment follows the equals sign.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Give integer literals their own TextMate scope. Decimal and exponent literals keep the float scope.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Highlight GraphQL in Python gql calls at the start of a line or immediately after an assignment.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Stop GraphQL highlighting at the end of a Relay.QL tagged template in JavaScript.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Highlight fields, arguments, variables and schema operations with whitespace before the colon.
+
+- [#4858](https://github.com/graphql/graphiql/pull/4858) [`5f5fac7`](https://github.com/graphql/graphiql/commit/5f5fac72116fb8036647337860a7fee841d385a8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Highlight union members after directives, leading pipes, comments and line breaks.
+
+## 2.0.0
+
+### Major Changes
+
+- [#4761](https://github.com/graphql/graphiql/pull/4761) [`346502f`](https://github.com/graphql/graphiql/commit/346502f17ff245ae7f8ea77a73b2e5a037441d39) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Require VS Code 1.104.0 or later and its Node.js 22.18.0 or newer extension host for language features, inline execution, and syntax highlighting. All three extensions share this minimum. Upgrade VS Code to use these releases; installing a newer system Node does not upgrade the extension host.
+  
+  The language extension also includes the Astro compiler's WebAssembly file in its VSIX, restoring embedded GraphQL completion in Astro files.
+
+### Patch Changes
+
+- [#4818](https://github.com/graphql/graphiql/pull/4818) [`bc94b7a`](https://github.com/graphql/graphiql/commit/bc94b7a1f5b761799b5f070da53648da53d690e8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Publish the extensions to the VS Code Marketplace and Open VSX using OIDC trusted publishing.
+
 ## 1.3.13
 
 ### Patch Changes

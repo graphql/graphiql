@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 50
+    ignore:
+      # VS Code API types must follow the extensions' declared editor minimum.
+      - dependency-name: '@types/vscode'
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
     groups:
       non-major-dependencies:
         applies-to: version-updates

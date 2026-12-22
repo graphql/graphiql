@@ -2,7 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import {
   ActivityRail,
   Dialog,
-  isMacOs,
+  isModKeyPressed,
   SettingsDialog,
   useDragResize,
   VisuallyHidden,
@@ -31,10 +31,11 @@ export const ActivityBar: FC<ActivityBarProps> = ({
     'settings' | 'short-keys' | null
   >(null);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
+  const shortKeysButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function openSettings(event: KeyboardEvent) {
-      if ((isMacOs ? event.metaKey : event.ctrlKey) && event.key === ',') {
+      if (isModKeyPressed(event) && event.key === ',') {
         event.preventDefault();
         setShowDialog(prev => (prev === 'settings' ? null : 'settings'));
       }
@@ -69,12 +70,15 @@ export const ActivityBar: FC<ActivityBarProps> = ({
     <>
       <ActivityRail
         onPluginToggle={handlePluginToggle}
+        onShortKeysClick={() => setShowDialog('short-keys')}
+        shortKeysButtonRef={shortKeysButtonRef}
         onSettingsClick={() => setShowDialog('settings')}
         settingsButtonRef={settingsButtonRef}
       />
       <Dialog
         open={showDialog === 'short-keys'}
         onOpenChange={handleOpenShortKeysDialog}
+        restoreFocusRef={shortKeysButtonRef}
       >
         <div className="graphiql-dialog-header">
           <Dialog.Title className="graphiql-dialog-title">

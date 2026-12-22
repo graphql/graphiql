@@ -1,0 +1,12 @@
+"Unfinished description
+type Query {
+  "Another unfinished description
+  lookup(term: String): String
+}
+
+query Editing {
+  search(term: "unfinished value
+  )
+  next
+}
+query After { id }

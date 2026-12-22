@@ -55,7 +55,11 @@ export const NoVersion: Story = {
 export const CustomBrand: Story = {
   args: {
     version: 'v6.0.0-alpha.1',
-    brand: <span style={{ fontWeight: 600 }}>My Company GraphQL Explorer</span>,
+    brand: (
+      <span style={{ fontWeight: 'var(--font-weight-semibold)' }}>
+        My Company GraphQL Explorer
+      </span>
+    ),
   },
   decorators: [
     Story => (

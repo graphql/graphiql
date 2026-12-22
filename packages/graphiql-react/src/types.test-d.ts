@@ -47,8 +47,7 @@ describe('Should not have conflicting types', () => {
         StorageSlice,
       ]
     >;
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    expectTypeOf<Actual>().toEqualTypeOf<AllSlices>;
+    expectTypeOf<Actual>().toEqualTypeOf<AllSlices>();
   });
 
   it('AllActions', () => {
@@ -61,7 +60,6 @@ describe('Should not have conflicting types', () => {
         ThemeActions,
       ]
     >;
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    expectTypeOf<Actual>().toEqualTypeOf<AllActions>;
+    expectTypeOf<Actual>().toEqualTypeOf<AllActions>();
   });
 });

@@ -6,19 +6,21 @@
   "repository": {
     "graphql": {
       "patterns": [
-        { "include": "#graphql-comment" },
-        { "include": "#graphql-description-docstring" },
-        { "include": "#graphql-description-string" },
-        { "include": "#graphql-description-singleline" },
+        { "include": "#graphql-description" },
         { "include": "#graphql-fragment-definition" },
         { "include": "#graphql-directive-definition" },
+        {
+          "match": "\\s*\\b(extend)\\b(?=\\s+(?:schema|type|interface|input|enum|scalar|union)\\b)",
+          "captures": {
+            "1": { "name": "keyword.type.graphql" }
+          }
+        },
         { "include": "#graphql-type-interface" },
         { "include": "#graphql-enum" },
         { "include": "#graphql-scalar" },
         { "include": "#graphql-union" },
         { "include": "#graphql-schema" },
-        { "include": "#graphql-operation-def" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-operation-def" }
       ]
     },
     "graphql-operation-def": {
@@ -49,11 +51,9 @@
         { "include": "#graphql-variable-definitions" },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-selection-set" },
         { "include": "#graphql-directive" },
-        { "include": "#graphql-skip-newlines" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-skip-newlines" }
       ]
     },
     "graphql-query-mutation-subscription": {
@@ -64,96 +64,72 @@
     },
     "graphql-type-interface": {
       "name": "meta.type.interface.graphql",
-      "begin": "\\s*\\b(?:(extends?)?\\b\\s*\\b(type)|(interface)|(input))\\b\\s*([_A-Za-z][_0-9A-Za-z]*)?",
-      "end": "(?=.)",
-      "applyEndPatternLast": 1,
+      "begin": "\\s*\\b(?:(type)|(interface)|(input))\\b\\s*([_A-Za-z][_0-9A-Za-z]*)?",
+      "end": "(?<=})|(?=[^\\s,#@{&])(?!implements\\b)",
       "captures": {
         "1": { "name": "keyword.type.graphql" },
-        "2": { "name": "keyword.type.graphql" },
-        "3": { "name": "keyword.interface.graphql" },
-        "4": { "name": "keyword.input.graphql" },
-        "5": { "name": "support.type.graphql" }
+        "2": { "name": "keyword.interface.graphql" },
+        "3": { "name": "keyword.input.graphql" },
+        "4": { "name": "support.type.graphql" }
       },
       "patterns": [
         {
-          "begin": "\\s*\\b(implements)\\b\\s*",
-          "end": "\\s*(?={)",
+          "begin": "\\s*(?:\\b(implements)\\b|(&))",
+          "end": "\\s*([_A-Za-z][_0-9A-Za-z]*)\\s*|(?=[{@}])",
           "beginCaptures": {
-            "1": { "name": "keyword.implements.graphql" }
+            "1": { "name": "keyword.implements.graphql" },
+            "2": { "name": "keyword.operator.logical.graphql" }
+          },
+          "endCaptures": {
+            "1": { "name": "support.type.graphql" }
           },
           "patterns": [
-            {
-              "match": "\\s*([_A-Za-z][_0-9A-Za-z]*)",
-              "captures": {
-                "1": { "name": "support.type.graphql" }
-              }
-            },
             { "include": "#graphql-comment" },
-            { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
-            { "include": "#graphql-directive" },
             { "include": "#graphql-ampersand" },
             { "include": "#graphql-comma" }
           ]
         },
         { "include": "#graphql-comment" },
-        { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" },
-        { "include": "#graphql-type-object" },
-        { "include": "#literal-quasi-embedded" },
-        { "include": "#graphql-ignore-spaces" }
+        { "include": "#graphql-type-object" }
       ]
-    },
-    "graphql-ignore-spaces": {
-      "match": "\\s*"
     },
     "graphql-type-object": {
       "name": "meta.type.object.graphql",
       "begin": "\\s*({)",
       "end": "\\s*(})",
-      "beginCaptures": {
-        "1": { "name": "punctuation.operation.graphql" }
-      },
-      "endCaptures": {
+      "captures": {
         "1": { "name": "punctuation.operation.graphql" }
       },
       "patterns": [
-        { "include": "#graphql-comment" },
-        { "include": "#graphql-description-docstring" },
-        { "include": "#graphql-description-string" },
-        { "include": "#graphql-description-singleline" },
-        { "include": "#graphql-object-type" },
-        { "include": "#graphql-type-definition" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-description" },
+        { "include": "#graphql-type-definition" }
       ]
     },
     "graphql-type-definition": {
       "comment": "key (optionalArgs): Type",
-      "begin": "\\s*([_A-Za-z][_0-9A-Za-z]*)(?=\\s*\\(|:)",
-      "end": "(?=\\s*(([_A-Za-z][_0-9A-Za-z]*)\\s*(\\(|:)|(})))|\\s*(,)|(?=\\s*\")",
+      "begin": "\\s*([_A-Za-z][_0-9A-Za-z]*)(?=\\s*[(:])",
+      "end": "(?=\\s*(?:[_A-Za-z][_0-9A-Za-z]*\\s*[(:]|[}\"]))|\\s*(,)",
       "beginCaptures": {
         "1": { "name": "variable.graphql" }
       },
       "endCaptures": {
-        "5": { "name": "punctuation.comma.graphql" }
+        "1": { "name": "punctuation.comma.graphql" }
       },
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-variable-definitions" },
         { "include": "#graphql-type-object" },
         { "include": "#graphql-colon" },
         { "include": "#graphql-input-types" },
-        { "include": "#graphql-variable-assignment" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-variable-assignment" }
       ]
     },
     "graphql-schema": {
       "begin": "\\s*\\b(schema)\\b",
-      "end": "(?<=})",
+      "end": "(?<=})|(?=[^\\s,#@{])",
       "beginCaptures": {
         "1": { "name": "keyword.schema.graphql" }
       },
@@ -161,21 +137,18 @@
         {
           "begin": "\\s*({)",
           "end": "\\s*(})",
-          "beginCaptures": {
-            "1": { "name": "punctuation.operation.graphql" }
-          },
-          "endCaptures": {
+          "captures": {
             "1": { "name": "punctuation.operation.graphql" }
           },
           "patterns": [
             {
-              "begin": "\\s*([_A-Za-z][_0-9A-Za-z]*)(?=\\s*\\(|:)",
-              "end": "(?=\\s*(([_A-Za-z][_0-9A-Za-z]*)\\s*(\\(|:)|(})))|\\s*(,)",
+              "begin": "\\s*([_A-Za-z][_0-9A-Za-z]*)(?=\\s*[(:])",
+              "end": "(?=\\s*(?:[_A-Za-z][_0-9A-Za-z]*\\s*[(:]|}))|\\s*(,)",
               "beginCaptures": {
                 "1": { "name": "variable.arguments.graphql" }
               },
               "endCaptures": {
-                "5": { "name": "punctuation.comma.graphql" }
+                "1": { "name": "punctuation.comma.graphql" }
               },
               "patterns": [
                 {
@@ -186,22 +159,17 @@
                 },
                 { "include": "#graphql-comment" },
                 { "include": "#graphql-block-string-value" },
-                { "include": "#graphql-description-singleline" },
                 { "include": "#graphql-colon" },
                 { "include": "#graphql-skip-newlines" }
               ]
             },
             { "include": "#graphql-comment" },
             { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-skip-newlines" }
           ]
         },
         { "include": "#graphql-comment" },
-        { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
-        { "include": "#graphql-directive" },
-        { "include": "#graphql-skip-newlines" }
+        { "include": "#graphql-directive" }
       ]
     },
     "graphql-comment": {
@@ -209,7 +177,7 @@
         {
           "comment": "need to prefix comment space with a scope else Atom's reflow cmd doesn't work",
           "name": "comment.line.graphql.js",
-          "match": "(\\s*)(#).*",
+          "match": "(\\s*)#.*\n?",
           "captures": {
             "1": {
               "name": "punctuation.whitespace.comment.leading.graphql"
@@ -218,25 +186,30 @@
         }
       ]
     },
+    "graphql-description": {
+      "patterns": [
+        { "include": "#graphql-comment" },
+        { "include": "#graphql-description-docstring" },
+        { "include": "#graphql-description-string" }
+      ]
+    },
     "graphql-description-string": {
       "comment": "single-line string description; included only in definition positions, never where a string value can appear",
       "name": "comment.line.documentation.graphql",
       "begin": "(\")",
-      "end": "(\")",
+      "end": "\"|\n",
       "beginCaptures": {
         "1": {
           "name": "punctuation.whitespace.comment.leading.graphql"
         }
-      }
-    },
-    "graphql-description-singleline": {
-      "name": "comment.line.number-sign.graphql",
-      "match": "#(?=([^\"]*\"[^\"]*\")*[^\"]*$).*$"
+      },
+      "patterns": [{ "include": "#graphql-string-content" }]
     },
     "graphql-description-docstring": {
       "name": "comment.block.documentation.graphql",
       "begin": "\"\"\"",
-      "end": "\"\"\""
+      "end": "\"\"\"",
+      "patterns": [{ "include": "#graphql-block-string-escape" }]
     },
     "graphql-block-string-value": {
       "comment": "triple-quoted block string used as a value; not a description",
@@ -251,13 +224,11 @@
         "1": { "name": "string.quoted.triple.graphql" },
         "2": { "name": "punctuation.definition.string.end.graphql" }
       },
-      "patterns": [
-        {
-          "name": "constant.character.escape.graphql",
-          "match": "\\\\\"\"\""
-        },
-        { "include": "#literal-quasi-embedded" }
-      ]
+      "patterns": [{ "include": "#graphql-block-string-escape" }]
+    },
+    "graphql-block-string-escape": {
+      "name": "constant.character.escape.graphql",
+      "match": "\\\\\"\"\""
     },
     "graphql-variable-definitions": {
       "begin": "\\s*(\\()",
@@ -266,34 +237,28 @@
         "1": { "name": "meta.brace.round.graphql" }
       },
       "patterns": [
-        { "include": "#graphql-comment" },
-        { "include": "#graphql-description-docstring" },
-        { "include": "#graphql-description-string" },
-        { "include": "#graphql-description-singleline" },
-        { "include": "#graphql-variable-definition" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-description" },
+        { "include": "#graphql-variable-definition" }
       ]
     },
     "graphql-variable-definition": {
       "comment": "variable: type = value,.... which may be a list",
       "name": "meta.variables.graphql",
-      "begin": "\\s*(\\$?[_A-Za-z][_0-9A-Za-z]*)(?=\\s*\\(|:)",
-      "end": "(?=\\s*((\\$?[_A-Za-z][_0-9A-Za-z]*)\\s*(\\(|:)|(}|\\))))|\\s*(,)|(?=\\s*\")",
+      "begin": "\\s*(\\$?[_A-Za-z][_0-9A-Za-z]*)(?=\\s*[(:])",
+      "end": "(?=\\s*(?:\\$?[_A-Za-z][_0-9A-Za-z]*\\s*[(:]|[})\"]))|\\s*(,)",
       "beginCaptures": {
         "1": { "name": "variable.parameter.graphql" }
       },
       "endCaptures": {
-        "5": { "name": "punctuation.comma.graphql" }
+        "1": { "name": "punctuation.comma.graphql" }
       },
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-colon" },
         { "include": "#graphql-input-types" },
         { "include": "#graphql-variable-assignment" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -318,10 +283,8 @@
           "patterns": [
             { "include": "#graphql-comment" },
             { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-input-types" },
-            { "include": "#graphql-comma" },
-            { "include": "#literal-quasi-embedded" }
+            { "include": "#graphql-comma" }
           ]
         }
       ]
@@ -341,8 +304,9 @@
       }
     },
     "graphql-variable-assignment": {
+      "comment": "Wait for a value across line breaks. Comments consume their newline so their last character cannot end the assignment.",
       "begin": "\\s*(=)",
-      "end": "(?=[\n,)])|(?<=[_0-9A-Za-z\"])|(?<=\\])|(?<=})",
+      "end": "(?=[,)}])|(?<=[_0-9A-Za-z\"\\]}])",
       "beginCaptures": {
         "1": { "name": "punctuation.assignment.graphql" }
       },
@@ -366,12 +330,6 @@
         "1": { "name": "punctuation.colon.graphql" }
       }
     },
-    "graphql-union-mark": {
-      "match": "\\s*(\\|)",
-      "captures": {
-        "1": { "name": "punctuation.union.graphql" }
-      }
-    },
     "graphql-name": {
       "match": "\\s*([_A-Za-z][_0-9A-Za-z]*)",
       "captures": {
@@ -387,9 +345,7 @@
       },
       "patterns": [
         { "include": "#graphql-comment" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-arguments" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -403,15 +359,6 @@
         },
         "2": {
           "name": "entity.name.function.directive.graphql"
-        },
-        "3": {
-          "name": "keyword.repeatable.graphql"
-        },
-        "4": {
-          "name": "keyword.on.graphql"
-        },
-        "5": {
-          "name": "support.type.graphql"
         }
       },
       "patterns": [
@@ -441,9 +388,6 @@
               "include": "#graphql-comment"
             },
             {
-              "include": "#literal-quasi-embedded"
-            },
-            {
               "match": "\\s*(\\|)\\s*([_A-Za-z]*)",
               "captures": {
                 "2": {
@@ -458,9 +402,6 @@
         },
         {
           "include": "#graphql-comment"
-        },
-        {
-          "include": "#literal-quasi-embedded"
         }
       ]
     },
@@ -468,22 +409,17 @@
       "name": "meta.selectionset.graphql",
       "begin": "\\s*({)",
       "end": "\\s*(})",
-      "beginCaptures": {
-        "1": { "name": "punctuation.operation.graphql" }
-      },
-      "endCaptures": {
+      "captures": {
         "1": { "name": "punctuation.operation.graphql" }
       },
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-field" },
         { "include": "#graphql-fragment-spread" },
         { "include": "#graphql-inline-fragment" },
         { "include": "#graphql-comma" },
-        { "include": "#native-interpolation" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#native-interpolation" }
       ]
     },
     "graphql-field": {
@@ -504,7 +440,6 @@
         { "include": "#graphql-arguments" },
         { "include": "#graphql-directive" },
         { "include": "#graphql-selection-set" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -520,10 +455,8 @@
         { "include": "#graphql-arguments" },
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-selection-set" },
         { "include": "#graphql-directive" },
-        { "include": "#literal-quasi-embedded" },
         { "include": "#graphql-skip-newlines" }
       ]
     },
@@ -539,27 +472,21 @@
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-selection-set" },
         { "include": "#graphql-directive" },
-        { "include": "#graphql-skip-newlines" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-skip-newlines" }
       ]
     },
     "graphql-arguments": {
       "name": "meta.arguments.graphql",
       "begin": "\\s*(\\()",
       "end": "\\s*(\\))",
-      "beginCaptures": {
-        "1": { "name": "meta.brace.round.directive.graphql" }
-      },
-      "endCaptures": {
+      "captures": {
         "1": { "name": "meta.brace.round.directive.graphql" }
       },
       "patterns": [
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         {
           "begin": "\\s*([_A-Za-z][_0-9A-Za-z]*)(?:\\s*(:))",
           "end": "(?=\\s*(?:(?:([_A-Za-z][_0-9A-Za-z]*)\\s*(:))|\\)))|\\s*(,)",
@@ -571,15 +498,11 @@
             "3": { "name": "punctuation.comma.graphql" }
           },
           "patterns": [
-            { "include": "#graphql-comment" },
-            { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
             { "include": "#graphql-directive" },
             { "include": "#graphql-value" },
             { "include": "#graphql-skip-newlines" }
           ]
-        },
-        { "include": "#literal-quasi-embedded" }
+        }
       ]
     },
     "graphql-variable-name": {
@@ -588,11 +511,21 @@
         "1": { "name": "variable.graphql" }
       }
     },
-    "graphql-float-value": {
-      "match": "\\s*(-?(0|[1-9][0-9]*)(\\.[0-9]+)?((e|E)(\\+|-)?[0-9]+)?)",
-      "captures": {
-        "1": { "name": "constant.numeric.float.graphql" }
-      }
+    "graphql-number-value": {
+      "patterns": [
+        {
+          "match": "\\s*(-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+(?:[eE][+-]?[0-9]+)?|[eE][+-]?[0-9]+))",
+          "captures": {
+            "1": { "name": "constant.numeric.float.graphql" }
+          }
+        },
+        {
+          "match": "\\s*(-?(?:0|[1-9][0-9]*))",
+          "captures": {
+            "1": { "name": "constant.numeric.integer.graphql" }
+          }
+        }
+      ]
     },
     "graphql-boolean-value": {
       "match": "\\s*\\b(true|false)\\b",
@@ -609,7 +542,7 @@
     "graphql-string-value": {
       "contentName": "string.quoted.double.graphql",
       "begin": "\\s*+((\"))",
-      "end": "\\s*+(?:((\"))|(\n))",
+      "end": "[ \\t]*+(?:((\"))|(\n))",
       "beginCaptures": {
         "1": { "name": "string.quoted.double.graphql" },
         "2": { "name": "punctuation.definition.string.begin.graphql" }
@@ -619,10 +552,7 @@
         "2": { "name": "punctuation.definition.string.end.graphql" },
         "3": { "name": "invalid.illegal.newline.graphql" }
       },
-      "patterns": [
-        { "include": "#graphql-string-content" },
-        { "include": "#literal-quasi-embedded" }
-      ]
+      "patterns": [{ "include": "#graphql-string-content" }]
     },
     "graphql-string-content": {
       "patterns": [
@@ -639,7 +569,7 @@
     "graphql-enum": {
       "name": "meta.enum.graphql",
       "begin": "\\s*+\\b(enum)\\b\\s*([_A-Za-z][_0-9A-Za-z]*)",
-      "end": "(?<=})",
+      "end": "(?<=})|(?=[^\\s,#@{])",
       "beginCaptures": {
         "1": { "name": "keyword.enum.graphql" },
         "2": { "name": "support.type.enum.graphql" }
@@ -649,27 +579,16 @@
           "name": "meta.type.object.graphql",
           "begin": "\\s*({)",
           "end": "\\s*(})",
-          "beginCaptures": {
-            "1": { "name": "punctuation.operation.graphql" }
-          },
-          "endCaptures": {
+          "captures": {
             "1": { "name": "punctuation.operation.graphql" }
           },
           "patterns": [
-            { "include": "#graphql-object-type" },
-
-            { "include": "#graphql-comment" },
-            { "include": "#graphql-description-docstring" },
-            { "include": "#graphql-description-string" },
-            { "include": "#graphql-description-singleline" },
+            { "include": "#graphql-description" },
             { "include": "#graphql-directive" },
-            { "include": "#graphql-enum-value" },
-            { "include": "#literal-quasi-embedded" }
+            { "include": "#graphql-enum-value" }
           ]
         },
         { "include": "#graphql-comment" },
-        { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
         { "include": "#graphql-directive" }
       ]
     },
@@ -682,14 +601,13 @@
         { "include": "#graphql-comment" },
         { "include": "#graphql-block-string-value" },
         { "include": "#graphql-variable-name" },
-        { "include": "#graphql-float-value" },
+        { "include": "#graphql-number-value" },
         { "include": "#graphql-string-value" },
         { "include": "#graphql-boolean-value" },
         { "include": "#graphql-null-value" },
         { "include": "#graphql-enum-value" },
         { "include": "#graphql-list-value" },
-        { "include": "#graphql-object-value" },
-        { "include": "#literal-quasi-embedded" }
+        { "include": "#graphql-object-value" }
       ]
     },
     "graphql-list-value": {
@@ -698,10 +616,7 @@
           "name": "meta.listvalues.graphql",
           "begin": "\\s*+(\\[)",
           "end": "\\s*(\\])",
-          "endCaptures": {
-            "1": { "name": "meta.brace.square.graphql" }
-          },
-          "beginCaptures": {
+          "captures": {
             "1": { "name": "meta.brace.square.graphql" }
           },
           "patterns": [{ "include": "#graphql-value" }]
@@ -714,10 +629,7 @@
           "name": "meta.objectvalues.graphql",
           "begin": "\\s*+({)",
           "end": "\\s*(})",
-          "beginCaptures": {
-            "1": { "name": "meta.brace.curly.graphql" }
-          },
-          "endCaptures": {
+          "captures": {
             "1": { "name": "meta.brace.curly.graphql" }
           },
           "patterns": [
@@ -744,34 +656,21 @@
         "2": { "name": "support.type.graphql" }
       },
       "patterns": [
-        {
-          "begin": "\\s*(=)\\s*([_A-Za-z][_0-9A-Za-z]*)",
-          "end": "(?=.)",
-          "applyEndPatternLast": 1,
-          "captures": {
-            "1": { "name": "punctuation.assignment.graphql" },
-            "2": { "name": "support.type.graphql" }
-          },
-          "patterns": [
-            { "include": "#graphql-comment" },
-            { "include": "#graphql-block-string-value" },
-            { "include": "#graphql-description-singleline" },
-            { "include": "#graphql-skip-newlines" },
-            { "include": "#literal-quasi-embedded" },
-            {
-              "match": "\\s*(\\|)\\s*([_A-Za-z][_0-9A-Za-z]*)",
-              "captures": {
-                "1": { "name": "punctuation.or.graphql" },
-                "2": { "name": "support.type.graphql" }
-              }
-            }
-          ]
-        },
         { "include": "#graphql-comment" },
-        { "include": "#graphql-block-string-value" },
-        { "include": "#graphql-description-singleline" },
+        { "include": "#graphql-directive" },
         { "include": "#graphql-skip-newlines" },
-        { "include": "#literal-quasi-embedded" }
+        {
+          "begin": "\\s*(?:(=)|(\\|))",
+          "end": "\\s*([_A-Za-z][_0-9A-Za-z]*)|(?=[^\\s,#])",
+          "beginCaptures": {
+            "1": { "name": "punctuation.assignment.graphql" },
+            "2": { "name": "punctuation.or.graphql" }
+          },
+          "endCaptures": {
+            "1": { "name": "support.type.graphql" }
+          },
+          "patterns": [{ "include": "#graphql-comment" }]
+        }
       ]
     },
     "native-interpolation": {

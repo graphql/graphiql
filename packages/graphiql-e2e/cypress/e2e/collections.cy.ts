@@ -2,8 +2,12 @@ function setQuery(query: string) {
   cy.setEditorValue(query);
 }
 
-function saveNewOperation() {
+function clickSaveOperation() {
   cy.get('[aria-label="Save query"], [aria-label="Save operation"]').click();
+}
+
+function saveNewOperation() {
+  clickSaveOperation();
   cy.contains('label', 'Operation name')
     .find('input')
     .clear()
@@ -12,6 +16,17 @@ function saveNewOperation() {
     .contains('button', /^Save$/)
     .click();
   cy.get('[role="dialog"]').should('not.exist');
+}
+
+function expectBodyFontSize(selector: string) {
+  cy.get(selector).should($inputs => {
+    for (const input of $inputs) {
+      const style = getComputedStyle(input);
+      expect(style.fontSize).to.equal(
+        style.getPropertyValue('--font-size-body').trim(),
+      );
+    }
+  });
 }
 
 function expectPersistedQuery(query: string) {
@@ -35,6 +50,67 @@ function reopenSavedOperation(query: string) {
 }
 
 describe('Collections saves', () => {
+  it('uses the small radius token for collection actions', () => {
+    cy.visitGraphiQL();
+    cy.showPlugin('Collections');
+    cy.get('.graphiql-container').invoke('css', '--radius-sm', '7px');
+    cy.get('[aria-label="New collection"]').should(
+      'have.css',
+      'border-radius',
+      '7px',
+    );
+  });
+
+  it('uses the body font size for inputs in the save dialog', () => {
+    cy.visitGraphiQL({ defaultQuery: '' });
+    setQuery('query Saved { id }');
+
+    clickSaveOperation();
+    expectBodyFontSize('[role="dialog"] :is(input, select)');
+  });
+
+  it('rounds the conflict list in an external import dialog', () => {
+    cy.visitGraphiQL({ query: 'query Saved { id }', portalContainer: 'body' });
+    saveNewOperation();
+    cy.showPlugin('Collections');
+    cy.get('[aria-label="Export collections"]').click();
+    cy.get('[role="dialog"] textarea').then($export => {
+      const changed = String($export.val()).replace(
+        'Saved operation',
+        'Renamed operation',
+      );
+      cy.realPress('Escape');
+      cy.get('[role="dialog"]').should('not.exist');
+      cy.get('[aria-label="Import collections"]').click();
+      cy.get('input[type="file"]').selectFile({
+        contents: Cypress.Buffer.from(changed),
+        fileName: 'collections.json',
+      });
+    });
+    cy.contains('button', /^Import$/).click();
+    cy.contains('button', 'Review each').click();
+    cy.get('.graphiql-conflict-review-list').should(
+      'have.css',
+      'border-radius',
+      '4px',
+    );
+  });
+
+  it('uses the body font size when editing a saved operation inline', () => {
+    cy.visitGraphiQL({ defaultQuery: '' });
+    setQuery('query Saved { id }');
+    saveNewOperation();
+
+    cy.get('[aria-label="Show Collections"]').click();
+    cy.get('[aria-label="Rename Saved operation"]').click();
+    cy.get('.graphiql-collection-item-edit-form').invoke(
+      'css',
+      'font-size',
+      '11px',
+    );
+    expectBodyFontSize('.graphiql-collection-item-edit-form input');
+  });
+
   it('survives reloading before any edit or tab-persistence timer runs', () => {
     cy.clock(Date.now(), ['setTimeout', 'clearTimeout']);
     cy.visitGraphiQL({ defaultQuery: '' });
@@ -57,7 +133,7 @@ describe('Collections saves', () => {
     const query = 'query Updated { image }';
     setQuery(query);
 
-    cy.get('[aria-label="Save query"], [aria-label="Save operation"]').click();
+    clickSaveOperation();
 
     cy.get('[role="dialog"]').should('not.exist');
     expectPersistedQuery(query);

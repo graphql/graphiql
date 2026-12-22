@@ -22,6 +22,7 @@
   display: flex;
   flex: 1;
   min-width: 0;
+  position: relative;
 }
 
 /* The current session and tabs */
@@ -237,6 +238,7 @@ button.graphiql-tab-strip-action {
 .graphiql-container .graphiql-plugin {
   display: flex;
   flex: 1;
+  inset-block: 0;
   min-width: 0;
   overflow: hidden;
 }
@@ -301,22 +303,7 @@ button.graphiql-tab-strip-action {
   }
 }
 
-/* The header of the settings dialog */
-.graphiql-dialog .graphiql-dialog-header {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  padding: var(--px-24);
-}
-
-/* The title of the settings dialog */
-.graphiql-dialog .graphiql-dialog-title {
-  font-size: var(--font-size-h3);
-  font-weight: var(--font-weight-medium);
-  margin: 0;
-}
-
-/* A section inside the settings dialog */
+/* Keyboard shortcuts dialog */
 .graphiql-dialog .graphiql-dialog-section {
   align-items: center;
   border-top: 1px solid oklch(var(--border-default));
@@ -327,22 +314,6 @@ button.graphiql-tab-strip-action {
 
 .graphiql-dialog .graphiql-dialog-section > :not(:first-child) {
   margin-left: var(--px-24);
-}
-
-/* The section title in the settings dialog */
-.graphiql-dialog .graphiql-dialog-section-title {
-  font-size: var(--font-size-h4);
-  font-weight: var(--font-weight-medium);
-}
-
-/* The section caption in the settings dialog */
-.graphiql-dialog .graphiql-dialog-section-caption {
-  color: oklch(var(--fg-muted));
-}
-
-.graphiql-dialog .graphiql-warning-text {
-  color: oklch(var(--accent-orange));
-  font-weight: var(--font-weight-medium);
 }
 
 .graphiql-dialog .graphiql-table {
@@ -358,11 +329,17 @@ button.graphiql-tab-strip-action {
 /* A single key the short-key dialog */
 .graphiql-dialog .graphiql-key {
   background-color: oklch(var(--bg-overlay));
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
   padding: var(--px-4);
 }
 
 /* Avoid showing native tooltips for icons with titles */
 .graphiql-container svg {
   pointer-events: none;
+}
+
+.graphiql-tooltip-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-8);
 }

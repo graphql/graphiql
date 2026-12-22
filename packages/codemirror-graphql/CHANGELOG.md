@@ -1,5 +1,13 @@
 # Change Log
 
+## 3.0.2
+
+### Patch Changes
+
+- [#4856](https://github.com/graphql/graphiql/pull/4856) [`a4b64f1`](https://github.com/graphql/graphiql/commit/a4b64f124b36daf3dd74cf03cde615b0b4221b2e) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Fix autocomplete on empty lines so suggestions use the grammar and text at the cursor.
+- Updated dependencies [[`a4b64f1`](https://github.com/graphql/graphiql/commit/a4b64f124b36daf3dd74cf03cde615b0b4221b2e), [`c4b74c9`](https://github.com/graphql/graphiql/commit/c4b74c9ca750030f86287195d4589e94371cc0c9)]:
+  - graphql-language-service@6.0.2
+
 ## 3.0.1
 
 ### Patch Changes

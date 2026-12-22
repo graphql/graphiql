@@ -1,6 +1,6 @@
 {
   "name": "graphql-language-service-cli",
-  "version": "4.0.1",
+  "version": "5.0.0",
   "description": "An interface for building GraphQL language services for IDEs",
   "contributors": [
     "Hyohyeon Jeong <asiandrummer@fb.com>",
@@ -19,6 +19,9 @@
     "graphql-lsp": "./bin/graphql.js"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "files": [
     "bin",
     "dist",
@@ -41,12 +44,12 @@
   },
   "dependencies": {
     "graphql-language-service": "^6.0.1",
-    "graphql-language-service-server": "^3.0.1",
-    "yargs": "^16.2.2"
+    "graphql-language-service-server": "^4.0.0",
+    "yargs": "^18.2.0"
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
-    "graphql": "^17.0.2",
+    "graphql": "^17.1.0",
     "@types/yargs": "^16.0.11"
   }
 }

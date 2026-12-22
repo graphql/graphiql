@@ -155,10 +155,12 @@ background: oklch(var(--bg-canvas));
 color: oklch(var(--fg-default) / 0.6);
 ```
 
-The tokens are scoped to `[data-theme='dark']` and `[data-theme='light']`
-rather than a media query, so a given variable resolves correctly regardless of
-which theme is active. The full set, defined in `tokens.css`, with when to reach
-for each:
+GraphiQL sets these tokens on its container. To use them in a separate portal
+host, add the `graphiql-theme` class to that element. Its `data-theme`,
+`data-density`, and `data-font-size` attributes select the same presets as
+the GraphiQL container.
+
+The full set is defined in `tokens.css`.
 
 **Backgrounds** — surfaces, ordered by how they stack:
 
@@ -187,6 +189,8 @@ for each:
 **Type-name categories** — `--type-composite`, `--type-scalar`, `--type-enum`, `--type-input`. Color GraphQL type names by kind; see the note below.
 
 **Run button** — `--btn-primary` and `--btn-primary-border`: fill and border for the primary action (Run). A fixed mid-tone green tuned to keep light text legible in both themes — reserve it for the main call-to-action rather than general buttons.
+
+**Font weights** — `--font-weight-regular` (400), `--font-weight-medium` (500), `--font-weight-semibold` (600), and `--font-weight-bold` (700).
 
 **Radii** — `--radius-sm` (4px; small controls: buttons, inputs, chips), `--radius-md` (6px; menus and cards), `--radius-lg` (8px; dialogs and large panels).
 

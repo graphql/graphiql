@@ -37,4 +37,9 @@ export type {
 } from './types';
 export type { GraphiQLPlugin } from './stores/plugin';
 export type { ResponseView, SaveHandler } from './stores';
-export { KEY_MAP, formatShortcutForOS, isMacOs } from './constants';
+export {
+  KEY_MAP,
+  formatShortcutForOS,
+  isMacOs,
+  isModKeyPressed,
+} from './constants';

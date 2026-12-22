@@ -1,6 +1,6 @@
 {
   "name": "@graphiql/plugin-history",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "sideEffects": [
     "*.css"
   ],
@@ -37,35 +37,35 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@graphiql/react": "^1.0.1",
+    "@graphiql/react": "^1.2.0",
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19"
   },
   "dependencies": {
-    "@graphiql/toolkit": "^1.0.0",
+    "@graphiql/toolkit": "^1.1.0",
     "clsx": "^2.1.1",
     "react-compiler-runtime": "^1.0.0",
     "zustand": "^5"
   },
   "devDependencies": {
     "@babel/core": "^7.29.6",
-    "@graphiql/react": "^1.0.1",
-    "@storybook/react-vite": "^10.3.6",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@graphiql/react": "^1.2.0",
+    "@storybook/react-vite": "^10.6.9",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.1.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitejs/plugin-react": "^6.1.2",
-    "@vitest/web-worker": "^5.0.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/web-worker": "^5.1.2",
     "babel-plugin-react-compiler": "1.0.0",
-    "monaco-editor": ">=0.56.0 <0.58.0",
+    "monaco-editor": ">=0.56.0 <0.59.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "vite": "^8.3.5",
+    "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2",
     "vitest-canvas-mock": "^1.2.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "@rolldown/plugin-babel": "^0.3.0"
+    "@rolldown/plugin-babel": "^0.3.2"
   }
 }

@@ -37,11 +37,12 @@ see more information at
 An LSP-compatible client with a file watcher that sends watch notifications to
 the server.
 
+Node.js 22.18.0 or newer is required.
+
 **DROPPED**: GraphQL Language Service no longer depends on
 [Watchman](https://facebook.github.io/watchman/)
 
-Install this package with npm or yarn. Its runtime requirements also depend on
-the selected GraphQL version and language-service dependencies.
+Install this package with npm or yarn.
 
 ### Installation
 

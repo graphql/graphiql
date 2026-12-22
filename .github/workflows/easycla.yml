@@ -1,0 +1,29 @@
+name: EasyCLA follow-up
+
+on:
+  schedule:
+    - cron: '23 15 * * *'
+  workflow_dispatch: # Preview only
+
+concurrency: easycla-follow-up
+
+permissions:
+  contents: read
+  statuses: read
+  pull-requests: write
+
+jobs:
+  follow-up:
+    if: github.repository == 'graphql/graphiql' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.node-version'
+      - run: node scripts/easycla.mts
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -55,6 +55,134 @@ function checkSharedSelection(item: HTMLElement) {
 }
 
 describe('Theme', () => {
+  it('keeps GraphiQL design tokens off the host page', () => {
+    cy.visitGraphiQL();
+    cy.get('.graphiql-container').should($container => {
+      const container = $container[0];
+      const root = container.ownerDocument.documentElement;
+      for (const name of [
+        '--radius-md',
+        '--row-padding-y',
+        '--font-size-body',
+      ]) {
+        expect(getComputedStyle(root).getPropertyValue(name), name).to.equal(
+          '',
+        );
+        expect(
+          getComputedStyle(container).getPropertyValue(name),
+          name,
+        ).not.to.equal('');
+      }
+    });
+  });
+
+  it('keeps overlay styles in sync with document.body as the portal host', () => {
+    cy.visitGraphiQL({ query: '{ __typename }', portalContainer: 'body' });
+    cy.get('[aria-label="Settings"]').click();
+    cy.get('[role="dialog"]')
+      .should('be.visible')
+      .parents('.graphiql-container')
+      .should('not.exist');
+    cy.contains('fieldset', 'Density').contains('label', 'Compact').click();
+    cy.contains('label', 'Large').click();
+    cy.get('[role="dialog"]')
+      .should('have.css', 'font-size', '14px')
+      .and('have.css', 'line-height', '21px');
+    cy.get('.graphiql-settings-section')
+      .first()
+      .should('have.css', 'padding-left', '12px');
+    cy.realPress('Escape');
+    cy.get('[role="dialog"]').should('not.exist');
+
+    cy.get('button[aria-label="Keyboard shortcuts"]').focus();
+    cy.get('.graphiql-tooltip').should('have.css', 'line-height', '18px');
+    cy.realPress('Enter');
+    cy.get('.graphiql-key').first().should('have.css', 'border-radius', '4px');
+    cy.realPress('Escape');
+    cy.get('[role="dialog"]').should('not.exist');
+
+    cy.get('button.graphiql-execute-button-method').click();
+    cy.get('[role="menu"]').should('have.css', 'line-height', '21px');
+    cy.get('[role="menuitemradio"][aria-checked="true"]').should(
+      'have.css',
+      'font-weight',
+      '500',
+    );
+  });
+
+  it('keeps editor and response headers aligned as density changes', () => {
+    cy.visitGraphiQL();
+    cy.get('[aria-label="Settings"]').click();
+    cy.contains('label', 'Extra Large').click();
+
+    for (const [density, height] of [
+      ['Compact', 34],
+      ['Comfortable', 40],
+      ['Spacious', 48],
+    ] as const) {
+      cy.contains('fieldset', 'Density').contains('label', density).click();
+      cy.get('.graphiql-session-header, .graphiql-response-header').should(
+        $headers => {
+          expect($headers).to.have.length(2);
+          const [editor, response] = $headers
+            .toArray()
+            .map(header => header.getBoundingClientRect());
+          expect(editor.height, density).to.equal(height);
+          expect(response.height, density).to.equal(height);
+          expect(response.bottom).to.equal(editor.bottom);
+
+          for (const control of $headers.children(':visible').toArray()) {
+            const rect = control.getBoundingClientRect();
+            expect(rect.top, control.className).to.be.at.least(editor.top);
+            expect(rect.bottom, control.className).to.be.below(editor.bottom);
+          }
+        },
+      );
+    }
+  });
+
+  it('applies font weight overrides in the editor and external dialogs', () => {
+    cy.visitGraphiQL({
+      query: 'query Test { __typename }',
+      portalContainer: 'body',
+    });
+    cy.document().then(document => {
+      const style = document.createElement('style');
+      style.textContent = `
+        .graphiql-container, .graphiql-theme {
+          --font-weight-regular: 350;
+          --font-weight-medium: 550;
+          --font-weight-semibold: 650;
+          --font-weight-bold: 750;
+        }
+      `;
+      document.head.append(style);
+    });
+
+    cy.get('.graphiql-container').should('have.css', 'font-weight', '350');
+    cy.get('.graphiql-execute-button').should('have.css', 'font-weight', '550');
+    cy.get('.graphiql-execute-button .graphiql-method-pill').should(
+      'have.css',
+      'font-weight',
+      '750',
+    );
+    cy.get('[aria-label="Settings"]').click();
+    cy.get('[role="dialog"]').should('have.css', 'font-weight', '350');
+    cy.get('.graphiql-dialog-title').should('have.css', 'font-weight', '650');
+  });
+
+  it('styles inline code in an external Query Builder tooltip', () => {
+    cy.visitGraphiQL({ portalContainer: 'body' });
+    cy.showPlugin('Query Builder');
+    cy.contains('.graphiql-qb-field-header', 'deprecatedField')
+      .find('[aria-label="deprecated"]')
+      .realHover();
+    cy.contains('.graphiql-tooltip code', 'test')
+      .should('have.css', 'font-size', '13px')
+      .and('have.css', 'padding', '2px')
+      .and('have.css', 'border-radius', '4px');
+  });
+
   describe('`defaultTheme`', () => {
     it('should have light theme', () => {
       cy.visitGraphiQL({ defaultTheme: 'light' });

@@ -16,7 +16,7 @@
   color: oklch(var(--accent-blue));
   font-family: var(--font-family-mono);
   font-size: var(--font-size-eyebrow);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   border-radius: var(--radius-sm);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -26,7 +26,7 @@
 .graphiql-doc-explorer-type-card-name {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-mono);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   color: oklch(var(--fg-strong));
   overflow-x: hidden;
   text-overflow: ellipsis;

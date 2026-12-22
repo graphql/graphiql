@@ -1,5 +1,19 @@
 # graphql-language-service-server
 
+## 4.1.0
+
+### Minor Changes
+
+- [#4839](https://github.com/graphql/graphiql/pull/4839) [`d000e78`](https://github.com/graphql/graphiql/commit/d000e78092dbbc21521c6ae33c0b7201af6339ac) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Warn about unquoted `#` characters in files loaded through `graphql-config.dotEnvPath`. A future major version will treat an unquoted `#` as the start of a comment. Quote values that contain a literal `#`, for example `TOKEN="abc#def"`.
+
+## 4.0.0
+
+### Major Changes
+
+- [#4827](https://github.com/graphql/graphiql/pull/4827) [`37dce7c`](https://github.com/graphql/graphiql/commit/37dce7c0de6a43c9c51ad02c70243074f29f0a0d) Thanks [@dependabot](https://github.com/apps/dependabot)! - Upgrade configuration loading to `graphql-config` 6. Run the language server and `graphql-lsp` CLI with Node.js 22.18.0 or newer. Both packages continue to support GraphQL 16 and 17.
+
+- [#4829](https://github.com/graphql/graphiql/pull/4829) [`7ec5c16`](https://github.com/graphql/graphiql/commit/7ec5c16793f841c056f5c53ab9b7b097879b5183) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `vscode-languageserver` to version 11. The connection returned by `startServer` now requires notification handlers to return `void` or `Promise<void>`; callbacks that return a value must discard it before returning.
+
 ## 3.0.2
 
 ### Patch Changes

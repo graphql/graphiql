@@ -49,7 +49,7 @@ import * as fs from 'node:fs';
 import { join } from 'node:path';
 
 vi.mock('node:fs', async () => {
-  const actual = await vi.importActual<typeof import('fs')>('fs');
+  const actual = await vi.importActual<typeof import('node:fs')>('node:fs');
   return {
     ...actual,
     readFileSync: vi.fn(actual.readFileSync),

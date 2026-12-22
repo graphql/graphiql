@@ -35,7 +35,7 @@
   color: oklch(var(--fg-subtle));
   font-family: var(--font-family);
   font-size: var(--font-size-small);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-ui);
   cursor: pointer;
 }

@@ -1,6 +1,6 @@
 {
   "name": "codemirror-graphql",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "GraphQL mode and helpers for CodeMirror.",
   "contributors": [
     "Hyohyeon Jeong <asiandrummer@fb.com>",
@@ -45,12 +45,12 @@
   },
   "dependencies": {
     "@types/codemirror": "^0.0.90",
-    "graphql-language-service": "6.0.1"
+    "graphql-language-service": "6.0.2"
   },
   "devDependencies": {
     "@codemirror/language": "^6.0.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "codemirror": "^5.65.3",
-    "graphql": "^17.0.2"
+    "graphql": "^17.1.0"
   }
 }
