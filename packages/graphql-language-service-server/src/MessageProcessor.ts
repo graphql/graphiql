@@ -1017,7 +1017,10 @@ export class MessageProcessor {
         documents.map(async ([uri]) => {
           const cachedDocument = this._getCachedDocument(uri);
 
-          if (!cachedDocument) {
+          // A cached document can have no GraphQL content, for example a
+          // TypeScript file matched by the project documents glob that holds
+          // no queries. Such a document has no symbols.
+          if (!cachedDocument?.contents[0]) {
             return [];
           }
           const docSymbols = await this._languageService.getDocumentSymbols(
