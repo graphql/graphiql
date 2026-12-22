@@ -50,6 +50,17 @@ function reopenSavedOperation(query: string) {
 }
 
 describe('Collections saves', () => {
+  it('uses the small radius token for collection actions', () => {
+    cy.visitGraphiQL();
+    cy.showPlugin('Collections');
+    cy.get('.graphiql-container').invoke('css', '--radius-sm', '7px');
+    cy.get('[aria-label="New collection"]').should(
+      'have.css',
+      'border-radius',
+      '7px',
+    );
+  });
+
   it('uses the body font size for inputs in the save dialog', () => {
     cy.visitGraphiQL({ defaultQuery: '' });
     setQuery('query Saved { id }');
@@ -87,12 +98,16 @@ describe('Collections saves', () => {
 
   it('uses the body font size when editing a saved operation inline', () => {
     cy.visitGraphiQL({ defaultQuery: '' });
-    cy.get('.graphiql-container').invoke('css', '--font-size-caption', '11px');
     setQuery('query Saved { id }');
     saveNewOperation();
 
     cy.get('[aria-label="Show Collections"]').click();
     cy.get('[aria-label="Rename Saved operation"]').click();
+    cy.get('.graphiql-collection-item-edit-form').invoke(
+      'css',
+      'font-size',
+      '11px',
+    );
     expectBodyFontSize('.graphiql-collection-item-edit-form input');
   });
 

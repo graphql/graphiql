@@ -86,6 +86,10 @@
   /* Typography */
   --font-family: 'Roboto', ui-sans-serif, system-ui, sans-serif;
   --font-family-mono: 'Fira Code', ui-monospace, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
   --font-size-inline-code: calc(13rem / 16);
   --letter-spacing-ui: -0.005em;
 
@@ -103,6 +107,7 @@
 
   /* Layout dimensions (fixed; density-controlled dimensions live below) */
   --side-panel-width: 340px;
+  --session-header-height: 38.5px;
 
   /* Radii */
   --radius-sm: 4px;

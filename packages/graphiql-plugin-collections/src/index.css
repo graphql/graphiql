@@ -53,7 +53,7 @@
   all: unset;
   cursor: pointer;
   padding: var(--px-4) var(--px-8);
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
   color: oklch(var(--fg-subtle));
   font-size: var(--font-size-eyebrow);
 }
@@ -101,14 +101,14 @@
 .graphiql-collection-toggle:focus-visible {
   outline: 2px solid oklch(var(--accent-blue));
   outline-offset: -2px;
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
 }
 
 .graphiql-collection-name {
   flex: 1;
   min-width: 0;
   font-size: var(--font-size-body);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: oklch(var(--fg-default));
   overflow: hidden;
   text-overflow: ellipsis;
@@ -150,7 +150,7 @@
   display: flex;
   align-items: center;
   padding: var(--px-4);
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
   color: oklch(var(--fg-subtle));
   opacity: 0;
   transition: opacity 0.1s;
@@ -236,7 +236,7 @@
 .graphiql-collection-drag-handle:focus-visible {
   outline: 2px solid oklch(var(--accent-blue));
   outline-offset: -2px;
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
 }
 
 .graphiql-collection-drag-handle:disabled {

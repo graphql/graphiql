@@ -301,7 +301,7 @@ button.graphiql-tab-strip-action {
   }
 }
 
-/* A section inside the settings dialog */
+/* Keyboard shortcuts dialog */
 .graphiql-dialog .graphiql-dialog-section {
   align-items: center;
   border-top: 1px solid oklch(var(--border-default));
@@ -312,22 +312,6 @@ button.graphiql-tab-strip-action {
 
 .graphiql-dialog .graphiql-dialog-section > :not(:first-child) {
   margin-left: var(--px-24);
-}
-
-/* The section title in the settings dialog */
-.graphiql-dialog .graphiql-dialog-section-title {
-  font-size: var(--font-size-h4);
-  font-weight: var(--font-weight-medium);
-}
-
-/* The section caption in the settings dialog */
-.graphiql-dialog .graphiql-dialog-section-caption {
-  color: oklch(var(--fg-muted));
-}
-
-.graphiql-dialog .graphiql-warning-text {
-  color: oklch(var(--accent-orange));
-  font-weight: var(--font-weight-medium);
 }
 
 .graphiql-dialog .graphiql-table {

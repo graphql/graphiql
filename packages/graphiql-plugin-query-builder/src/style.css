@@ -95,7 +95,7 @@
   flex: 1;
   font-family: var(--font-family);
   font-size: var(--font-size-body);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   color: oklch(var(--fg-strong));
 }
 
@@ -382,7 +382,7 @@
   border-radius: var(--radius-sm);
   font-family: var(--font-family-mono);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold, 700);
   letter-spacing: 0.04em;
   line-height: 1.4;
   color: oklch(var(--fg-muted));
@@ -666,7 +666,7 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: oklch(var(--fg-muted));
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
 }
 
 .graphiql-qb-possible-types-count {
@@ -711,7 +711,7 @@
 
 .graphiql-qb-type-name {
   color: oklch(var(--type-composite));
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
 }
 
 /* Marks a type condition that is itself an interface (it matches several
@@ -742,7 +742,7 @@
   margin: 0 0 var(--px-8);
   font-family: var(--font-family);
   font-size: var(--font-size-eyebrow);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: oklch(var(--fg-subtle));
@@ -812,7 +812,7 @@
 .graphiql-qb-fragment-name {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-eyebrow);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   color: oklch(var(--accent-blue));
   white-space: nowrap;
   overflow: hidden;
@@ -1028,13 +1028,13 @@
 .graphiql-qb-fragment-editor-heading {
   font-family: var(--font-family);
   font-size: var(--font-size-body);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   color: oklch(var(--fg-default));
 }
 
 .graphiql-qb-fragment-editor-name {
   font-family: var(--font-family-mono);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold, 600);
   color: oklch(var(--accent-blue));
 }
 

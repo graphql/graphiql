@@ -25,7 +25,7 @@
 
 .graphiql-top-bar-wordmark {
   color: oklch(var(--fg-strong));
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-body);
   white-space: nowrap;
 }

@@ -1,7 +1,7 @@
 .graphiql-doc-explorer-search [role='listbox'] {
   background-color: oklch(var(--bg-canvas));
   border: 1px solid oklch(var(--border-default));
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-popover);
   max-height: 400px;
   overflow-y: auto;
@@ -21,7 +21,7 @@
 }
 
 .graphiql-doc-explorer-search [role='option'] {
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
   color: oklch(var(--fg-muted));
   overflow-x: hidden;
   padding: var(--px-8) var(--px-12);
