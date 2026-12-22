@@ -1,5 +1,26 @@
 # Change Log
 
+## 6.1.2
+
+### Patch Changes
+
+- [#4873](https://github.com/graphql/graphiql/pull/4873) [`b0918f8`](https://github.com/graphql/graphiql/commit/b0918f8fc52974afed9bf922e73f2e14e7430c9e) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Keep line heights, menu selection weight, Markdown code styling, and rounded corners consistent when dialogs, menus, and tooltips render in an external `portalContainer`.
+
+- [#4874](https://github.com/graphql/graphiql/pull/4874) [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Customize font weights across GraphiQL and its panels with `--font-weight-regular` (400), `--font-weight-medium` (500), `--font-weight-semibold` (600), and `--font-weight-bold` (700). The session header and small rounded corners now use current design tokens. Custom styles can still read the v5 variables.
+
+- [#4864](https://github.com/graphql/graphiql/pull/4864) [`b0faf8a`](https://github.com/graphql/graphiql/commit/b0faf8a62b07f1ced19c32ac136bd70c8a89b350) Thanks [@JohnAdib](https://github.com/JohnAdib)! - Keep the plugin pane at the workspace height while it is hidden so plugins can measure the pane correctly when opening.
+
+- [#4871](https://github.com/graphql/graphiql/pull/4871) [`402c55f`](https://github.com/graphql/graphiql/commit/402c55fe25ba8aa806d47ed1e4fc581861ac9b69) Thanks [@kiqicc](https://github.com/kiqicc)! - Keep dialogs, menus, and tooltips in an external `portalContainer` in sync with GraphiQL's theme, density, and font size while preserving explicitly themed hosts.
+
+- [#4877](https://github.com/graphql/graphiql/pull/4877) [`ffdd9ee`](https://github.com/graphql/graphiql/commit/ffdd9eea86f473aa038c01fd4058b8d84e380111) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - The editor and response headers now follow the density setting. Both use `--session-header-height`, which defaults to 34px in Compact, 40px in Comfortable, and 48px in Spacious.
+
+- [#4883](https://github.com/graphql/graphiql/pull/4883) [`155520f`](https://github.com/graphql/graphiql/commit/155520f2c31d6a89cf5b4f4635be7498396cb541) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Export `isModKeyPressed(event)` from `@graphiql/react` to check for Command on macOS and Control elsewhere. The Settings and documentation search shortcuts now use this helper.
+- Updated dependencies [[`0a93c05`](https://github.com/graphql/graphiql/commit/0a93c0593776b741bf8a91f16b1b2d921ca528d8), [`47e1b69`](https://github.com/graphql/graphiql/commit/47e1b6923632076231f1fc6fe046057b51b19607), [`b0918f8`](https://github.com/graphql/graphiql/commit/b0918f8fc52974afed9bf922e73f2e14e7430c9e), [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2), [`4d2e30c`](https://github.com/graphql/graphiql/commit/4d2e30ccec06a6231f620320da98d9325c5cd736), [`ffdd9ee`](https://github.com/graphql/graphiql/commit/ffdd9eea86f473aa038c01fd4058b8d84e380111), [`155520f`](https://github.com/graphql/graphiql/commit/155520f2c31d6a89cf5b4f4635be7498396cb541), [`4d2e30c`](https://github.com/graphql/graphiql/commit/4d2e30ccec06a6231f620320da98d9325c5cd736), [`0b72217`](https://github.com/graphql/graphiql/commit/0b72217dbe6dbeb0179275fdbd3d2b4261900724)]:
+  - @graphiql/plugin-doc-explorer@1.0.3
+  - @graphiql/react@1.3.0
+  - @graphiql/plugin-collections@1.0.3
+  - @graphiql/plugin-query-builder@1.0.3
+
 ## 6.1.1
 
 ### Patch Changes

@@ -1,5 +1,22 @@
 # @graphiql/react
 
+## 1.3.0
+
+### Minor Changes
+
+- [#4883](https://github.com/graphql/graphiql/pull/4883) [`155520f`](https://github.com/graphql/graphiql/commit/155520f2c31d6a89cf5b4f4635be7498396cb541) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Export `isModKeyPressed(event)` from `@graphiql/react` to check for Command on macOS and Control elsewhere. The Settings and documentation search shortcuts now use this helper.
+
+### Patch Changes
+
+- [#4873](https://github.com/graphql/graphiql/pull/4873) [`b0918f8`](https://github.com/graphql/graphiql/commit/b0918f8fc52974afed9bf922e73f2e14e7430c9e) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Keep line heights, menu selection weight, Markdown code styling, and rounded corners consistent when dialogs, menus, and tooltips render in an external `portalContainer`.
+
+- [#4874](https://github.com/graphql/graphiql/pull/4874) [`4dafb27`](https://github.com/graphql/graphiql/commit/4dafb2710e025096661321443049e3743005d4d2) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Customize font weights across GraphiQL and its panels with `--font-weight-regular` (400), `--font-weight-medium` (500), `--font-weight-semibold` (600), and `--font-weight-bold` (700). The session header and small rounded corners now use current design tokens. Custom styles can still read the v5 variables.
+
+- [#4877](https://github.com/graphql/graphiql/pull/4877) [`ffdd9ee`](https://github.com/graphql/graphiql/commit/ffdd9eea86f473aa038c01fd4058b8d84e380111) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - The editor and response headers now follow the density setting. Both use `--session-header-height`, which defaults to 34px in Compact, 40px in Comfortable, and 48px in Spacious.
+- Updated dependencies [[`14944fc`](https://github.com/graphql/graphiql/commit/14944fcc1180e8523c12f778a405de5f9bd2bbc9), [`9e1fda7`](https://github.com/graphql/graphiql/commit/9e1fda7a78d8adc5304b7495878ae64e565a5f3d), [`2648827`](https://github.com/graphql/graphiql/commit/2648827049b8549016a2e69d0cb69d7d7f538edc), [`4d2e30c`](https://github.com/graphql/graphiql/commit/4d2e30ccec06a6231f620320da98d9325c5cd736), [`294dcef`](https://github.com/graphql/graphiql/commit/294dcefd1f535c35ae6338f11cd606084b82aee8)]:
+  - graphql-language-service@6.0.3
+  - @graphiql/toolkit@1.2.0
+
 ## 1.2.0
 
 ### Minor Changes

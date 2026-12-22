@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "@graphiql/toolkit": "^1.1.0",
-    "graphiql": "^6.1.1",
+    "@graphiql/toolkit": "^1.2.0",
+    "graphiql": "^6.1.2",
     "graphql": "^17.1.0",
     "react": "^19",
     "react-dom": "^19"

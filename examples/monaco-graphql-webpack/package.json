@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "graphql": "^17.1.0",
-    "graphql-language-service": "^6.0.2",
+    "graphql-language-service": "^6.0.3",
     "json-schema": "^0.4",
     "jsonc-parser": "^3",
     "monaco-editor": "0.58.0",

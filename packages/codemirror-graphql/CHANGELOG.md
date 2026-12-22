@@ -1,5 +1,12 @@
 # Change Log
 
+## 3.0.3
+
+### Patch Changes
+
+- Updated dependencies [[`14944fc`](https://github.com/graphql/graphiql/commit/14944fcc1180e8523c12f778a405de5f9bd2bbc9), [`2648827`](https://github.com/graphql/graphiql/commit/2648827049b8549016a2e69d0cb69d7d7f538edc), [`294dcef`](https://github.com/graphql/graphiql/commit/294dcefd1f535c35ae6338f11cd606084b82aee8)]:
+  - graphql-language-service@6.0.3
+
 ## 3.0.2
 
 ### Patch Changes

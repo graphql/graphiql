@@ -1,6 +1,6 @@
 {
   "name": "@graphiql/plugin-query-builder",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "sideEffects": [
     "*.css"
   ],
@@ -41,18 +41,18 @@
     "build-storybook": "storybook build"
   },
   "peerDependencies": {
-    "@graphiql/react": "^1.1.0",
+    "@graphiql/react": "^1.3.0",
     "graphql": "^16.11.0 || ^17.0.0",
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19"
   },
   "dependencies": {
-    "@graphiql/toolkit": "^1.1.0",
+    "@graphiql/toolkit": "^1.2.0",
     "react-compiler-runtime": "^1.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.6",
-    "@graphiql/react": "^1.1.0",
+    "@graphiql/react": "^1.3.0",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-vitest": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
