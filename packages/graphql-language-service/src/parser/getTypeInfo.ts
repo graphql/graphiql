@@ -24,6 +24,7 @@ import {
   TypeMetaFieldDef,
   TypeNameMetaFieldDef,
   isCompositeType,
+  isInputType,
   FragmentDefinitionNode,
   VariableDefinitionNode,
   typeFromAST,
@@ -262,6 +263,17 @@ export function getTypeInfo(
         }
         inputType = argDef?.type;
         break;
+      case RuleKinds.DEFAULT_VALUE: {
+        const definition = state.prevState;
+        if (
+          definition?.kind === RuleKinds.VARIABLE_DEFINITION &&
+          definition.type
+        ) {
+          const declaredType = schema.getType(definition.type);
+          inputType = isInputType(declaredType) ? declaredType : null;
+        }
+        break;
+      }
       case RuleKinds.VARIABLE_DEFINITION:
       case RuleKinds.VARIABLE:
         type = inputType;
