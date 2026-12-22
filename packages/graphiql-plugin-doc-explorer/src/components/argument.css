@@ -20,3 +20,7 @@
   font-size: var(--font-size-eyebrow);
   font-weight: var(--font-weight-medium);
 }
+
+.graphiql-doc-explorer-argument-name + a.graphiql-doc-explorer-type-name {
+  text-decoration: underline;
+}
