@@ -1,30 +1,47 @@
-.docExplorerWrap {
-  height: unset !important;
-  min-width: unset !important;
-  width: unset !important;
-}
+.graphiql-code-exporter-panel {
+  & .docExplorerWrap {
+    height: unset !important;
+    min-width: unset !important;
+    width: unset !important;
+  }
 
-.doc-explorer-title {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-medium);
-}
+  /* The upstream exporter always renders its own title bar. */
+  & .doc-explorer-title-bar {
+    display: none;
+  }
 
-.doc-explorer-rhs {
-  display: none;
-}
-
-.doc-explorer-contents {
-  border-top: none !important;
+  & .doc-explorer-contents {
+    border-top: none !important;
+  }
 }
 
 .graphiql-code-exporter {
+  /* The exporter uses a shadow in light mode and a menu border in dark mode. */
+  --exporter-shadow:
+    0 6px 20px rgba(59, 76, 106, 0.13),
+    0 1.34018px 4.46726px rgba(59, 76, 106, 0.0774939),
+    0 0.399006px 1.33002px rgba(59, 76, 106, 0.0525061);
+  --exporter-menu-border: none;
+
+  @media (prefers-color-scheme: dark) {
+    body:not(.graphiql-light) & {
+      --exporter-shadow: none;
+      --exporter-menu-border: 1px solid hsl(219 29% 78%);
+    }
+  }
+
+  body.graphiql-dark & {
+    --exporter-shadow: none;
+    --exporter-menu-border: 1px solid hsl(219 29% 78%);
+  }
+
   min-width: unset !important;
   position: relative;
   padding: var(--px-16) 0;
   & > div {
     font-family: var(--font-family) !important;
     padding: 0 !important;
-    font-size: var(--font-size-body) !important;
+    font-size: calc(15rem / 16) !important;
   }
   & > div:first-of-type {
     display: flex;
@@ -40,7 +57,7 @@
     }
     & > div:last-of-type {
       & > div:first-of-type {
-        color: hsla(var(--color-neutral), var(--alpha-secondary)) !important;
+        color: oklch(var(--fg-muted)) !important;
         font-variant: unset !important;
         text-transform: unset !important;
         font-weight: unset !important;
@@ -49,9 +66,9 @@
     }
   }
   & button.toolbar-button {
-    height: var(--toolbar-width) !important;
-    width: var(--toolbar-width) !important;
-    border-radius: var(--border-radius-4) !important;
+    height: 40px !important;
+    width: 40px !important;
+    border-radius: var(--radius-sm) !important;
     cursor: pointer;
     display: inline-flex;
     font-size: unset !important;
@@ -63,7 +80,7 @@
     align-items: center;
     background-color: unset !important;
     & svg {
-      fill: hsla(var(--color-neutral), var(--alpha-tertiary));
+      fill: oklch(var(--fg-subtle));
     }
   }
   & > div:last-of-type {
@@ -82,20 +99,17 @@
     cursor: pointer;
     text-decoration: none;
     padding: var(--px-8) var(--px-12);
-    color: hsl(var(--color-neutral)) !important;
-    border-radius: var(--border-radius-4) !important;
+    color: oklch(var(--fg-default)) !important;
+    border-radius: var(--radius-sm) !important;
     &:hover {
-      background-color: hsla(
-        var(--color-neutral),
-        var(--alpha-background-light)
-      ) !important;
+      background-color: oklch(var(--bg-overlay)) !important;
     }
   }
   & .toolbar-menu-items {
-    background-color: hsl(var(--color-base)) !important;
-    border: var(--popover-border);
-    border-radius: var(--border-radius-8);
-    box-shadow: var(--popover-box-shadow) !important;
+    background-color: oklch(var(--bg-elevated)) !important;
+    border: var(--exporter-menu-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--exporter-shadow) !important;
     padding: var(--px-4);
     max-width: 250px;
     font-size: inherit;
@@ -116,7 +130,7 @@
       color: inherit;
       font: inherit;
       text-decoration: initial;
-      border-radius: var(--border-radius-4);
+      border-radius: var(--radius-sm);
       margin: var(--px-4);
       overflow: hidden;
       padding: var(--px-6) var(--px-8);
@@ -124,16 +138,13 @@
       white-space: nowrap;
       &:hover {
         color: inherit;
-        background-color: hsla(
-          var(--color-neutral),
-          var(--alpha-background-light)
-        );
+        background-color: oklch(var(--bg-overlay));
       }
     }
   }
   & .CodeMirror {
-    box-shadow: var(--popover-box-shadow);
-    border-radius: var(--border-radius-12);
+    box-shadow: var(--exporter-shadow);
+    border-radius: 12px;
     padding: var(--px-16);
   }
 }

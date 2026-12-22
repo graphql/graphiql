@@ -36,7 +36,7 @@ Supported features include:
 
 - An LSP compatible client with its own file watcher, that sends watch
   notifications to the server, such as vscode, nvim, or sublime-lsp.
-- Node.js `^18.18.0 || >=20.9.0` or later is required.
+- Node.js 22.18.0 or newer.
 - (for now) a graphql config file is required
 
 ### Installation

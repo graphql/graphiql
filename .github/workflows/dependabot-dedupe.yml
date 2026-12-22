@@ -1,0 +1,120 @@
+# cspell:words dedupe pnpmfile
+name: Repair Dependabot Lockfile
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+    paths:
+      - pnpm-lock.yaml
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  dedupe:
+    name: Dedupe lockfile
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      # PR code runs without write credentials, secrets, or shared caches.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.node-version'
+      - name: Dedupe without running project or dependency hooks
+        run: pnpm dedupe --lockfile-only --ignore-scripts --ignore-pnpmfile
+      - name: Check that dedupe converged
+        run: pnpm dedupe --check --ignore-scripts --ignore-pnpmfile
+      - name: Check for lockfile changes
+        id: changes
+        run: |
+          if git diff --quiet -- pnpm-lock.yaml; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: steps.changes.outputs.changed == 'true'
+        with:
+          name: deduped-lockfile
+          path: pnpm-lock.yaml
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    name: Commit repaired lockfile
+    needs: dedupe
+    if: needs.dedupe.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      # This job reads the artifact as data and never checks out PR code.
+      - uses: actions/download-artifact@v8
+        with:
+          name: deduped-lockfile
+          path: ${{ runner.temp }}/dependabot-dedupe
+      # PR checks for a GITHUB_TOKEN commit require workflow approval.
+      # See ../DEPENDABOT.md for the approval step.
+      - uses: actions/github-script@v8
+        env:
+          LOCKFILE_PATH: ${{ runner.temp }}/dependabot-dedupe/pnpm-lock.yaml
+        with:
+          script: |
+            const { readFileSync } = require('node:fs');
+            const expected = context.payload.pull_request;
+            const { data: current } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: expected.number,
+            });
+
+            if (
+              current.state !== 'open' ||
+              current.user.login !== 'dependabot[bot]' ||
+              current.head.repo?.full_name !== context.payload.repository.full_name ||
+              current.head.ref !== expected.head.ref ||
+              current.head.sha !== expected.head.sha
+            ) {
+              core.info('The PR closed or changed since dedupe ran; skipping the repair.');
+              return;
+            }
+
+            await github.graphql(`
+              mutation($input: CreateCommitOnBranchInput!) {
+                createCommitOnBranch(input: $input) {
+                  commit { url }
+                }
+              }
+            `, {
+              input: {
+                branch: {
+                  repositoryNameWithOwner: context.payload.repository.full_name,
+                  branchName: current.head.ref,
+                },
+                expectedHeadOid: expected.head.sha,
+                message: { headline: 'dedupe pnpm lockfile [dependabot skip]' },
+                fileChanges: {
+                  additions: [{
+                    path: 'pnpm-lock.yaml',
+                    contents: readFileSync(process.env.LOCKFILE_PATH).toString('base64'),
+                  }],
+                },
+              },
+            });

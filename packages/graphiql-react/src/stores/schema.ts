@@ -3,7 +3,9 @@ import {
   fetcherReturnToPromise,
   formatError,
   formatResult,
+  isAsyncIterable,
   isPromise,
+  type Fetcher,
 } from '@graphiql/toolkit';
 import {
   buildClientSchema,
@@ -62,6 +64,7 @@ export const createSchemaSlice: CreateSchemaSlice = initial => (set, get) => ({
         onSchemaChange,
         headerEditor,
         fetcher,
+        transport,
         inputValueDeprecation,
         introspectionQueryName,
         schemaDescription,
@@ -96,9 +99,39 @@ export const createSchemaSlice: CreateSchemaSlice = initial => (set, get) => ({
           schemaDescription,
         });
 
+        // When the consumer passed a `transport`, project it into a Fetcher-shaped
+        // adapter just for introspection: take the first yielded `TransportResponse`
+        // and return its `body` (the `ExecutionResult`).
+        const introspectionFetcher: Fetcher = transport
+          ? ((async params => {
+              const sendResult = transport.send({
+                query: params.query,
+                operationName: params.operationName,
+                variables: params.variables,
+                headers: headers as Record<string, string> | undefined,
+              });
+              let body: unknown;
+              if (isAsyncIterable(sendResult)) {
+                const iter = sendResult[Symbol.asyncIterator]();
+                const first = await iter.next();
+                await iter.return?.();
+                if (first.done || !first.value) {
+                  throw new Error(
+                    'Empty introspection response from transport.',
+                  );
+                }
+                body = first.value.body;
+              } else {
+                body = (await sendResult).body;
+              }
+              const result = Array.isArray(body) ? body[0] : body;
+              return result as Awaited<ReturnType<Fetcher>>;
+            }) as Fetcher)
+          : fetcher!;
+
         function doIntrospection(query: string) {
           const fetch = fetcherReturnToPromise(
-            fetcher(
+            introspectionFetcher(
               { query, operationName: introspectionQueryName },
               fetcherOpts,
             ),
@@ -127,25 +160,18 @@ export const createSchemaSlice: CreateSchemaSlice = initial => (set, get) => ({
             introspectionQuery.replace('subscriptionType { name }', ''),
           );
         }
-        set({ isIntrospecting: false });
-        let introspectionData: IntrospectionQuery | undefined;
-        if (result.data && '__schema' in result.data) {
-          introspectionData = result.data as IntrospectionQuery;
-        } else {
+        if (counter !== get().requestCounter) {
+          return;
+        }
+        if (!result.data || !('__schema' in result.data)) {
           // handle as if it were an error if the fetcher response is not a string or response.data is not present
           const responseString =
             typeof result === 'string' ? result : formatResult(result);
-          set({ fetchError: responseString });
-        }
-        /**
-         * Don't continue if another introspection request has been started in
-         * the meantime or if there is no introspection data.
-         */
-        if (counter !== get().requestCounter || !introspectionData) {
+          set({ isIntrospecting: false, fetchError: responseString });
           return;
         }
-        const newSchema = buildClientSchema(introspectionData);
-        set({ schema: newSchema });
+        const newSchema = buildClientSchema(result.data as IntrospectionQuery);
+        set({ schema: newSchema, isIntrospecting: false });
         onSchemaChange?.(newSchema);
       } catch (error) {
         /**

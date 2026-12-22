@@ -1,13 +1,19 @@
 import { type Mock, describe, it, expect, vi, beforeEach } from 'vitest';
-import { useGraphiQL as $useGraphiQL } from '@graphiql/react';
-import { render } from '@testing-library/react';
-import { GraphQLInt, GraphQLObjectType, GraphQLSchema } from 'graphql';
+import { useGraphiQL as $useGraphiQL, Tooltip } from '@graphiql/react';
+import { render, renderHook } from '@testing-library/react';
+import {
+  buildSchema,
+  GraphQLInt,
+  GraphQLObjectType,
+  GraphQLSchema,
+} from 'graphql';
 import { FC, useEffect } from 'react';
 import {
   DocExplorerStore,
   useDocExplorer,
   useDocExplorerActions,
 } from '../../context';
+import { useSearchResults } from '../search';
 import { DocExplorer } from '../doc-explorer';
 
 const useGraphiQL = $useGraphiQL as Mock;
@@ -18,6 +24,7 @@ vi.mock('@graphiql/react', async () => {
   return {
     ...originalModule,
     useGraphiQL: vi.fn(),
+    useGraphiQLActions: vi.fn(() => ({ setVisiblePlugin: vi.fn() })),
   };
 });
 
@@ -54,9 +61,11 @@ const withErrorSchemaContext = {
 
 const DocExplorerWithContext: FC = () => {
   return (
-    <DocExplorerStore>
-      <DocExplorer />
-    </DocExplorerStore>
+    <Tooltip.Provider>
+      <DocExplorerStore>
+        <DocExplorer />
+      </DocExplorerStore>
+    </Tooltip.Provider>
   );
 };
 
@@ -88,8 +97,8 @@ describe('DocExplorer', () => {
     const error = container.querySelectorAll('.graphiql-doc-explorer-error');
     expect(error).toHaveLength(0);
     expect(
-      container.querySelector('.graphiql-markdown-description'),
-    ).toHaveTextContent('GraphQL Schema for testing');
+      container.querySelector('.graphiql-doc-explorer-schema-overview'),
+    ).toBeInTheDocument();
   });
   it('renders correctly with schema error', () => {
     useGraphiQL.mockImplementation(cb => cb(withErrorSchemaContext));
@@ -124,20 +133,27 @@ describe('DocExplorer', () => {
       cb({ ...defaultSchemaContext, schema: initialSchema }),
     );
     const { container, rerender } = render(
-      <DocExplorerStore>
-        <SetInitialStack />
-      </DocExplorerStore>,
+      <Tooltip.Provider>
+        <DocExplorerStore>
+          <SetInitialStack />
+        </DocExplorerStore>
+      </Tooltip.Provider>,
     );
 
     // First proper render of doc explorer
     rerender(
-      <DocExplorerStore>
-        <DocExplorer />
-      </DocExplorerStore>,
+      <Tooltip.Provider>
+        <DocExplorerStore>
+          <DocExplorer />
+        </DocExplorerStore>
+      </Tooltip.Provider>,
     );
 
-    const title = container.querySelector('.graphiql-doc-explorer-title')!;
-    expect(title.textContent).toEqual('field');
+    // The current page is shown as the last breadcrumb segment
+    const breadcrumb = container.querySelector(
+      '.graphiql-doc-explorer-breadcrumb-current',
+    )!;
+    expect(breadcrumb.textContent).toEqual('field');
 
     // Second render of doc explorer, this time with a new schema, with _same_ field name
     useGraphiQL.mockImplementation(cb =>
@@ -147,13 +163,17 @@ describe('DocExplorer', () => {
       }),
     );
     rerender(
-      <DocExplorerStore>
-        <DocExplorer />
-      </DocExplorerStore>,
+      <Tooltip.Provider>
+        <DocExplorerStore>
+          <DocExplorer />
+        </DocExplorerStore>
+      </Tooltip.Provider>,
     );
-    const title2 = container.querySelector('.graphiql-doc-explorer-title')!;
+    const breadcrumb2 = container.querySelector(
+      '.graphiql-doc-explorer-breadcrumb-current',
+    )!;
     // Because `Query.field` still exists in the new schema, we can still render it
-    expect(title2.textContent).toEqual('field');
+    expect(breadcrumb2.textContent).toEqual('field');
   });
   it('trims nav stack when necessary', () => {
     const initialSchema = makeSchema();
@@ -179,20 +199,26 @@ describe('DocExplorer', () => {
       cb({ ...defaultSchemaContext, schema: initialSchema }),
     );
     const { container, rerender } = render(
-      <DocExplorerStore>
-        <SetInitialStack />
-      </DocExplorerStore>,
+      <Tooltip.Provider>
+        <DocExplorerStore>
+          <SetInitialStack />
+        </DocExplorerStore>
+      </Tooltip.Provider>,
     );
 
     // First proper render of doc explorer
     rerender(
-      <DocExplorerStore>
-        <DocExplorer />
-      </DocExplorerStore>,
+      <Tooltip.Provider>
+        <DocExplorerStore>
+          <DocExplorer />
+        </DocExplorerStore>
+      </Tooltip.Provider>,
     );
 
-    const title = container.querySelector('.graphiql-doc-explorer-title')!;
-    expect(title.textContent).toEqual('field');
+    const breadcrumb = container.querySelector(
+      '.graphiql-doc-explorer-breadcrumb-current',
+    )!;
+    expect(breadcrumb.textContent).toEqual('field');
 
     // Second render of doc explorer, this time with a new schema, with a different field name
     useGraphiQL.mockImplementation(cb =>
@@ -202,12 +228,41 @@ describe('DocExplorer', () => {
       }),
     );
     rerender(
-      <DocExplorerStore>
-        <DocExplorer />
-      </DocExplorerStore>,
+      <Tooltip.Provider>
+        <DocExplorerStore>
+          <DocExplorer />
+        </DocExplorerStore>
+      </Tooltip.Provider>,
     );
-    const title2 = container.querySelector('.graphiql-doc-explorer-title')!;
+    const breadcrumb2 = container.querySelector(
+      '.graphiql-doc-explorer-breadcrumb-current',
+    )!;
     // Because `Query.field` doesn't exist anymore, the top-most item we can render is `Query`
-    expect(title2.textContent).toEqual('Query');
+    expect(breadcrumb2.textContent).toEqual('Query');
   });
+});
+
+it('finds exact and prefix matches after the search result limit', () => {
+  const partialFields = Array.from(
+    { length: 101 },
+    (_, i) => `myIssue${i}: Int`,
+  );
+  const schema = buildSchema(`
+    type Query { ${partialFields.join(' ')} someIssue(issue: ID): Int }
+    type IssueTracker { id: ID }
+    type Issue { id: ID }
+  `);
+  useGraphiQL.mockImplementation(cb => cb({ ...defaultSchemaContext, schema }));
+  const { result } = renderHook(useSearchResults, {
+    wrapper: DocExplorerStore,
+  });
+
+  const matches = result.current('iSsUe');
+  expect(matches.types.map(match => match.type.name)).toEqual([
+    'Issue',
+    'IssueTracker',
+  ]);
+  expect(matches.fields[0]?.field.name).toBe('someIssue');
+  expect(matches.fields[0]?.argument?.name).toBe('issue');
+  expect(matches.types.length + matches.fields.length).toBe(100);
 });

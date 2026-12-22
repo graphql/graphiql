@@ -95,6 +95,9 @@ describe('QueryHistoryItem', () => {
       container.querySelector('button.graphiql-history-item-label')!
         .textContent,
     ).toBe(mockOperationName);
+    expect(
+      container.querySelector('button.graphiql-history-item-label'),
+    ).toHaveAccessibleName(`Set active: ${mockOperationName}`);
   });
 
   it('renders a string version of the query if label or operation name are not provided', () => {
@@ -126,13 +129,27 @@ describe('QueryHistoryItem', () => {
     expect(mockedSetHeaderEditor).toHaveBeenCalledWith(mockProps.item.headers);
   });
 
+  it('keeps the headers in the editor when the item was saved without headers', () => {
+    const mockProps = getMockProps();
+    const { container } = render(
+      <QueryHistoryItemWithContext
+        item={{ ...mockProps.item, headers: undefined }}
+      />,
+    );
+    fireEvent.click(
+      container.querySelector('button.graphiql-history-item-label')!,
+    );
+    expect(mockedSetQueryEditor).toHaveBeenCalledTimes(1);
+    expect(mockedSetHeaderEditor).not.toHaveBeenCalled();
+  });
+
   it('renders label input if the edit label button is clicked', () => {
-    const { container, getByLabelText } = render(
+    const { container, getByLabelText, getByRole } = render(
       <QueryHistoryItemWithContext {...getMockProps()} />,
     );
     fireEvent.click(getByLabelText('Edit label'));
     expect(container.querySelectorAll('li.editable').length).toBe(1);
-    expect(container.querySelectorAll('input').length).toBe(1);
+    expect(getByRole('textbox', { name: 'History label' })).toHaveFocus();
     expect(
       container.querySelectorAll('button.graphiql-history-item-label').length,
     ).toBe(0);

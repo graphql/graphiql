@@ -29,6 +29,24 @@ describe('createTab', () => {
       }),
     );
   });
+
+  it('initializes lastSavedQuery to null', () => {
+    expect(createTab({ query: 'query Foo {}' })).toEqual(
+      expect.objectContaining({ lastSavedQuery: null }),
+    );
+  });
+});
+
+describe('serializeTabState', () => {
+  it('persists lastSavedQuery so dirty state survives a reload', () => {
+    const tab = {
+      ...createTab({ query: 'query Foo {}' }),
+      lastSavedQuery: 'query Foo {}',
+    };
+    const state = { tabs: [tab], activeTabIndex: 0 };
+    const parsed = JSON.parse(serializeTabState(state));
+    expect(parsed.tabs[0].lastSavedQuery).toBe('query Foo {}');
+  });
 });
 
 describe('fuzzyExtractionOperationTitle', () => {
@@ -149,6 +167,108 @@ describe('getDefaultTabState', () => {
     storage.clear();
     expect(reloaded.tabs).toHaveLength(1);
     expect(reloaded.activeTabIndex).toBe(0);
+  });
+
+  describe('on reload after editing only some editors', () => {
+    // The query/variables/headers storage keys are each written only when
+    // that editor changes, so the others stay empty.
+    const reload = ({
+      tab,
+      stored,
+      shouldPersistHeaders,
+    }: {
+      tab: { variables?: string; headers?: string };
+      stored: { query?: string; variables?: string; headers?: string };
+      shouldPersistHeaders?: boolean;
+    }) => {
+      const storage = new StorageAPI();
+      const initial = getDefaultTabState({
+        defaultQuery: '# Default',
+        headers: null,
+        query: null,
+        variables: null,
+        storage,
+      });
+      Object.assign(initial.tabs[0]!, tab);
+      storage.set(
+        STORAGE_KEY.tabs,
+        serializeTabState(initial, shouldPersistHeaders),
+      );
+      const reloaded = getDefaultTabState({
+        defaultQuery: '# Default',
+        query: stored.query ?? null,
+        variables: stored.variables ?? null,
+        headers: stored.headers ?? null,
+        shouldPersistHeaders,
+        storage,
+      });
+      storage.clear();
+      return reloaded;
+    };
+
+    it('keeps the tab when only the variables were edited', () => {
+      const reloaded = reload({
+        tab: { variables: '{"id":1}' },
+        stored: { variables: '{"id":1}' },
+      });
+      expect(reloaded.tabs).toHaveLength(1);
+      expect(reloaded.activeTabIndex).toBe(0);
+    });
+
+    it('keeps the tab when only the persisted headers were edited', () => {
+      const reloaded = reload({
+        tab: { headers: '{"X-Test":"1"}' },
+        stored: { headers: '{"X-Test":"1"}' },
+        shouldPersistHeaders: true,
+      });
+      expect(reloaded.tabs).toHaveLength(1);
+      expect(reloaded.activeTabIndex).toBe(0);
+    });
+
+    describe('when the written keys also match another tab', () => {
+      const variables = '{"id":1}';
+      const active = createTab({ query: '{ field }', variables });
+      const inactive = createTab({ variables });
+      const restore = (hasInitialValues: boolean) => {
+        const storage = new StorageAPI();
+        storage.set(
+          STORAGE_KEY.tabs,
+          serializeTabState({ tabs: [active, inactive], activeTabIndex: 0 }),
+        );
+        const restored = getDefaultTabState({
+          defaultQuery: '# Default',
+          query: null,
+          variables,
+          headers: null,
+          hasInitialValues,
+          storage,
+        });
+        storage.clear();
+        return restored;
+      };
+
+      it('keeps the stored active tab on a plain reload', () => {
+        const restored = restore(false);
+        expect(restored.tabs).toHaveLength(2);
+        expect(restored.tabs[restored.activeTabIndex]!.id).toBe(active.id);
+      });
+
+      it('selects the matching tab for explicit initial values', () => {
+        const restored = restore(true);
+        expect(restored.tabs).toHaveLength(2);
+        expect(restored.tabs[restored.activeTabIndex]!.id).toBe(inactive.id);
+      });
+    });
+
+    it('still opens a new tab for a query that differs from the active tab', () => {
+      const reloaded = reload({
+        tab: { variables: '{"id":1}' },
+        stored: { query: '{ other }' },
+      });
+      expect(reloaded.tabs).toHaveLength(2);
+      expect(reloaded.activeTabIndex).toBe(1);
+      expect(reloaded.tabs[1]!.query).toBe('{ other }');
+    });
   });
 
   it('returns initial tabs', () => {

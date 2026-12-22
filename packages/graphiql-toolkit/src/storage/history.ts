@@ -1,5 +1,10 @@
-import { parse } from 'graphql';
+import {
+  parse,
+  type DocumentNode,
+  type OperationDefinitionNode,
+} from 'graphql';
 
+import { randomId } from '../random-id';
 import { StorageAPI } from './base';
 import { QueryStore, QueryStoreItem } from './query';
 
@@ -25,28 +30,23 @@ export class HistoryStore {
     this.queries = [...this.history.fetchAll(), ...this.favorite.fetchAll()];
   }
 
-  private shouldSaveQuery(
-    query?: string,
-    variables?: string,
-    headers?: string,
-    lastQuerySaved?: QueryStoreItem,
-  ) {
-    if (!query) {
-      return false;
+  private parseForHistory(
+    query: string | undefined,
+    variables: string | undefined,
+    headers: string | undefined,
+    lastQuerySaved: QueryStoreItem | undefined,
+  ): DocumentNode | null {
+    if (!query || query.length > MAX_QUERY_SIZE) {
+      return null;
     }
-
+    let document: DocumentNode;
     try {
-      parse(query);
+      document = parse(query);
     } catch {
-      return false;
-    }
-
-    // Don't try to save giant queries
-    if (query.length > MAX_QUERY_SIZE) {
-      return false;
+      return null;
     }
     if (!lastQuerySaved) {
-      return true;
+      return document;
     }
     if (JSON.stringify(query) === JSON.stringify(lastQuerySaved.query)) {
       if (
@@ -55,17 +55,17 @@ export class HistoryStore {
         if (
           JSON.stringify(headers) === JSON.stringify(lastQuerySaved.headers)
         ) {
-          return false;
+          return null;
         }
         if (headers && !lastQuerySaved.headers) {
-          return false;
+          return null;
         }
       }
       if (variables && !lastQuerySaved.variables) {
-        return false;
+        return null;
       }
     }
-    return true;
+    return document;
   }
 
   updateHistory = ({
@@ -74,21 +74,28 @@ export class HistoryStore {
     headers,
     operationName,
   }: QueryStoreItem) => {
-    if (
-      !this.shouldSaveQuery(
-        query,
-        variables,
-        headers,
-        this.history.fetchRecent(),
-      )
-    ) {
+    const document = this.parseForHistory(
+      query,
+      variables,
+      headers,
+      this.history.fetchRecent(),
+    );
+    if (!document) {
       return;
     }
+    const operations = document.definitions.filter(
+      (d): d is OperationDefinitionNode => d.kind === 'OperationDefinition',
+    );
+    const operation = (
+      operations.find(d => d.name?.value === operationName) ?? operations[0]
+    )?.operation;
     this.history.push({
+      id: randomId(),
       query,
       variables,
       headers,
       operationName,
+      operation,
     });
     const historyQueries = this.history.items;
     const favoriteQueries = this.favorite.items;
@@ -96,18 +103,22 @@ export class HistoryStore {
   };
 
   toggleFavorite({
+    id,
     query,
     variables,
     headers,
     operationName,
+    operation,
     label,
     favorite,
   }: QueryStoreItem) {
     const item: QueryStoreItem = {
+      id,
       query,
       variables,
       headers,
       operationName,
+      operation,
       label,
     };
     if (favorite) {
@@ -124,20 +135,24 @@ export class HistoryStore {
 
   editLabel(
     {
+      id,
       query,
       variables,
       headers,
       operationName,
+      operation,
       label,
       favorite,
     }: QueryStoreItem,
     index?: number,
   ) {
     const item = {
+      id,
       query,
       variables,
       headers,
       operationName,
+      operation,
       label,
     };
     if (favorite) {
@@ -148,21 +163,36 @@ export class HistoryStore {
     this.queries = [...this.history.items, ...this.favorite.items];
   }
 
+  /**
+   * Remove the headers from every saved history and favorite item, for when
+   * headers should not be persisted. Items without an `id` get one first, so
+   * that items that differed only in their headers can still be told apart.
+   * @returns Whether any item had headers.
+   */
+  clearHeaders() {
+    let cleared = false;
+    for (const store of [this.history, this.favorite]) {
+      if (store.items.some(item => item.headers !== undefined)) {
+        store.items = store.items.map(({ headers: _headers, ...item }) => ({
+          ...item,
+          id: item.id ?? randomId(),
+        }));
+        store.save();
+        cleared = true;
+      }
+    }
+    if (cleared) {
+      this.queries = [...this.history.items, ...this.favorite.items];
+    }
+    return cleared;
+  }
+
   deleteHistory = (
-    { query, variables, headers, operationName, favorite }: QueryStoreItem,
+    { id, query, variables, headers, operationName, favorite }: QueryStoreItem,
     clearFavorites = false,
   ) => {
     function deleteFromStore(store: QueryStore) {
-      const found = store.items.find(
-        x =>
-          x.query === query &&
-          x.variables === variables &&
-          x.headers === headers &&
-          x.operationName === operationName,
-      );
-      if (found) {
-        store.delete(found);
-      }
+      store.delete({ id, query, variables, headers, operationName });
     }
 
     if (favorite || clearFavorites) {

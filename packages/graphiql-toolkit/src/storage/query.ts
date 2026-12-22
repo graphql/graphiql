@@ -1,13 +1,34 @@
+import type { OperationTypeNode } from 'graphql';
 import { StorageAPI } from './base';
 
+export type Operation = `${OperationTypeNode}`;
+
 export type QueryStoreItem = {
+  /**
+   * Identifies a saved item, so that items with the same contents can be told
+   * apart. Items saved before it was added have no `id`.
+   */
+  id?: string;
   query?: string;
   variables?: string;
   headers?: string;
   operationName?: string;
+  operation?: Operation;
   label?: string;
   favorite?: boolean;
 };
+
+function isSameItem(a: QueryStoreItem, b: QueryStoreItem) {
+  if (a.id !== undefined && b.id !== undefined) {
+    return a.id === b.id;
+  }
+  return (
+    a.query === b.query &&
+    a.variables === b.variables &&
+    a.headers === b.headers &&
+    a.operationName === b.operationName
+  );
+}
 
 export class QueryStore {
   items: Array<QueryStoreItem>;
@@ -25,37 +46,18 @@ export class QueryStore {
   }
 
   contains(item: QueryStoreItem) {
-    return this.items.some(
-      x =>
-        x.query === item.query &&
-        x.variables === item.variables &&
-        x.headers === item.headers &&
-        x.operationName === item.operationName,
-    );
+    return this.items.some(x => isSameItem(x, item));
   }
 
   edit(item: QueryStoreItem, index?: number) {
-    if (typeof index === 'number' && this.items[index]) {
-      const found = this.items[index];
-      if (
-        found.query === item.query &&
-        found.variables === item.variables &&
-        found.headers === item.headers &&
-        found.operationName === item.operationName
-      ) {
-        this.items.splice(index, 1, item);
-        this.save();
-        return;
-      }
+    const found = typeof index === 'number' ? this.items[index] : undefined;
+    if (found && isSameItem(found, item)) {
+      this.items.splice(index!, 1, item);
+      this.save();
+      return;
     }
 
-    const itemIndex = this.items.findIndex(
-      x =>
-        x.query === item.query &&
-        x.variables === item.variables &&
-        x.headers === item.headers &&
-        x.operationName === item.operationName,
-    );
+    const itemIndex = this.items.findIndex(x => isSameItem(x, item));
     if (itemIndex !== -1) {
       this.items.splice(itemIndex, 1, item);
       this.save();
@@ -63,13 +65,7 @@ export class QueryStore {
   }
 
   delete(item: QueryStoreItem) {
-    const itemIndex = this.items.findIndex(
-      x =>
-        x.query === item.query &&
-        x.variables === item.variables &&
-        x.headers === item.headers &&
-        x.operationName === item.operationName,
-    );
+    const itemIndex = this.items.findIndex(x => isSameItem(x, item));
     if (itemIndex !== -1) {
       this.items.splice(itemIndex, 1);
       this.save();

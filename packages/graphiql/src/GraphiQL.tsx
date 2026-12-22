@@ -6,52 +6,85 @@
  */
 import type {
   MouseEventHandler,
+  RefObject,
   ReactNode,
   FC,
   ComponentPropsWithoutRef,
 } from 'react';
-import { useState, Children, useRef, Fragment } from 'react';
+import { Children, useEffect, useRef, useState, Fragment } from 'react';
+import { createPortal } from 'react-dom';
+import { clsx } from 'clsx';
 import {
   ChevronDownIcon,
   ChevronUpIcon,
-  ExecuteButton,
+  CopyIcon,
   GraphiQLProvider,
-  HeaderEditor,
+  KeycapHint,
+  MergeIcon,
+  MODIFIER,
+  type KeycapHintProps,
   PlusIcon,
+  PortalProvider,
+  PrettifyIcon,
   QueryEditor,
   ResponseEditor,
+  SaveIcon,
+  SidePanel,
   Spinner,
   Tab,
   Tabs,
   Tooltip,
+  TopBar,
+  StatusBar,
   UnStyledButton,
+  VarHeadersStrip,
   useDragResize,
   useGraphiQL,
+  useGraphiQLSettings,
   pick,
-  VariableEditor,
   EditorProps,
-  cn,
   useGraphiQLActions,
   useMonaco,
+  VariableEditor,
+  HeaderEditor,
+  type GraphiQLPlugin,
 } from '@graphiql/react';
+import type { Fetcher, Transport } from '@graphiql/toolkit';
 import { HistoryStore, HISTORY_PLUGIN } from '@graphiql/plugin-history';
 import {
   DocExplorerStore,
   DOC_EXPLORER_PLUGIN,
 } from '@graphiql/plugin-doc-explorer';
-import { GraphiQLLogo, GraphiQLToolbar, GraphiQLFooter, Sidebar } from './ui';
+import { QUERY_BUILDER_PLUGIN } from '@graphiql/plugin-query-builder';
+import { COLLECTIONS_PLUGIN } from '@graphiql/plugin-collections';
+import { ActivityBar, GraphiQLFooter } from './ui';
+
+export const DEFAULT_PLUGINS: readonly GraphiQLPlugin[] = Object.freeze([
+  HISTORY_PLUGIN,
+  QUERY_BUILDER_PLUGIN,
+  COLLECTIONS_PLUGIN,
+]);
 
 /**
  * API docs for this live here:
  *
  * https://graphiql-test.netlify.app/typedoc/modules/graphiql.html#graphiqlprops
+ *
+ * Note: the XOR between `fetcher` and `transport` is preserved here explicitly.
+ * `Omit` flattens discriminated unions, so it has to be re-applied at this
+ * level so passing both props is a compile error at the `<GraphiQL>` call site.
  */
-export interface GraphiQLProps
-  // `children` prop should be optional
-  extends
-    GraphiQLInterfaceProps,
-    Omit<ComponentPropsWithoutRef<typeof GraphiQLProvider>, 'children'>,
-    Omit<ComponentPropsWithoutRef<typeof HistoryStore>, 'children'> {}
+export type GraphiQLProps = GraphiQLInterfaceProps &
+  Omit<ComponentPropsWithoutRef<typeof HistoryStore>, 'children'> &
+  Omit<
+    ComponentPropsWithoutRef<typeof GraphiQLProvider>,
+    'children' | 'fetcher' | 'plugins' | 'transport'
+  > & {
+    plugins?: readonly GraphiQLPlugin[];
+  } & (
+    | { fetcher: Fetcher; transport?: never }
+    | { transport: Transport; fetcher?: never }
+  );
 
 /**
  * The top-level React component for GraphiQL, intended to encompass the entire
@@ -61,7 +94,8 @@ export interface GraphiQLProps
  */
 const GraphiQL_: FC<GraphiQLProps> = ({
   maxHistoryLength,
-  plugins = [HISTORY_PLUGIN],
+  containerRef: providedContainerRef,
+  plugins = DEFAULT_PLUGINS,
   referencePlugin = DOC_EXPLORER_PLUGIN,
   onEditQuery,
   onEditVariables,
@@ -73,22 +107,12 @@ const GraphiQL_: FC<GraphiQLProps> = ({
   forcedTheme,
   confirmCloseTab,
   className,
+  portalContainer,
+  brand,
 
   children,
   ...props
 }) => {
-  // @ts-expect-error -- Prop is removed
-  if (props.toolbar?.additionalContent) {
-    throw new TypeError(
-      'The `toolbar.additionalContent` prop has been removed. Use render props on `GraphiQL.Toolbar` component instead.',
-    );
-  }
-  // @ts-expect-error -- Prop is removed
-  if (props.toolbar?.additionalComponent) {
-    throw new TypeError(
-      'The `toolbar.additionalComponent` prop has been removed. Use render props on `GraphiQL.Toolbar` component instead.',
-    );
-  }
   // @ts-expect-error -- Prop is removed
   if (props.keyMap) {
     throw new TypeError(
@@ -99,7 +123,10 @@ const GraphiQL_: FC<GraphiQLProps> = ({
   if (props.readOnly) {
     throw new TypeError('The `readOnly` prop has been removed.');
   }
+  const defaultContainerRef = useRef<HTMLDivElement>(null);
+  const containerRef = providedContainerRef ?? defaultContainerRef;
   const interfaceProps: GraphiQLInterfaceProps = {
+    containerRef,
     // TODO check if `showPersistHeadersSettings` prop is needed, or we can just use `shouldPersistHeaders` instead
     showPersistHeadersSettings:
       showPersistHeadersSettings ?? props.shouldPersistHeaders !== false,
@@ -112,11 +139,13 @@ const GraphiQL_: FC<GraphiQLProps> = ({
     forcedTheme,
     confirmCloseTab,
     className,
+    portalContainer,
+    brand,
   };
   const hasHistoryPlugin = plugins.includes(HISTORY_PLUGIN);
   const HistoryToUse = hasHistoryPlugin ? HistoryStore : Fragment;
-  const DocExplorerToUse =
-    referencePlugin === DOC_EXPLORER_PLUGIN ? DocExplorerStore : Fragment;
+  const hasDocExplorer = referencePlugin === DOC_EXPLORER_PLUGIN;
+  const DocExplorerToUse = hasDocExplorer ? DocExplorerStore : Fragment;
 
   return (
     <GraphiQLProvider
@@ -125,7 +154,9 @@ const GraphiQL_: FC<GraphiQLProps> = ({
       {...props}
     >
       <HistoryToUse {...(hasHistoryPlugin && { maxHistoryLength })}>
-        <DocExplorerToUse>
+        <DocExplorerToUse
+          {...(hasDocExplorer && { shortcutTarget: containerRef })}
+        >
           <GraphiQLInterface {...interfaceProps}>{children}</GraphiQLInterface>
         </DocExplorerToUse>
       </HistoryToUse>
@@ -150,10 +181,13 @@ export interface GraphiQLInterfaceProps
     AddSuffix<Pick<HeaderEditorProps, 'onEdit'>, 'Headers'>,
     Pick<ResponseEditorProps, 'responseTooltip'>,
     Pick<
-      ComponentPropsWithoutRef<typeof Sidebar>,
+      ComponentPropsWithoutRef<typeof ActivityBar>,
       'forcedTheme' | 'showPersistHeadersSettings'
-    > {
+    >,
+    Pick<ComponentPropsWithoutRef<typeof TopBar>, 'brand'> {
   children?: ReactNode;
+  /** Ref to the GraphiQL interface container. */
+  containerRef?: RefObject<HTMLDivElement | null>;
   /**
    * Set the default state for the editor tools.
    * - `false` hides the editor tools
@@ -175,6 +209,14 @@ export interface GraphiQLInterfaceProps
   className?: string;
 
   /**
+   * The element that hosts dialogs, menus, and tooltips. When omitted or `null`,
+   * overlays render inside GraphiQL's container. External overlays follow
+   * GraphiQL's appearance settings unless the host is already inside a
+   * `.graphiql-theme` or `.graphiql-container` scope.
+   */
+  portalContainer?: HTMLElement | null;
+
+  /**
    * When the user clicks a close tab button, this function is invoked with
    * the index of the tab that is about to be closed. It can return a promise
    * that should resolve to `true` (meaning the tab may be closed) or `false`
@@ -190,43 +232,105 @@ type ButtonHandler = MouseEventHandler<HTMLButtonElement>;
 
 const LABEL = {
   newTab: 'New tab',
+  prettify: 'Prettify editors',
+  merge: 'Merge fragments',
+  copy: 'Copy operation',
+  save: 'Save operation',
 };
 
-export function GraphiQLInterface({
+// Keep in sync with `KEY_MAP` in `@graphiql/react`. Prettify, merge, and copy
+// are bound to Ctrl on every platform; save uses Cmd on macOS.
+const SHORTCUT: Record<
+  'prettify' | 'merge' | 'copy' | 'save',
+  KeycapHintProps['keys']
+> = {
+  prettify: [MODIFIER.Shift, MODIFIER.Ctrl, 'P'],
+  merge: [MODIFIER.Shift, MODIFIER.Ctrl, 'M'],
+  copy: [MODIFIER.Shift, MODIFIER.Ctrl, 'C'],
+  save: [MODIFIER.Meta, 'S'],
+};
+
+function withShortcut(label: string, keys: KeycapHintProps['keys']): ReactNode {
+  return (
+    <span className="graphiql-tooltip-shortcut">
+      <span>{label}</span>
+      <KeycapHint keys={keys} ariaLabel={`${label} shortcut`} />
+    </span>
+  );
+}
+
+export const GraphiQLInterface: FC<GraphiQLInterfaceProps> = ({
   forcedTheme,
-  isHeadersEditorEnabled = true,
   defaultEditorToolsVisibility,
+  isHeadersEditorEnabled = true,
   children: $children,
+  containerRef: providedContainerRef,
   confirmCloseTab,
   className,
+  portalContainer,
   onEditQuery,
   onEditVariables,
   onEditHeaders,
   responseTooltip,
   showPersistHeadersSettings,
-}: GraphiQLInterfaceProps) {
-  const { addTab, moveTab, closeTab, changeTab, setVisiblePlugin } =
-    useGraphiQLActions();
+  brand,
+}) => {
+  const {
+    addTab,
+    moveTab,
+    closeTab,
+    changeTab,
+    setVisiblePlugin,
+    saveQuery,
+    copyQuery,
+    prettifyEditors,
+    mergeQuery,
+  } = useGraphiQLActions();
   const {
     initialVariables,
     initialHeaders,
     tabs,
     activeTabIndex,
-    isFetching,
     visiblePlugin,
+    operations,
+    plugins,
+    saveHandlers,
+    savingTabIds,
+    saveError,
   } = useGraphiQL(
     pick(
       'initialVariables',
       'initialHeaders',
       'tabs',
       'activeTabIndex',
-      'isFetching',
       'visiblePlugin',
+      'operations',
+      'plugins',
+      'saveHandlers',
+      'savingTabIds',
+      'saveError',
     ),
+  );
+  const canSave = saveHandlers.size > 0;
+  const isSaving = Boolean(
+    tabs[activeTabIndex] && savingTabIds.has(tabs[activeTabIndex]!.id),
   );
   const hasMonaco = useMonaco(state => Boolean(state.monaco));
 
-  const PluginContent = visiblePlugin?.content;
+  const defaultContainerRef = useRef<HTMLDivElement>(null);
+  const containerRef = providedContainerRef ?? defaultContainerRef;
+  const [defaultPortalContainer, setDefaultPortalContainer] =
+    useState<HTMLDivElement | null>(null);
+  const setContainerRef = (node: HTMLDivElement | null) => {
+    containerRef.current = node;
+    setDefaultPortalContainer(node);
+  };
+  const { resolvedTheme, density, fontSize } =
+    useGraphiQLSettings(containerRef);
+  const [portalScope, setPortalScope] = useState<HTMLDivElement | null>(null);
+  const needsPortalScope =
+    portalContainer &&
+    !portalContainer.closest('.graphiql-theme, .graphiql-container');
 
   const {
     hiddenElement: pluginHiddenElement,
@@ -276,36 +380,12 @@ export function GraphiQLInterface({
     storageKey: 'secondaryEditorFlex',
   });
 
-  const [activeSecondaryEditor, setActiveSecondaryEditor] = useState<
-    'variables' | 'headers'
-  >(() => {
-    if (
-      defaultEditorToolsVisibility === 'variables' ||
-      defaultEditorToolsVisibility === 'headers'
-    ) {
-      return defaultEditorToolsVisibility;
-    }
-    return !initialVariables && initialHeaders && isHeadersEditorEnabled
-      ? 'headers'
-      : 'variables';
-  });
-
-  const { logo, toolbar, footer, children } = Children.toArray(
-    $children,
-  ).reduce<{
-    logo?: ReactNode;
-    toolbar?: ReactNode;
+  const { footer, children } = Children.toArray($children).reduce<{
     footer?: ReactNode;
     children: ReactNode[];
   }>(
     (acc, curr) => {
       switch (getChildComponentType(curr)) {
-        case GraphiQL.Logo:
-          acc.logo = curr;
-          break;
-        case GraphiQL.Toolbar:
-          acc.toolbar = curr;
-          break;
         case GraphiQL.Footer:
           acc.footer = curr;
           break;
@@ -315,25 +395,20 @@ export function GraphiQLInterface({
       return acc;
     },
     {
-      logo: <GraphiQL.Logo />,
-      toolbar: <GraphiQL.Toolbar />,
       children: [],
     },
   );
 
-  function onClickReference() {
-    if (pluginHiddenElement === 'first') {
+  // `visiblePlugin` and the pane's collapsed state are separate: the store
+  // tracks which plugin is active, while `useDragResize` owns the pane width.
+  // Reveal the pane whenever a plugin becomes visible through any path that
+  // doesn't manage the drag-resize state itself (the ⌘K shortcut, the
+  // `visiblePlugin` prop, or a plugin calling `setVisiblePlugin` directly).
+  useEffect(() => {
+    if (visiblePlugin && pluginHiddenElement === 'first') {
       setPluginHiddenElement(null);
     }
-  }
-
-  const handleToolsTabClick: ButtonHandler = event => {
-    if (editorToolsHiddenElement === 'second') {
-      setEditorToolsHiddenElement(null);
-    }
-    const tabName = event.currentTarget.dataset.name as 'variables' | 'headers';
-    setActiveSecondaryEditor(tabName);
-  };
+  }, [visiblePlugin, pluginHiddenElement, setPluginHiddenElement]);
 
   const toggleEditorTools: ButtonHandler = () => {
     setEditorToolsHiddenElement(
@@ -365,59 +440,16 @@ export function GraphiQLInterface({
     editorToolsHiddenElement === 'second' ? ChevronUpIcon : ChevronDownIcon;
 
   const editors = (
-    <div className="graphiql-editors" ref={editorFirstRef}>
+    <div className="graphiql-editors">
       <section
         className="graphiql-query-editor"
         aria-label="Operation Editor"
         ref={editorToolsFirstRef}
       >
-        {hasMonaco ? (
-          <QueryEditor
-            onClickReference={onClickReference}
-            onEdit={onEditQuery}
-          />
-        ) : (
-          <Spinner />
-        )}
-
-        <div
-          className="graphiql-toolbar"
-          role="toolbar"
-          aria-label="Editor Commands"
-        >
-          <ExecuteButton />
-          {toolbar}
-        </div>
+        {hasMonaco ? <QueryEditor onEdit={onEditQuery} /> : <Spinner />}
       </section>
 
       <div ref={editorToolsDragBarRef} className="graphiql-editor-tools">
-        <UnStyledButton
-          type="button"
-          className={cn(
-            activeSecondaryEditor === 'variables' &&
-              editorToolsHiddenElement !== 'second' &&
-              'active',
-          )}
-          onClick={handleToolsTabClick}
-          data-name="variables"
-        >
-          Variables
-        </UnStyledButton>
-        {isHeadersEditorEnabled && (
-          <UnStyledButton
-            type="button"
-            className={cn(
-              activeSecondaryEditor === 'headers' &&
-                editorToolsHiddenElement !== 'second' &&
-                'active',
-            )}
-            onClick={handleToolsTabClick}
-            data-name="headers"
-          >
-            Headers
-          </UnStyledButton>
-        )}
-
         <Tooltip label={editorToolsText}>
           <UnStyledButton
             type="button"
@@ -435,21 +467,22 @@ export function GraphiQLInterface({
 
       <section
         className="graphiql-editor-tool"
-        aria-label={
-          activeSecondaryEditor === 'variables' ? 'Variables' : 'Headers'
-        }
+        aria-label="Variables and Headers"
         ref={editorToolsSecondRef}
       >
-        <VariableEditor
-          className={activeSecondaryEditor === 'variables' ? '' : 'hidden'}
-          onEdit={onEditVariables}
+        <VarHeadersStrip
+          defaultTab={((d: typeof defaultEditorToolsVisibility) => {
+            if (d === 'variables' || d === 'headers') {
+              return d;
+            }
+            return !initialVariables && initialHeaders && isHeadersEditorEnabled
+              ? 'headers'
+              : 'variables';
+          })(defaultEditorToolsVisibility)}
+          headersEditorEnabled={isHeadersEditorEnabled}
+          onEditVariables={onEditVariables}
+          onEditHeaders={onEditHeaders}
         />
-        {isHeadersEditorEnabled && (
-          <HeaderEditor
-            className={activeSecondaryEditor === 'headers' ? '' : 'hidden'}
-            onEdit={onEditHeaders}
-          />
-        )}
       </section>
     </div>
   );
@@ -458,94 +491,226 @@ export function GraphiQLInterface({
 
   return (
     <Tooltip.Provider>
-      <div className={cn('graphiql-container', className)}>
-        <Sidebar
-          forcedTheme={forcedTheme}
-          showPersistHeadersSettings={showPersistHeadersSettings}
-          setHiddenElement={setPluginHiddenElement}
-        />
-        <div className="graphiql-main">
+      {needsPortalScope &&
+        createPortal(
           <div
-            ref={pluginFirstRef}
-            className="graphiql-plugin"
-            style={{
-              // Make sure the container shrinks when containing long
-              // non-breaking texts
-              minWidth: '200px',
-            }}
-          >
-            {PluginContent && <PluginContent />}
-          </div>
-          {visiblePlugin && (
-            <div
-              className="graphiql-horizontal-drag-bar"
-              ref={pluginDragBarRef}
+            ref={setPortalScope}
+            className="graphiql-theme"
+            style={{ display: 'contents' }}
+            data-theme={resolvedTheme}
+            data-density={density}
+            data-font-size={fontSize}
+          />,
+          portalContainer,
+        )}
+      <PortalProvider
+        container={
+          needsPortalScope
+            ? portalScope
+            : (portalContainer ?? defaultPortalContainer)
+        }
+      >
+        <div
+          ref={setContainerRef}
+          className={clsx('graphiql-container', className)}
+        >
+          <TopBar brand={brand} />
+          <div className="graphiql-body">
+            <ActivityBar
+              forcedTheme={forcedTheme}
+              showPersistHeadersSettings={showPersistHeadersSettings}
+              setHiddenElement={setPluginHiddenElement}
             />
-          )}
-          <div ref={pluginSecondRef} className="graphiql-sessions">
-            <div className="graphiql-session-header">
-              <Tabs
-                ref={tabContainerRef}
-                values={tabs}
-                onReorder={moveTab}
-                aria-label="Select active operation"
-                className="no-scrollbar"
-              >
-                {tabs.map((tab, index, arr) => (
-                  <Tab
-                    key={tab.id}
-                    // Prevent overscroll over container
-                    dragConstraints={tabContainerRef}
-                    value={tab}
-                    isActive={index === activeTabIndex}
-                  >
-                    <Tab.Button
-                      aria-controls="graphiql-session"
-                      id={`graphiql-session-tab-${index}`}
-                      title={tab.title}
-                      onClick={handleTabClick}
+            <div className="graphiql-main">
+              <div ref={pluginFirstRef} className="graphiql-plugin">
+                <SidePanel />
+              </div>
+              {visiblePlugin && (
+                <div
+                  className="graphiql-horizontal-drag-bar"
+                  ref={pluginDragBarRef}
+                />
+              )}
+              <div ref={pluginSecondRef} className="graphiql-sessions">
+                <div className="graphiql-session-row">
+                  <div ref={editorFirstRef} className="graphiql-editor-column">
+                    <div className="graphiql-session-header">
+                      <Tabs
+                        ref={tabContainerRef}
+                        values={tabs}
+                        onReorder={moveTab}
+                        aria-label="Select active operation"
+                        className="no-scrollbar"
+                      >
+                        {tabs.map((tab, index) => {
+                          const isActive = index === activeTabIndex;
+                          // For the active tab, surface how many other operations the
+                          // document holds alongside the one the cursor is in. Only
+                          // when the active operation is named, so the title reads as
+                          // `<name> +N`; an anonymous active operation has no name to
+                          // anchor the count to.
+                          const otherOperations =
+                            isActive && tab.operationName && operations
+                              ? operations.length - 1
+                              : 0;
+                          const tabTitle =
+                            otherOperations > 0
+                              ? `${tab.title} +${otherOperations}`
+                              : tab.title;
+                          return (
+                            <Tab
+                              key={tab.id}
+                              // Prevent overscroll over container
+                              dragConstraints={tabContainerRef}
+                              value={tab}
+                              isActive={isActive}
+                              isDirty={
+                                canSave &&
+                                tab.lastSavedQuery !== null &&
+                                tab.query !== tab.lastSavedQuery
+                              }
+                            >
+                              <Tab.Button
+                                aria-controls="graphiql-session"
+                                id={`graphiql-session-tab-${index}`}
+                                title={tabTitle}
+                                onClick={handleTabClick}
+                              >
+                                {tabTitle}
+                              </Tab.Button>
+                              {tabs.length > 1 && (
+                                <Tab.Close onClick={handleTabClose} />
+                              )}
+                            </Tab>
+                          );
+                        })}
+                      </Tabs>
+                      <Tooltip label={LABEL.newTab}>
+                        <UnStyledButton
+                          type="button"
+                          className="graphiql-tab-add"
+                          onClick={addTab}
+                          aria-label={LABEL.newTab}
+                        >
+                          <PlusIcon aria-hidden="true" />
+                        </UnStyledButton>
+                      </Tooltip>
+                      <div className="graphiql-tab-strip-actions">
+                        <Tooltip
+                          label={withShortcut(
+                            LABEL.prettify,
+                            SHORTCUT.prettify,
+                          )}
+                        >
+                          <UnStyledButton
+                            type="button"
+                            className="graphiql-tab-strip-action"
+                            onClick={prettifyEditors}
+                            aria-label={LABEL.prettify}
+                          >
+                            <PrettifyIcon aria-hidden="true" />
+                          </UnStyledButton>
+                        </Tooltip>
+                        <Tooltip
+                          label={withShortcut(LABEL.merge, SHORTCUT.merge)}
+                        >
+                          <UnStyledButton
+                            type="button"
+                            className="graphiql-tab-strip-action"
+                            onClick={mergeQuery}
+                            aria-label={LABEL.merge}
+                          >
+                            <MergeIcon aria-hidden="true" />
+                          </UnStyledButton>
+                        </Tooltip>
+                        <Tooltip
+                          label={withShortcut(LABEL.copy, SHORTCUT.copy)}
+                        >
+                          <UnStyledButton
+                            type="button"
+                            className="graphiql-tab-strip-action"
+                            onClick={copyQuery}
+                            aria-label={LABEL.copy}
+                          >
+                            <CopyIcon aria-hidden="true" />
+                          </UnStyledButton>
+                        </Tooltip>
+                        {canSave && (
+                          <Tooltip
+                            label={
+                              isSaving
+                                ? 'Saving operation'
+                                : withShortcut(LABEL.save, SHORTCUT.save)
+                            }
+                          >
+                            <UnStyledButton
+                              type="button"
+                              className="graphiql-tab-strip-action"
+                              onClick={saveQuery}
+                              aria-label={
+                                isSaving ? 'Saving operation' : LABEL.save
+                              }
+                              aria-busy={isSaving}
+                            >
+                              {isSaving ? (
+                                <Spinner
+                                  className="graphiql-tab-save-spinner"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <SaveIcon aria-hidden="true" />
+                              )}
+                            </UnStyledButton>
+                          </Tooltip>
+                        )}
+                        {saveError && (
+                          <span
+                            className="graphiql-save-error"
+                            role="alert"
+                            title={saveError}
+                          >
+                            Save failed: {saveError}
+                          </span>
+                        )}
+                        {plugins.map(plugin =>
+                          plugin.sessionActions ? (
+                            <plugin.sessionActions key={plugin.title} />
+                          ) : null,
+                        )}
+                      </div>
+                    </div>
+                    <div
+                      role="region"
+                      id="graphiql-session" // used by aria-controls="graphiql-session"
+                      aria-labelledby={`${TAB_CLASS_PREFIX}${activeTabIndex}`}
                     >
-                      {tab.title}
-                    </Tab.Button>
-                    {arr.length > 1 && <Tab.Close onClick={handleTabClose} />}
-                  </Tab>
-                ))}
-              </Tabs>
-              <Tooltip label={LABEL.newTab}>
-                <UnStyledButton
-                  type="button"
-                  className="graphiql-tab-add"
-                  onClick={addTab}
-                  aria-label={LABEL.newTab}
-                >
-                  <PlusIcon aria-hidden="true" />
-                </UnStyledButton>
-              </Tooltip>
-              {logo}
-            </div>
-            <div
-              role="tabpanel"
-              id="graphiql-session" // used by aria-controls="graphiql-session"
-              aria-labelledby={`${TAB_CLASS_PREFIX}${activeTabIndex}`}
-            >
-              {editors}
-              <div
-                className="graphiql-horizontal-drag-bar"
-                ref={editorDragBarRef}
-              />
-              <div className="graphiql-response" ref={editorSecondRef}>
-                {isFetching && <Spinner />}
-                <ResponseEditor responseTooltip={responseTooltip} />
-                {footer}
+                      {editors}
+                    </div>
+                  </div>
+                  <div
+                    className="graphiql-horizontal-drag-bar"
+                    ref={editorDragBarRef}
+                  />
+                  <div
+                    ref={editorSecondRef}
+                    className="graphiql-response-column"
+                  >
+                    <div className="graphiql-response">
+                      <ResponseEditor responseTooltip={responseTooltip} />
+                      {footer}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          <StatusBar />
         </div>
-      </div>
-      {children}
+        {children}
+      </PortalProvider>
     </Tooltip.Provider>
   );
-}
+};
 
 function getChildComponentType(child: ReactNode) {
   if (
@@ -560,7 +725,5 @@ function getChildComponentType(child: ReactNode) {
 
 // Export main windows/panes to be used separately if desired.
 export const GraphiQL = Object.assign(GraphiQL_, {
-  Logo: GraphiQLLogo,
-  Toolbar: GraphiQLToolbar,
   Footer: GraphiQLFooter,
 });
