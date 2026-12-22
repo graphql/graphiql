@@ -68,6 +68,13 @@ describe('command-line arguments', { timeout: 15_000 }, () => {
     expect(result.stderr).toBe('');
   });
 
+  it('reports no diagnostics for comma-only input', () => {
+    const result = run('validate', '--text', ',,,');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe('{}');
+    expect(result.stderr).toBe('');
+  });
+
   it('preserves client error output and exit status', () => {
     const result = run(
       'autocomplete',

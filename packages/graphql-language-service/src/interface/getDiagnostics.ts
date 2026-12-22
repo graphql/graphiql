@@ -66,6 +66,11 @@ export function getDiagnostics(
   externalFragments?: FragmentDefinitionNode[] | string,
   options?: GraphQLLanguageServiceOptions,
 ): Array<Diagnostic> {
+  // External fragments can introduce diagnostics outside an empty editor.
+  if (isEmptyDocument(query)) {
+    return [];
+  }
+
   let ast = null;
   let fragments = '';
   if (externalFragments) {
@@ -78,11 +83,6 @@ export function getDiagnostics(
           );
   }
   const enhancedQuery = fragments ? `${query}\n\n${fragments}` : query;
-  // Parsing a document that only contains ignored tokens (comments,
-  // whitespace and commas) fails with a bogus 'Unexpected <EOF>' error.
-  if (isEmptyDocument(enhancedQuery)) {
-    return [];
-  }
   try {
     ast = parseDocument(enhancedQuery, options);
   } catch (error) {

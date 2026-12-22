@@ -103,6 +103,10 @@ graphql-lsp server --schema=localhost:3000
 The node executable contains several commands: `server` and the command-line
 language service methods (`validate`, `autocomplete`, `outline`).
 
+`graphql-lsp validate` reports the same diagnostics as `getDiagnostics`. Files
+containing only comments, whitespace, commas or a byte order mark produce no
+diagnostics (`{}`). The GraphQL parser still requires at least one definition.
+
 ### CLI Options
 
 ```
