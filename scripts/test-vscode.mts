@@ -24,9 +24,6 @@ import {
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { minimumVSCodeVersion, minimumNodeVersion, assertRuntimeEvidence } =
   createRequire(import.meta.url)('./vscode-tests/runtime.cjs');
-const { installVSIX } = createRequire(import.meta.url)(
-  './vscode-tests/install.cjs',
-);
 const { values } = parseArgs({
   options: {
     version: { type: 'string', default: 'minimum' },
@@ -238,6 +235,9 @@ try {
             profile,
             '--extensions-dir',
             extensions,
+            // Avoid a late telemetry import racing CLI shutdown on VS Code 1.104.0.
+            // https://github.com/microsoft/vscode/issues/256031
+            '--disable-telemetry',
             '--install-extension',
             vsix.path,
             '--force',
@@ -260,17 +260,15 @@ try {
             );
           } else {
             // The shipped launcher knows versioned Windows layouts and legacy flags.
-            result = await installVSIX(requestedVersion, vsix.path, () =>
-              runVSCodeCommand(args, {
-                version: requestedVersion,
-                cachePath: join(root, '.vscode-test'),
-                spawn: {
-                  cwd: directory,
-                  env: { ...process.env, NODE_PATH: '' },
-                  timeout: 180_000,
-                },
-              }),
-            );
+            result = await runVSCodeCommand(args, {
+              version: requestedVersion,
+              cachePath: join(root, '.vscode-test'),
+              spawn: {
+                cwd: directory,
+                env: { ...process.env, NODE_PATH: '' },
+                timeout: 180_000,
+              },
+            });
           }
           process.stdout.write(result.stdout);
         }
