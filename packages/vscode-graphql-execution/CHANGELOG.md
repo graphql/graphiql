@@ -1,5 +1,45 @@
 # vscode-graphql-execution
 
+## 2.0.0
+
+### Major Changes
+
+- [#4761](https://github.com/graphql/graphiql/pull/4761) [`346502f`](https://github.com/graphql/graphiql/commit/346502f17ff245ae7f8ea77a73b2e5a037441d39) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Require VS Code 1.104.0 or later and its Node.js 22.18.0 or newer extension host for language features, inline execution, and syntax highlighting. All three extensions share this minimum. Upgrade VS Code to use these releases; installing a newer system Node does not upgrade the extension host.
+  
+  The language extension also includes the Astro compiler's WebAssembly file in its VSIX, restoring embedded GraphQL completion in Astro files.
+
+### Patch Changes
+
+- [#4818](https://github.com/graphql/graphiql/pull/4818) [`bc94b7a`](https://github.com/graphql/graphiql/commit/bc94b7a1f5b761799b5f070da53648da53d690e8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Publish the extensions to the VS Code Marketplace and Open VSX using OIDC trusted publishing.
+
+- [#4826](https://github.com/graphql/graphiql/pull/4826) [`5181ddb`](https://github.com/graphql/graphiql/commit/5181ddb2809331822e65e8220e2f5f7748b6dba0) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update the bundled GraphQL runtime to 17.1.0. Empty selection sets follow GraphQL 17.1's parsing rules. Projects using GraphQL 16 remain supported.
+
+## 1.0.1
+
+### Patch Changes
+
+- [#4734](https://github.com/graphql/graphiql/pull/4734) [`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Update dependencies, including upstream security fixes.
+
+- [#4734](https://github.com/graphql/graphiql/pull/4734) [`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Fix subscription startup in the bundled execution extension by passing the Node.js WebSocket constructor to the client.
+
+## 1.0.0
+
+### Major Changes
+
+- [#4478](https://github.com/graphql/graphiql/pull/4478) [`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Update the extensions' bundled GraphQL.js runtime to 16.14.2. GraphQL.js is included in each extension rather than supplied as a peer dependency; updating the extension does not require installing or upgrading `graphql` in your project.
+
+## 1.0.0-rc.0
+
+### Patch Changes
+
+- [#4595](https://github.com/graphql/graphiql/pull/4595) [`bcd13dc`](https://github.com/graphql/graphiql/commit/bcd13dca46e2bb75837b33fce9f574712c669457) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Move the GraphiQL 6 package family from beta to release candidate versions.
+
+## 1.0.0-beta.0
+
+### Major Changes
+
+- [#4478](https://github.com/graphql/graphiql/pull/4478) [`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - GraphQL.js 15 and 16.0–16.10 are no longer supported peer dependencies. The supported range is `^16.11.0 || ^17.0.0`. GraphQL.js 16.11 fixes OneOf input validation for nullable variables and tightens input-object coercion to reject arrays, giving GraphiQL 6 a correct baseline for OneOf inputs. Upgrade `graphql` before upgrading these packages.
+
 ## 0.3.7
 
 ### Patch Changes

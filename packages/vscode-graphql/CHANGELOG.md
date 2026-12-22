@@ -1,5 +1,78 @@
 # Change Log
 
+## 2.0.0
+
+### Major Changes
+
+- [#4761](https://github.com/graphql/graphiql/pull/4761) [`346502f`](https://github.com/graphql/graphiql/commit/346502f17ff245ae7f8ea77a73b2e5a037441d39) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Require VS Code 1.104.0 or later and its Node.js 22.18.0 or newer extension host for language features, inline execution, and syntax highlighting. All three extensions share this minimum. Upgrade VS Code to use these releases; installing a newer system Node does not upgrade the extension host.
+  
+  The language extension also includes the Astro compiler's WebAssembly file in its VSIX, restoring embedded GraphQL completion in Astro files.
+
+- [#4533](https://github.com/graphql/graphiql/pull/4533) [`cdf7e3f`](https://github.com/graphql/graphiql/commit/cdf7e3f489eb6fc97c069d8e8243b90b4423b8b3) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update the language client to version 10. The GraphQL extension now requires VS Code 1.91 or newer; users on older versions can continue using the previous extension release.
+
+### Patch Changes
+
+- [#4818](https://github.com/graphql/graphiql/pull/4818) [`bc94b7a`](https://github.com/graphql/graphiql/commit/bc94b7a1f5b761799b5f070da53648da53d690e8) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Publish the extensions to the VS Code Marketplace and Open VSX using OIDC trusted publishing.
+
+- [#4826](https://github.com/graphql/graphiql/pull/4826) [`5181ddb`](https://github.com/graphql/graphiql/commit/5181ddb2809331822e65e8220e2f5f7748b6dba0) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update the bundled GraphQL runtime to 17.1.0. Empty selection sets follow GraphQL 17.1's parsing rules. Projects using GraphQL 16 remain supported.
+- Updated dependencies [[`37dce7c`](https://github.com/graphql/graphiql/commit/37dce7c0de6a43c9c51ad02c70243074f29f0a0d), [`7ec5c16`](https://github.com/graphql/graphiql/commit/7ec5c16793f841c056f5c53ab9b7b097879b5183)]:
+  - graphql-language-service-server@4.0.0
+
+## 1.0.1
+
+### Patch Changes
+
+- [#4734](https://github.com/graphql/graphiql/pull/4734) [`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Update dependencies, including upstream security fixes.
+- Updated dependencies [[`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06)]:
+  - graphql-language-service-server@3.0.1
+
+## 1.0.0
+
+### Major Changes
+
+- [#4478](https://github.com/graphql/graphiql/pull/4478) [`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Update the extensions' bundled GraphQL.js runtime to 16.14.2. GraphQL.js is included in each extension rather than supplied as a peer dependency; updating the extension does not require installing or upgrading `graphql` in your project.
+
+### Patch Changes
+
+- Updated dependencies [[`4225e29`](https://github.com/graphql/graphiql/commit/4225e29ebea023591aeb5c54a84cf98b226f6df7), [`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109)]:
+  - graphql-language-service-server@3.0.0
+
+## 1.0.0-rc.1
+
+### Patch Changes
+
+- [#4474](https://github.com/graphql/graphiql/pull/4474) [`a539b83`](https://github.com/graphql/graphiql/commit/a539b83cac07d3987a8098346b1647a0ddec67f4) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Restore caret ranges for internal GraphiQL dependencies. The RC versions sort after the stale canary and `next` versions that beta ranges selected, so the exact pins from the beta cycle are no longer necessary.
+
+- Updated dependencies [[`a539b83`](https://github.com/graphql/graphiql/commit/a539b83cac07d3987a8098346b1647a0ddec67f4)]:
+  - graphql-language-service-server@3.0.0-rc.1
+
+## 1.0.0-rc.0
+
+### Patch Changes
+
+- [#4595](https://github.com/graphql/graphiql/pull/4595) [`bcd13dc`](https://github.com/graphql/graphiql/commit/bcd13dca46e2bb75837b33fce9f574712c669457) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Move the GraphiQL 6 package family from beta to release candidate versions.
+
+- Updated dependencies [[`bcd13dc`](https://github.com/graphql/graphiql/commit/bcd13dca46e2bb75837b33fce9f574712c669457)]:
+  - graphql-language-service-server@3.0.0-rc.0
+
+## 1.0.0-beta.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - graphql-language-service-server@3.0.0-beta.1
+
+## 1.0.0-beta.0
+
+### Major Changes
+
+- [#4478](https://github.com/graphql/graphiql/pull/4478) [`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - GraphQL.js 15 and 16.0–16.10 are no longer supported peer dependencies. The supported range is `^16.11.0 || ^17.0.0`. GraphQL.js 16.11 fixes OneOf input validation for nullable variables and tightens input-object coercion to reject arrays, giving GraphiQL 6 a correct baseline for OneOf inputs. Upgrade `graphql` before upgrading these packages.
+
+### Patch Changes
+
+- Updated dependencies [[`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109)]:
+  - graphql-language-service-server@3.0.0-beta.0
+
 ## 0.13.5
 
 ### Patch Changes

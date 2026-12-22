@@ -1,0 +1,155 @@
+.graphiql-doc-explorer-fields-list {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: var(--px-4) 0;
+}
+
+/* Section header — "FIELDS · N" */
+.graphiql-doc-explorer-fields-list-header {
+  display: flex;
+  align-items: center;
+  gap: var(--px-6);
+  padding: var(--px-6) var(--graphiql-doc-explorer-item-inset, var(--px-16))
+    var(--px-4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: oklch(var(--fg-subtle));
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--font-weight-semibold, 600);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: 100%;
+  text-align: left;
+
+  & svg {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: oklch(var(--fg-muted));
+  }
+
+  &:focus-visible {
+    outline: 2px solid oklch(var(--accent-blue));
+    outline-offset: -2px;
+  }
+}
+
+.graphiql-doc-explorer-fields-list-count {
+  color: oklch(var(--fg-dim));
+  font-weight: var(--font-weight-medium);
+}
+
+.graphiql-doc-explorer-fields-list-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Individual field row. The row is a plain container: the field name inside it
+   is the button, and its hit area is stretched over the whole row below, so the
+   type links can be real links next to it instead of nested inside a button. */
+.graphiql-doc-explorer-field-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-4);
+  /* The row used to be a button, which resets this; keep the rows the same height. */
+  line-height: normal;
+  padding-block: 5px;
+  padding-inline: calc(
+      var(--graphiql-doc-explorer-item-inset, var(--px-16)) + var(--px-8)
+    )
+    var(--graphiql-doc-explorer-item-inset, var(--px-12));
+  background: transparent;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background var(--transition-fast);
+
+  &:hover {
+    background: oklch(var(--bg-subtle));
+  }
+}
+
+/* Active row — blue accent, reserved for the selected field */
+.graphiql-doc-explorer-field-row--active {
+  background: oklch(var(--accent-blue) / 0.08);
+  border-left-color: oklch(var(--accent-blue));
+  margin-left: -2px;
+
+  &:hover {
+    background: oklch(var(--accent-blue) / 0.12);
+  }
+}
+
+.graphiql-doc-explorer-field-row--deprecated {
+  opacity: 0.6;
+}
+
+/* Signature line: name : type */
+.graphiql-doc-explorer-field-row-sig {
+  display: flex;
+  align-items: baseline;
+  gap: var(--px-6);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-mono);
+}
+
+.graphiql-doc-explorer-field-row-name {
+  padding: 0;
+  background: transparent;
+  border: none;
+  font: inherit;
+  color: oklch(var(--accent-green-light));
+  cursor: pointer;
+  text-align: left;
+
+  /* Stretch the hit area over the whole row. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid oklch(var(--accent-blue));
+    outline-offset: -2px;
+  }
+}
+
+.graphiql-doc-explorer-field-row-colon {
+  color: oklch(var(--fg-disabled));
+}
+
+/* The type-name anchor colors itself by category (see type-link.css); this
+   wrapper only styles the surrounding list/non-null punctuation ([, ], !). */
+.graphiql-doc-explorer-field-row-type {
+  color: oklch(var(--fg-default));
+
+  /* Keep the type links above the stretched name button. */
+  & a {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Optional description */
+.graphiql-doc-explorer-field-row-desc {
+  font-size: var(--font-size-small);
+  color: oklch(var(--fg-subtle));
+  line-height: 15px;
+}
+
+.graphiql-doc-explorer-fields-list-show-deprecated {
+  margin: var(--px-8) var(--graphiql-doc-explorer-item-inset, var(--px-16));
+}

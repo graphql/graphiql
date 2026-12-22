@@ -10,7 +10,8 @@ query queryName($foo: TestInput, $site: TestEnum = RED) {
     hasArgs(
       listEnum: [RED, GREEN, BLUE]
       int: 1
-      listFloat: [1.23, 1.3e-1, -1.35384e+3]
+      listInt: [0, -2]
+      listFloat: [1.23, 2E4, 1.3e-1, -1.35384e+3]
       boolean: true
       id: 123
       object: $foo
