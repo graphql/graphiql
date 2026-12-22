@@ -24,7 +24,7 @@ import {
   GraphiQLPlugin,
   DocsFilledIcon,
   DocsIcon,
-  isMacOs,
+  isModKeyPressed,
 } from '@graphiql/react';
 import { createStore } from 'zustand';
 import { getSchemaReference } from './schema-reference';
@@ -325,7 +325,7 @@ export const DocExplorerStore: FC<{
     const target = shortcutTarget?.current ?? document.documentElement;
     function handleKeyDown(event: KeyboardEvent) {
       const shouldOpenSearch =
-        event[isMacOs ? 'metaKey' : 'ctrlKey'] &&
+        isModKeyPressed(event) &&
         // Using `event.code` because `event.key` will trigger different character
         // in English `˚` and in French `È`
         event.code === 'KeyK';

@@ -2,7 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import {
   ActivityRail,
   Dialog,
-  isMacOs,
+  isModKeyPressed,
   SettingsDialog,
   useDragResize,
   VisuallyHidden,
@@ -35,7 +35,7 @@ export const ActivityBar: FC<ActivityBarProps> = ({
 
   useEffect(() => {
     function openSettings(event: KeyboardEvent) {
-      if ((isMacOs ? event.metaKey : event.ctrlKey) && event.key === ',') {
+      if (isModKeyPressed(event) && event.key === ',') {
         event.preventDefault();
         setShowDialog(prev => (prev === 'settings' ? null : 'settings'));
       }
