@@ -235,6 +235,9 @@ try {
             profile,
             '--extensions-dir',
             extensions,
+            // Avoid a late telemetry import racing CLI shutdown on VS Code 1.104.0.
+            // https://github.com/microsoft/vscode/issues/256031
+            '--disable-telemetry',
             '--install-extension',
             vsix.path,
             '--force',
