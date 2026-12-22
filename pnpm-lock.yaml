@@ -1404,7 +1404,7 @@ importers:
         version: link:../graphql-language-service
       minimatch:
         specifier: ^11.0.10
-        version: 11.0.10
+        version: 11.0.19
     devDependencies:
       '@typescript/native':
         specifier: npm:typescript@^7.0.2
@@ -3806,9 +3806,6 @@ packages:
   '@isaacs/cliui@9.0.0':
     resolution: {integrity: sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg==}
     engines: {node: '>=18'}
-
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
   '@isaacs/nonrecursive-glob-match@1.1.9':
     resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==}
@@ -6518,11 +6515,6 @@ packages:
     resolution: {integrity: sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==}
     engines: {node: '>=0.4.0'}
 
-  acorn@8.19.0:
-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
-    engines: {node: '>=0.4.0'}
-    hasBin: true
-
   acorn@8.19.2:
     resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
@@ -6841,10 +6833,6 @@ packages:
 
   brace-expansion@2.1.8:
     resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==}
-
-  brace-expansion@5.1.2:
-    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
-    engines: {node: 20 || >=22}
 
   brace-expansion@5.1.6:
     resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
@@ -7995,9 +7983,6 @@ packages:
     resolution: {integrity: sha512-b6suED+5/3rTpUBdG1gupIl8MPFCAMA0QXwmljLhvCUKcUvdE4gWky9zpuGCcXHOsz4J9wPGNWq6OKpmIzz3hQ==}
     hasBin: true
 
-  flatted@3.5.0:
-    resolution: {integrity: sha512-H1rcmGe7Uf0PeYcuqKoc+/0+b1QX5QEya1kPyJhx4JnZcQateq0R0MGBi6aHSPuptJ/EtnnP94/saw0M3pOJTw==}
-
   flatted@3.6.1:
     resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
 
@@ -8196,6 +8181,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.7:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
@@ -9466,10 +9452,6 @@ packages:
   minimatch@10.2.6:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
-
-  minimatch@11.0.10:
-    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
-    engines: {node: 20 || >=22}
 
   minimatch@11.0.19:
     resolution: {integrity: sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==}
@@ -14606,8 +14588,6 @@ snapshots:
 
   '@isaacs/cliui@9.0.0': {}
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
-
   '@isaacs/nonrecursive-glob-match@1.1.9': {}
 
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@typescript/typescript6@6.0.2)(vite@8.4.0(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
@@ -14823,7 +14803,7 @@ snapshots:
   '@marijn/buildtool@1.2.1(@typescript/typescript6@6.0.2)':
     dependencies:
       '@types/mocha': 9.1.1
-      acorn: 8.19.0
+      acorn: 8.19.2
       acorn-walk: 8.3.5
       rollup: 4.66.0
       rollup-plugin-dts: 6.5.1(@typescript/typescript6@6.0.2)(rollup@4.66.0)(typescript@5.9.3)
@@ -16178,9 +16158,9 @@ snapshots:
 
   '@streetsidesoftware/unindent@1.0.1': {}
 
-  '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
+  '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.2)':
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
 
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0(@babel/core@7.29.16)':
     dependencies:
@@ -16723,7 +16703,7 @@ snapshots:
     dependencies:
       '@vitest/utils': 5.1.2
       fflate: 0.8.3
-      flatted: 3.5.0
+      flatted: 3.6.1
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
@@ -17046,9 +17026,7 @@ snapshots:
 
   acorn-walk@8.3.5:
     dependencies:
-      acorn: 8.19.0
-
-  acorn@8.19.0: {}
+      acorn: 8.19.2
 
   acorn@8.19.2: {}
 
@@ -17363,10 +17341,6 @@ snapshots:
   brace-expansion@2.1.8:
     dependencies:
       balanced-match: 1.0.2
-
-  brace-expansion@5.1.2:
-    dependencies:
-      balanced-match: 4.0.4
 
   brace-expansion@5.1.6:
     dependencies:
@@ -17869,7 +17843,7 @@ snapshots:
       cspell-glob: 10.6.0
       cspell-io: 10.6.0
       cspell-lib: 10.6.0
-      flatted: 3.5.0
+      flatted: 3.6.1
       semver: 7.8.6
       tinyglobby: 0.2.17
 
@@ -18722,8 +18696,6 @@ snapshots:
 
   flat@5.0.2: {}
 
-  flatted@3.5.0: {}
-
   flatted@3.6.1: {}
 
   flru@1.0.2: {}
@@ -18936,13 +18908,13 @@ snapshots:
 
   glob@14.0.7:
     dependencies:
-      minimatch: 11.0.10
+      minimatch: 11.0.19
       minipass: 7.1.3
       path-scurry: 3.0.3
 
   glob@15.0.0:
     dependencies:
-      minimatch: 11.0.10
+      minimatch: 11.0.19
       path-scurry: 4.1.0
 
   glob@7.2.3:
@@ -20348,12 +20320,7 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.1.2
-
-  minimatch@11.0.10:
-    dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.2
+      brace-expansion: 5.1.6
 
   minimatch@11.0.19:
     dependencies:
@@ -20438,7 +20405,7 @@ snapshots:
 
   mlly@1.8.2:
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
       pathe: 2.0.3
       pkg-types: 1.3.1
       ufo: 1.6.4
@@ -22061,9 +22028,9 @@ snapshots:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
-      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
+      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.2)
       '@types/estree': 1.0.11
-      acorn: 8.19.0
+      acorn: 8.19.2
       aria-query: 5.3.1
       axobject-query: 4.1.0
       clsx: 2.1.1
@@ -22115,7 +22082,7 @@ snapshots:
   terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.19.0
+      acorn: 8.19.2
       commander: 2.20.3
       source-map-support: 0.5.21
 
@@ -22240,7 +22207,7 @@ snapshots:
       '@tsconfig/node14': 1.0.3
       '@tsconfig/node16': 1.0.4
       '@types/node': 24.19.4
-      acorn: 8.19.0
+      acorn: 8.19.2
       acorn-walk: 8.3.5
       arg: 4.1.3
       create-require: 1.1.1
@@ -22533,7 +22500,7 @@ snapshots:
   unplugin@2.3.11:
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      acorn: 8.19.0
+      acorn: 8.19.2
       picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
 
@@ -22788,7 +22755,7 @@ snapshots:
   webpack-bundle-analyzer@5.4.3:
     dependencies:
       '@discoveryjs/json-ext': 0.6.3
-      acorn: 8.19.0
+      acorn: 8.19.2
       acorn-walk: 8.3.5
       commander: 14.0.3
       escape-string-regexp: 5.0.0
