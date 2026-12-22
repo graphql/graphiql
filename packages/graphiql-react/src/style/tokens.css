@@ -107,7 +107,6 @@
 
   /* Layout dimensions (fixed; density-controlled dimensions live below) */
   --side-panel-width: 340px;
-  --session-header-height: 38.5px;
 
   /* Radii */
   --radius-sm: 4px;
@@ -130,6 +129,8 @@
   --status-bar-height: 24px;
   --rail-width: 48px;
   --tab-strip-height: 32px;
+  /* The editor actions and response picker need more room than tabs alone. */
+  --session-header-height: 40px;
   --dialog-padding-x: 16px;
   --dialog-padding-y: 16px;
   --dialog-bar-padding-y: 6px;
@@ -215,6 +216,7 @@
     --status-bar-height: 20px;
     --rail-width: 42px;
     --tab-strip-height: 26px;
+    --session-header-height: 34px;
     --dialog-padding-x: 12px;
     --dialog-padding-y: 12px;
     --dialog-bar-padding-y: 4px;
@@ -234,6 +236,7 @@
     --status-bar-height: 30px;
     --rail-width: 56px;
     --tab-strip-height: 40px;
+    --session-header-height: 48px;
     --dialog-padding-x: 20px;
     --dialog-padding-y: 20px;
     --dialog-bar-padding-y: 10px;
