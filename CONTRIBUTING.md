@@ -23,6 +23,19 @@ issue. The best way is to provide a reduced test case on jsFiddle or jsBin.
 All active development of this project happens on GitHub. We actively welcome
 your [pull requests](https://help.github.com/articles/creating-a-pull-request).
 
+### Contributor agreement
+
+After you open a PR, EasyCLA checks whether a signed
+[GraphQL Specification Membership agreement](https://github.com/graphql/graphiql#contributing-to-this-repo)
+covers the contributions. If you need to sign, follow the link in EasyCLA's
+comment. You can sign as an individual or through your employer.
+
+If authorization is still missing after three days, we'll send a reminder.
+We'll close the PR if it's still waiting for authorization 14 days after that
+reminder. If you need help or more time, leave a comment so a maintainer can
+add the `cla:hold` label to pause automatic follow-up. You're welcome to
+reopen the PR once EasyCLA clears.
+
 ### Type Prefixes
 
 [a list of type prefixes](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional#type-enum)
