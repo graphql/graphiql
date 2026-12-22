@@ -443,12 +443,10 @@ is probably an easier way to configure webpack `worker-loader` for this.
 
 ### Vite
 
-You can configure vite to load `monaco-editor` json mode and even the language
-editor worker using
-[the example for our mode](https://github.com/vdesjs/vite-plugin-monaco-editor#options)
-
-Be sure to import additional editor features and language modes manually, as the vite plugin only allows you to specify `languageWorkers`.
-See the vite example to see how to add typescript support
+Vite can load Monaco workers directly with `?worker` imports. See the
+[Vite setup for a custom worker](#custom-worker-with-vite). To use the built-in
+GraphQL worker, replace `./my-graphql.worker.ts?worker` with
+`monaco-graphql/esm/graphql.worker.js?worker`.
 
 ## Web Frameworks
 
@@ -469,19 +467,13 @@ should give you a starting point to see how to implement it with
 
 ## Custom Webworker (for passing non-static config to worker)
 
-If you want to pass a custom parser and/or validation rules, it is supported,
-however the setup is a bit more complicated.
+A custom parser or validation rule is a function, so it can't be sent to a
+worker through `postMessage`. Define it in the worker and add it to
+`createData.languageConfig` before calling `super.initialize`.
 
-You can add any `LanguageServiceConfig`
-([typedoc](https://graphiql-test.netlify.app/typedoc/modules/graphql_language_service.html#graphqllanguageconfig-1))
-configuration options you like here to `languageConfig` as below.
-
-This is because we can't pass non-static configuration to the existing worker
-programmatically, so you must import these and build the worker custom with
-those functions. Part of the (worthwhile) cost of crossing runtimes!
-
-you'll want to create your own `my-graphql.worker.ts` file, and add your custom
-config such as `schemaLoader` to `createData`:
+Create `my-graphql.worker.ts` next to your worker setup file. Call Monaco's
+`initialize` as soon as the module loads. This example requires every operation
+to have a name.
 
 ```ts
 // my-graphql.worker.ts
@@ -489,8 +481,8 @@ import type * as monaco from 'monaco-editor';
 import type { ICreateData } from 'monaco-graphql';
 // @ts-expect-error -- ignore missing types
 import { initialize } from 'monaco-editor/editor/editor.worker';
-import { GraphQLWorker } from 'monaco-graphql/esm/GraphQLWorker';
-import { GraphQLError, ValidationRule } from 'graphql';
+import { GraphQLWorker } from 'monaco-graphql/esm/GraphQLWorker.js';
+import { GraphQLError, type ValidationRule } from 'graphql';
 
 const RequireOperationNameRule: ValidationRule = context => {
   return {
@@ -519,55 +511,99 @@ class CustomGraphQLWorker extends GraphQLWorker {
 initialize((ctx: monaco.worker.IWorkerContext) => new CustomGraphQLWorker(ctx));
 ```
 
-then, in your application:
+Choose one setup below and load it before creating any editors. In GraphiQL 6,
+use it in place of the corresponding `graphiql/setup-workers/*` import. Both
+set `globalThis.MonacoEnvironment`, so loading the helper afterwards would
+replace your custom configuration.
+
+Return the custom worker for `graphql` and the JSON worker for `json`. GraphiQL
+uses the JSON worker to validate variables and headers. The default editor
+worker can't provide JSON diagnostics.
+
+### Custom worker with Vite
+
+Vite's `?worker` imports work without a Monaco plugin.
 
 ```ts
-// Vite query suffixes https://vite.dev/guide/features.html#import-with-query-suffixes
-import EditorWorker from 'monaco-editor/editor/editor.worker?worker';
-import GraphQLWorker from './my-graphql.worker?worker';
+import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
+import JsonWorker from 'monaco-editor/languages/features/json/json.worker.js?worker';
+import GraphQLWorker from './my-graphql.worker.ts?worker';
 
 globalThis.MonacoEnvironment = {
   getWorker(_workerId: string, label: string) {
-    return label === 'graphql' ? new GraphQLWorker() : new EditorWorker();
+    if (label === 'graphql') {
+      return new GraphQLWorker();
+    }
+    if (label === 'json') {
+      return new JsonWorker();
+    }
+    return new EditorWorker();
   },
 };
 ```
 
-or, if you have webpack configured for it:
+### Custom worker with webpack 5
+
+Use a separate `new Worker(new URL(...))` expression for each entry point so
+webpack can bundle all three workers.
 
 ```ts
 globalThis.MonacoEnvironment = {
   getWorker(_workerId: string, label: string) {
+    if (label === 'graphql') {
+      return new Worker(new URL('./my-graphql.worker.ts', import.meta.url));
+    }
+    if (label === 'json') {
+      return new Worker(
+        new URL(
+          'monaco-editor/languages/features/json/json.worker.js',
+          import.meta.url,
+        ),
+      );
+    }
     return new Worker(
-      new URL(
-        label === 'graphql'
-          ? './my-graphql.worker.js'
-          : 'monaco-editor/editor/editor.worker.js',
-        import.meta.url,
-      ),
+      new URL('monaco-editor/editor/editor.worker.js', import.meta.url),
     );
   },
 };
 ```
 
-with vite you just need:
+### Custom worker with esbuild
+
+Bundle the workers as separate entry points alongside your application.
+Adjust the source paths to match your project.
+
+```js
+import { build } from 'esbuild';
+
+await build({
+  entryPoints: {
+    app: 'src/app.ts',
+    'my-graphql.worker': 'src/my-graphql.worker.ts',
+    'json.worker': 'monaco-editor/languages/features/json/json.worker.js',
+    'editor.worker': 'monaco-editor/editor/editor.worker.js',
+  },
+  bundle: true,
+  format: 'esm',
+  loader: { '.ttf': 'file' },
+  outdir: 'dist',
+});
+```
+
+In `src/app.ts`, load the emitted workers relative to the application bundle.
 
 ```ts
-import { defineConfig } from 'vite';
-import monacoEditorPlugin from 'vite-plugin-monaco-editor';
-
-export default defineConfig({
-  plugins: [
-    monacoEditorPlugin({
-      customWorker: [
-        {
-          label: 'graphql',
-          entry: 'my-graphql.worker.js',
-        },
-      ],
-    }),
-  ],
-});
+globalThis.MonacoEnvironment = {
+  getWorker(_workerId: string, label: string) {
+    const path =
+      label === 'graphql'
+        ? './my-graphql.worker.js'
+        : label === 'json'
+          ? './json.worker.js'
+          : './editor.worker.js';
+    return new Worker(new URL(path, import.meta.url), { type: 'module' });
+  },
+};
 ```
 
 ## Monaco Editor Tips
