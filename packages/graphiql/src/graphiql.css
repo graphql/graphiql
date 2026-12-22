@@ -343,7 +343,7 @@ button.graphiql-tab-strip-action {
 /* A single key the short-key dialog */
 .graphiql-dialog .graphiql-key {
   background-color: oklch(var(--bg-overlay));
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-sm);
   padding: var(--px-4);
 }
 

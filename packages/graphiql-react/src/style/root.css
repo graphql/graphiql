@@ -9,10 +9,6 @@
   font-variant-ligatures: none;
 }
 
-/*
- * Radix portals (dialog, tooltip, dropdown) render inside `.graphiql-container`
- * via PortalProvider, so they inherit these variables through DOM ancestry.
- */
 .graphiql-container {
   /* DEPRECATED (v5): retained frozen for backward compatibility and the CodeMirror-based code-exporter plugin. Do not add new usages — use the OKLCH tokens in tokens.css. */
   /* Colors */
@@ -34,7 +30,6 @@
   --alpha-background-light: 0.07;
 
   /* Font */
-  --font-size-inline-code: calc(13rem / 16);
   /* Renamed off the v6 preset name `--font-size-body` (tokens.css) so this frozen v5 value stops overriding it on `.graphiql-container` at equal specificity. Only the legacy code-exporter plugin consumes it. */
   --font-size-body-legacy: calc(15rem / 16);
   --font-size-h4: calc(18rem / 16);
@@ -45,7 +40,6 @@
   --line-height: 1.5;
 
   /* Spacing */
-  --px-2: 2px;
   --px-4: 4px;
   --px-6: 6px;
   --px-8: 8px;
@@ -106,6 +100,15 @@ body.graphiql-dark .graphiql-container {
   --popover-border: 1px solid hsl(var(--color-neutral));
 }
 
+/* External portals inherit typography from the host page. */
+.graphiql-container,
+.graphiql-dialog,
+.graphiql-dropdown-content,
+.graphiql-tooltip {
+  font-weight: 400;
+  line-height: 1.5;
+}
+
 .graphiql-container,
 .graphiql-dialog {
   &,
@@ -113,8 +116,6 @@ body.graphiql-dark .graphiql-container {
     color: oklch(var(--fg-default));
     font-family: var(--font-family);
     font-size: var(--font-size-body);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height);
   }
 
   & input:where(:not(.graphiql-form-control)) {
