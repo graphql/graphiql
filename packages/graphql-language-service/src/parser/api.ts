@@ -12,6 +12,7 @@ import {
   CharacterStream,
   onlineParser,
   ContextToken,
+  RuleKinds,
   State,
   getTypeInfo,
   parseDocument,
@@ -44,47 +45,40 @@ export function runOnlineParser(
   callback: ParserCallbackFn,
   options?: GraphQLLanguageServiceOptions,
 ): ContextToken {
-  return parseOnline(queryText, callback, 'line', options);
+  return parseOnline(queryText, callback, options);
 }
 
 function parseOnline(
   queryText: string,
   callback: ParserCallbackFn,
-  breakScope: 'line' | 'document',
   options?: GraphQLLanguageServiceOptions,
+  stopOnBreak?: (state: State) => boolean,
 ): ContextToken {
   const lines = queryText.split('\n');
   const parser = onlineParser(options);
   let state = parser.startState();
   let style = '';
 
-  let stream = new CharacterStream('');
-
-  function currentToken(): ContextToken {
-    return {
-      start: stream.getStartOfToken(),
-      end: stream.getCurrentPosition(),
-      string: stream.current(),
-      state,
-      style,
-    };
-  }
+  let stream: CharacterStream = new CharacterStream('');
 
   for (let i = 0; i < lines.length; i++) {
     stream = new CharacterStream(lines[i]);
-    const emptyLine = stream.eol();
-    do {
+    if (stream.eol()) {
       style = parser.token(stream, state);
-      if (callback(stream, state, style, i) === 'BREAK') {
-        if (breakScope === 'document') {
-          return currentToken();
-        }
+    }
+    while (!stream.eol()) {
+      style = parser.token(stream, state);
+      const code = callback(stream, state, style, i);
+      if (code === 'BREAK') {
         break;
       }
-    } while (!stream.eol());
+    }
 
-    if (!emptyLine) {
-      callback(stream, state, style, i);
+    // Above while loop won't run if there is an empty line.
+    // Run the callback one more time to catch this.
+    const code = callback(stream, state, style, i);
+    if (code === 'BREAK' && stopOnBreak?.(state)) {
+      break;
     }
 
     if (!state.kind) {
@@ -92,7 +86,13 @@ function parseOnline(
     }
   }
 
-  return currentToken();
+  return {
+    start: stream.getStartOfToken(),
+    end: stream.getCurrentPosition(),
+    string: stream.current(),
+    state,
+    style,
+  };
 }
 
 export enum GraphQLDocumentMode {
@@ -169,9 +169,10 @@ export function getTokenAtPosition(
   offset = 0,
   options?: GraphQLLanguageServiceOptions,
 ): ContextToken {
-  return parseOnline(
+  let tokenAtCursor: ContextToken | undefined;
+  const token = parseOnline(
     queryText,
-    (stream, _state, _style, index) => {
+    (stream, state, style, index) => {
       if (index !== cursor.line) {
         return;
       }
@@ -181,11 +182,26 @@ export function getTokenAtPosition(
       if (!onEmptyLine && end + offset < cursor.character + 1) {
         return;
       }
+      tokenAtCursor = {
+        start: stream.getStartOfToken(),
+        end,
+        string: stream.current(),
+        state: { ...state },
+        style,
+      };
       return 'BREAK';
     },
-    'document',
     options,
+    // Later named types can update shared ancestors of the cursor state.
+    // For fields and spreads inside a selection set those types are settled.
+    ({ kind }) =>
+      kind === RuleKinds.SELECTION_SET ||
+      kind === RuleKinds.FIELD ||
+      kind === RuleKinds.ALIASED_FIELD ||
+      kind === RuleKinds.FRAGMENT_SPREAD,
   );
+
+  return tokenAtCursor ?? token;
 }
 
 /**

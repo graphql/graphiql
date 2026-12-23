@@ -2,4 +2,4 @@
 'graphql-language-service': patch
 ---
 
-Stop token lookup once the parser reaches the cursor. This reduces autocomplete latency when editing near the start of a long document.
+Speed up field and fragment spread autocomplete near the start of a long document by ending token lookup at the cursor.
