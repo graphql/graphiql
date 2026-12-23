@@ -746,6 +746,28 @@ describe('getAutocompleteSuggestions', () => {
       ]);
     });
 
+    it('keeps local fragments first and uses the first external definition per name', () => {
+      const query = 'fragment Local on Human { id } query { hero { ...';
+      const result = getAutocompleteSuggestions(
+        schema,
+        query,
+        new Position(0, query.length),
+        undefined,
+        `
+          fragment Local on Droid { id }
+          fragment Second on Droid { id }
+          fragment Last on Human { id }
+          fragment Second on Human { id }
+        `,
+      );
+
+      expect(result.map(({ label, detail }) => ({ label, detail }))).toEqual([
+        { label: 'Local', detail: 'Human' },
+        { label: 'Second', detail: 'Droid' },
+        { label: 'Last', detail: 'Human' },
+      ]);
+    });
+
     it('provides correct fragment name suggestions for external fragments', () => {
       const externalFragments = parse(`
         fragment CharacterDetails on Human {

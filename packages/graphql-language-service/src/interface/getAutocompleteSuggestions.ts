@@ -153,13 +153,16 @@ export function getAutocompleteSuggestions(
   const providedFragmentDefinitions = Array.isArray(fragmentDefs)
     ? fragmentDefs
     : collectFragmentDefs(fragmentDefs, options);
-  for (const definition of providedFragmentDefinitions) {
-    if (
-      !fragmentDefinitions.some(
-        existing => existing.name.value === definition.name.value,
-      )
-    ) {
-      fragmentDefinitions.push(definition);
+  if (providedFragmentDefinitions.length > 0) {
+    const fragmentNames = new Set(
+      fragmentDefinitions.map(definition => definition.name.value),
+    );
+    for (const definition of providedFragmentDefinitions) {
+      const name = definition.name.value;
+      if (!fragmentNames.has(name)) {
+        fragmentNames.add(name);
+        fragmentDefinitions.push(definition);
+      }
     }
   }
 
