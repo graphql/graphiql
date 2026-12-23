@@ -700,4 +700,100 @@ export const ItemFragment = gql\`
 
     expect(fragmentDefinition[0]?.uri).toEqual(project.uri('fragments.ts'));
   });
+
+  it('does not cache documents inside node_modules by default', async () => {
+    project = new MockProject({
+      files: [
+        [
+          'schema.graphql',
+          'type Item { foo: String }\n\ntype Query { items: [Item] }',
+        ],
+        [
+          'src/query.graphql',
+          'query { items { ...OutsideFragment ...InsideFragment } }',
+        ],
+        [
+          'src/fragments.graphql',
+          'fragment OutsideFragment on Item { foo }',
+        ],
+        [
+          'src/excluded/fragments.graphql',
+          'fragment ExcludedFragment on Item { foo }',
+        ],
+        [
+          'node_modules/some-lib/fragments.graphql',
+          'fragment InsideFragment on Item { foo }',
+        ],
+        [
+          'graphql.config.json',
+          JSON.stringify({
+            schema: './schema.graphql',
+            documents: './**/*.graphql',
+            exclude: ['**/src/excluded/**'],
+          }),
+        ],
+      ],
+    });
+
+    await project.init('src/query.graphql');
+
+    const cachedUris = [
+      ...(project.lsp as any)._textDocumentCache.keys(),
+    ] as string[];
+    expect(cachedUris).toContain(project.uri('src/fragments.graphql'));
+    expect(cachedUris).not.toContain(
+      project.uri('node_modules/some-lib/fragments.graphql'),
+    );
+    // A user-configured `exclude` still applies alongside the default.
+    expect(cachedUris).not.toContain(
+      project.uri('src/excluded/fragments.graphql'),
+    );
+
+    const outsideDefinition = await project.lsp.handleDefinitionRequest({
+      textDocument: { uri: project.uri('src/query.graphql') },
+      position: { character: 20, line: 0 },
+    });
+    expect(outsideDefinition[0]?.uri).toEqual(
+      project.uri('src/fragments.graphql'),
+    );
+
+    const insideDefinition = await project.lsp.handleDefinitionRequest({
+      textDocument: { uri: project.uri('src/query.graphql') },
+      position: { character: 40, line: 0 },
+    });
+    expect(insideDefinition).toEqual([]);
+  });
+
+  it('caches documents inside node_modules when explicitly included', async () => {
+    project = new MockProject({
+      files: [
+        [
+          'schema.graphql',
+          'type Item { foo: String }\n\ntype Query { items: [Item] }',
+        ],
+        ['src/query.graphql', 'query { items { ...InsideFragment } }'],
+        [
+          'node_modules/some-lib/fragments.graphql',
+          'fragment InsideFragment on Item { foo }',
+        ],
+        [
+          'graphql.config.json',
+          JSON.stringify({
+            schema: './schema.graphql',
+            documents: ['./src/**/*.graphql', './node_modules/**/*.graphql'],
+          }),
+        ],
+      ],
+    });
+
+    const initParams = await project.init('src/query.graphql');
+    expect(initParams.diagnostics).toEqual([]);
+
+    const cachedUris = [
+      ...(project.lsp as any)._textDocumentCache.keys(),
+    ] as string[];
+    expect(cachedUris).toContain(
+      project.uri('node_modules/some-lib/fragments.graphql'),
+    );
+  });
 });

@@ -88,6 +88,31 @@ function toPosition(position: VscodePosition): IPosition {
   return new Position(position.line, position.character);
 }
 
+const NODE_MODULES_GLOB = '**/node_modules/**';
+
+/**
+ * Whether a `documents` pointer explicitly points into `node_modules`,
+ * e.g. `node_modules/**/*.graphql`. A broad glob like `**/*.graphql`
+ * does not count, and neither does a negated pattern.
+ */
+function documentsExplicitlyIncludeNodeModules(
+  documents: GraphQLProjectConfig['documents'],
+): boolean {
+  if (!documents) {
+    return false;
+  }
+  const pointers = Array.isArray(documents) ? documents : [documents];
+  return pointers.some(pointer => {
+    const patterns =
+      typeof pointer === 'string' ? [pointer] : Object.keys(pointer);
+    return patterns.some(
+      pattern =>
+        !pattern.startsWith('!') &&
+        /(^|[/{,])node_modules([/},]|$)/.test(pattern),
+    );
+  });
+}
+
 export class MessageProcessor {
   private _connection: Connection;
   private _graphQLCache!: GraphQLCache;
@@ -1236,7 +1261,26 @@ export class MessageProcessor {
    */
   private async _cacheDocumentFilesforProject(project: GraphQLProjectConfig) {
     try {
-      const documents = await project.getDocuments();
+      if (!project.documents) {
+        return;
+      }
+      // Skip `node_modules` by default so a broad `documents` glob does
+      // not walk the whole dependency tree at startup. This matches
+      // GraphQLCache, which already ignores it when reading files.
+      // Passing `ignore` overrides the project's `exclude` in
+      // graphql-config, so merge the two. If the user explicitly
+      // points `documents` into `node_modules`, respect that.
+      const exclude = project.exclude
+        ? Array.isArray(project.exclude)
+          ? project.exclude
+          : [project.exclude]
+        : [];
+      const ignore = documentsExplicitlyIncludeNodeModules(project.documents)
+        ? exclude
+        : [...new Set([...exclude, NODE_MODULES_GLOB])];
+      const documents = await project.loadDocuments(project.documents, {
+        ignore,
+      });
       const documentLocations = new Set(
         documents
           .filter(doc => doc.location && doc.rawSDL)
