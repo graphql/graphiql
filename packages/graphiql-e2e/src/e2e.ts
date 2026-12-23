@@ -1,5 +1,6 @@
 'use no memo';
 
+import './preload-monaco.js';
 import React, { ComponentProps } from 'react';
 import ReactDOM from 'react-dom/client';
 import { createTransport } from '@graphiql/toolkit';
