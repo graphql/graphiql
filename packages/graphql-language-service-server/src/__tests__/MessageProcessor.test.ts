@@ -849,7 +849,8 @@ describe('MessageProcessor', () => {
       });
 
       expect(messageProcessor._initializeGraphQLCaches).not.toHaveBeenCalled();
-      expect(logger.error).toHaveBeenCalledWith(
+      expect(logger.error).not.toHaveBeenCalled();
+      expect(logger.log).toHaveBeenCalledWith(
         expect.stringContaining('Project not found for this file'),
       );
     });

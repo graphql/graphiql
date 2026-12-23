@@ -14,10 +14,15 @@ import {
   beforeEach,
   afterAll,
   afterEach,
+  vi,
 } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
-import { loadConfig, GraphQLExtensionDeclaration } from 'graphql-config';
+import {
+  loadConfig,
+  GraphQLConfig,
+  GraphQLExtensionDeclaration,
+} from 'graphql-config';
 import {
   GraphQLSchema,
   parse,
@@ -29,6 +34,8 @@ import { GraphQLCache, getGraphQLCache } from '../GraphQLCache';
 import { parseDocument } from '../parseDocument';
 import type { FragmentInfo, ObjectTypeInfo } from 'graphql-language-service';
 import { NoopLogger } from '../Logger';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 function withoutASTNode(definition: any) {
   const result = { ...definition };
@@ -84,6 +91,57 @@ describe('GraphQLCache', () => {
       expect(config.extensions.get('extension-used')).toEqual({
         name: 'extension-used',
       });
+    });
+  });
+
+  describe('getProjectForFile', () => {
+    const config = new GraphQLConfig(
+      {
+        filepath: join(configDir, '.graphqlrc.yml'),
+        config: {
+          projects: {
+            app: { schema: 'schema.graphql', include: 'app/**/*.graphql' },
+          },
+        },
+      },
+      [],
+    );
+    const uri = pathToFileURL(join(configDir, 'other', 'index.ts')).href;
+
+    function setup() {
+      const spyLogger = new NoopLogger();
+      const error = vi.spyOn(spyLogger, 'error');
+      const log = vi.spyOn(spyLogger, 'log');
+      const projectCache = new GraphQLCache({
+        configDir,
+        config,
+        parser: parseDocument,
+        logger: spyLogger,
+      });
+      return { projectCache, error, log };
+    }
+
+    it('does not report an error for a file outside every project', () => {
+      const { projectCache, error, log } = setup();
+
+      expect(projectCache.getProjectForFile(uri)).toBeUndefined();
+      expect(error).not.toHaveBeenCalled();
+      expect(log).toHaveBeenCalledWith(
+        expect.stringContaining("doesn't match any project"),
+      );
+    });
+
+    it('reports any other failure as an error', () => {
+      const { projectCache, error } = setup();
+      const spy = vi.spyOn(config, 'getProjectForFile');
+      spy.mockImplementationOnce(() => {
+        throw new Error('unexpected failure');
+      });
+
+      expect(projectCache.getProjectForFile(uri)).toBeUndefined();
+      expect(error).toHaveBeenCalledWith(
+        expect.stringContaining('unexpected failure'),
+      );
     });
   });
 

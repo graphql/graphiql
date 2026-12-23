@@ -312,7 +312,7 @@ export class MessageProcessor {
     } else if (err instanceof ProjectNotFoundError) {
       // this is the only case where we don't invalidate config;
       // TODO: per-project schema initialization status (PR is almost ready)
-      this._logConfigError(
+      this._logger.log(
         'Project not found for this file - make sure that a schema is present in the config file or for the project',
       );
     } else if (err instanceof ConfigInvalidError) {
