@@ -77,7 +77,12 @@ const browser = await chromium.launch();
 try {
   const targets = [];
   for (const directory of directories) {
-    targets.push({ directory, url: await serve(directory), runs: [] });
+    const url = await serve(directory);
+    const logo = await fetch(url + '/resources/logo.svg');
+    if (!logo.ok) {
+      throw new Error(`Missing GraphiQL resources for ${directory}`);
+    }
+    targets.push({ directory, url, runs: [] });
   }
   for (let round = 0; round < (profilePath ? 1 : 5); round++) {
     for (const { url, runs } of targets) {

@@ -25,6 +25,18 @@ describe('getTokenAtPosition', () => {
     });
   });
 
+  it.each([
+    ['fragment Frag on\n User { name }', 'User'],
+    ['{ ... on\n User { name } }', 'User'],
+    ['type User implements\n Node { id: ID }', 'Node'],
+  ])('keeps the type on the next line in "%s"', (text, type) => {
+    const token = getTokenAtPosition(
+      text,
+      new Position(0, text.indexOf('\n') - 1),
+    );
+    expect(token.state.prevState?.type).toBe(type);
+  });
+
   it('falls back to the last document token for an out-of-range position', () => {
     expect(getTokenAtPosition(query, new Position(1, 99)).string).toBe('}');
     expect(getTokenAtPosition(query, new Position(99, 0)).string).toBe('}');
