@@ -86,13 +86,16 @@ function normalizeText(text: string): string {
 
 // Determine a numeric proximity for a suggestion based on current text.
 function getProximity(suggestion: string, text: string): number {
-  // start with lexical distance
+  if (suggestion.startsWith(text)) {
+    return suggestion.length === text.length ? 0 : 1;
+  }
+
   let proximity = lexicalDistance(text, suggestion);
   if (suggestion.length > text.length) {
     // do not penalize long suggestions.
     proximity -= suggestion.length - text.length - 1;
     // penalize suggestions not starting with this phrase
-    proximity += suggestion.indexOf(text) === 0 ? 0 : 0.5;
+    proximity += 0.5;
   }
   return proximity;
 }
