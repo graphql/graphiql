@@ -44,42 +44,55 @@ export function runOnlineParser(
   callback: ParserCallbackFn,
   options?: GraphQLLanguageServiceOptions,
 ): ContextToken {
+  return parseOnline(queryText, callback, 'line', options);
+}
+
+function parseOnline(
+  queryText: string,
+  callback: ParserCallbackFn,
+  breakScope: 'line' | 'document',
+  options?: GraphQLLanguageServiceOptions,
+): ContextToken {
   const lines = queryText.split('\n');
   const parser = onlineParser(options);
   let state = parser.startState();
   let style = '';
 
-  let stream: CharacterStream = new CharacterStream('');
+  let stream = new CharacterStream('');
+
+  function currentToken(): ContextToken {
+    return {
+      start: stream.getStartOfToken(),
+      end: stream.getCurrentPosition(),
+      string: stream.current(),
+      state,
+      style,
+    };
+  }
 
   for (let i = 0; i < lines.length; i++) {
     stream = new CharacterStream(lines[i]);
-    if (stream.eol()) {
+    const emptyLine = stream.eol();
+    do {
       style = parser.token(stream, state);
-    }
-    while (!stream.eol()) {
-      style = parser.token(stream, state);
-      const code = callback(stream, state, style, i);
-      if (code === 'BREAK') {
+      if (callback(stream, state, style, i) === 'BREAK') {
+        if (breakScope === 'document') {
+          return currentToken();
+        }
         break;
       }
-    }
+    } while (!stream.eol());
 
-    // Above while loop won't run if there is an empty line.
-    // Run the callback one more time to catch this.
-    callback(stream, state, style, i);
+    if (!emptyLine) {
+      callback(stream, state, style, i);
+    }
 
     if (!state.kind) {
       state = parser.startState();
     }
   }
 
-  return {
-    start: stream.getStartOfToken(),
-    end: stream.getCurrentPosition(),
-    string: stream.current(),
-    state,
-    style,
-  };
+  return currentToken();
 }
 
 export enum GraphQLDocumentMode {
@@ -156,10 +169,9 @@ export function getTokenAtPosition(
   offset = 0,
   options?: GraphQLLanguageServiceOptions,
 ): ContextToken {
-  let tokenAtCursor: ContextToken | undefined;
-  const token = runOnlineParser(
+  return parseOnline(
     queryText,
-    (stream, state, style, index) => {
+    (stream, _state, _style, index) => {
       if (index !== cursor.line) {
         return;
       }
@@ -169,19 +181,11 @@ export function getTokenAtPosition(
       if (!onEmptyLine && end + offset < cursor.character + 1) {
         return;
       }
-      tokenAtCursor = {
-        start: stream.getStartOfToken(),
-        end,
-        string: stream.current(),
-        state: { ...state },
-        style,
-      };
       return 'BREAK';
     },
+    'document',
     options,
   );
-
-  return tokenAtCursor ?? token;
 }
 
 /**
