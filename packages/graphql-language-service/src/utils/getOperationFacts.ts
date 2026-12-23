@@ -4,7 +4,7 @@
  *  This source code is licensed under the MIT license found in the
  *  LICENSE file in the root directory of this source tree.
  */
-import { visit } from 'graphql';
+import { Kind } from 'graphql';
 import { parseDocument } from '../parser';
 import { collectVariableInfo } from './collectVariables';
 
@@ -56,14 +56,9 @@ export function getOperationASTFacts(
       )
     : undefined;
 
-  // Collect operations by their names.
-  const operations: OperationDefinitionNode[] = [];
-
-  visit(documentAST, {
-    OperationDefinition(node) {
-      operations.push(node);
-    },
-  });
+  const operations = documentAST.definitions.filter(
+    definition => definition.kind === Kind.OPERATION_DEFINITION,
+  );
 
   return { variableToType, variableInfo, operations };
 }
