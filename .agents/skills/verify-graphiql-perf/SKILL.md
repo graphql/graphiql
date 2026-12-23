@@ -19,9 +19,10 @@ driver=.agents/skills/verify-graphiql-perf/scripts/measure.mjs
 app=packages/graphiql-e2e
 out="$app/.turbo/perf-$(date +%s)"
 base="$out/base"
-mkdir -p "$base/test"
+mkdir -p "$base/test" "$out/graphiql"
 git rev-parse HEAD > "$out/revision"
 cp -R "$app/dist" "$base/"
+cp -R packages/graphiql/resources "$out/graphiql/"
 cp "$app"/test/*.js "$app/test/package.json" "$base/test/"
 ln -s "$PWD/$app/test/node_modules" "$base/test/node_modules"
 ```
@@ -46,4 +47,4 @@ cat "$out/$feature.json"
 
 The driver serves each build on its own port and alternates five fresh browser contexts per build. Keep the version, revision, profile, raw samples, work counts, median, and range. Compare identical workloads on an idle machine. For overlapping ranges, repeat with reversed order and check whether the effect holds across trials. Report inconclusive results.
 
-The driver closes Chromium and stops its own servers on exit. Keep the evidence in `$out`. After all comparisons, remove only the saved build with `rm -r "${out:?}/base"`.
+The driver closes Chromium and stops its own servers on exit. Keep the evidence in `$out`. After all comparisons, remove the build and its resources with `rm -r "${out:?}/base" "$out/graphiql"`.
