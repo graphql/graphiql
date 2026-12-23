@@ -12,6 +12,7 @@ import {
   CharacterStream,
   onlineParser,
   ContextToken,
+  RuleKinds,
   State,
   getTypeInfo,
   parseDocument,
@@ -44,6 +45,15 @@ export function runOnlineParser(
   callback: ParserCallbackFn,
   options?: GraphQLLanguageServiceOptions,
 ): ContextToken {
+  return parseOnline(queryText, callback, options);
+}
+
+function parseOnline(
+  queryText: string,
+  callback: ParserCallbackFn,
+  options?: GraphQLLanguageServiceOptions,
+  stopOnBreak?: (state: State) => boolean,
+): ContextToken {
   const lines = queryText.split('\n');
   const parser = onlineParser(options);
   let state = parser.startState();
@@ -66,7 +76,10 @@ export function runOnlineParser(
 
     // Above while loop won't run if there is an empty line.
     // Run the callback one more time to catch this.
-    callback(stream, state, style, i);
+    const code = callback(stream, state, style, i);
+    if (code === 'BREAK' && stopOnBreak?.(state)) {
+      break;
+    }
 
     if (!state.kind) {
       state = parser.startState();
@@ -157,7 +170,7 @@ export function getTokenAtPosition(
   options?: GraphQLLanguageServiceOptions,
 ): ContextToken {
   let tokenAtCursor: ContextToken | undefined;
-  const token = runOnlineParser(
+  const token = parseOnline(
     queryText,
     (stream, state, style, index) => {
       if (index !== cursor.line) {
@@ -179,6 +192,13 @@ export function getTokenAtPosition(
       return 'BREAK';
     },
     options,
+    // Later named types can update shared ancestors of the cursor state.
+    // For fields and spreads inside a selection set those types are settled.
+    ({ kind }) =>
+      kind === RuleKinds.SELECTION_SET ||
+      kind === RuleKinds.FIELD ||
+      kind === RuleKinds.ALIASED_FIELD ||
+      kind === RuleKinds.FRAGMENT_SPREAD,
   );
 
   return tokenAtCursor ?? token;
