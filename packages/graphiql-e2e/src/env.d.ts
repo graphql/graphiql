@@ -1,1 +1,1 @@
-declare module 'graphiql/style.css';
+declare module 'graphiql/style-no-monaco.css';

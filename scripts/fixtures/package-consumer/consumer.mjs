@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -9,6 +10,16 @@ import { buildSchema } from 'graphql';
 import { getDiagnostics } from 'graphql-language-service';
 
 const require = createRequire(import.meta.url);
+const full = readFileSync(require.resolve('graphiql/style.css'), 'utf8');
+const withoutMonaco = readFileSync(
+  require.resolve('graphiql/style-no-monaco.css'),
+  'utf8',
+);
+const iconFont = /@font-face\s*\{[^}]*font-family:\s*['"]?codicon/i;
+assert.match(full, iconFont);
+assert.doesNotMatch(withoutMonaco, iconFont);
+assert.match(withoutMonaco, /\.graphiql-container/);
+
 const schema = buildSchema('type Query { hello: String }');
 assert.deepEqual(getDiagnostics('{ hello }', schema), []);
 assert.ok(getDiagnostics('{ unknown }', schema).length > 0);

@@ -22,12 +22,12 @@ export default defineConfig(({ mode }) => {
 
   const aliases: Alias[] = [
     {
-      find: /^graphiql\/style\.css$/,
+      find: /^graphiql\/style-no-monaco\.css$/,
       replacement: fileURLToPath(
         new URL(
           mode === 'source'
-            ? '../graphiql/src/style.css'
-            : '../graphiql/dist/style.css',
+            ? '../graphiql/src/style-no-monaco.css'
+            : '../graphiql/dist/style-no-monaco.css',
           import.meta.url,
         ),
       ),
