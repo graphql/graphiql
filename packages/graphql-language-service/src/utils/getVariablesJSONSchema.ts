@@ -13,6 +13,7 @@ import {
   isInputObjectType,
   isListType,
   isNonNullType,
+  isRequiredInputField,
   isScalarType,
   valueFromAST,
 } from 'graphql';
@@ -265,15 +266,12 @@ function getJSONSchemaFromGraphQLType(
 
       for (const fieldName of Object.keys(fields)) {
         const field = fields[fieldName];
-        const {
-          required: fieldRequired,
-          definition: fieldDefinition,
-          definitions: typeDefinitions,
-        } = getJSONSchemaFromGraphQLType(field, options);
+        const { definition: fieldDefinition, definitions: typeDefinitions } =
+          getJSONSchemaFromGraphQLType(field, options);
 
         fieldDef.properties[fieldName] = fieldDefinition;
 
-        if (fieldRequired) {
+        if (isRequiredInputField(field)) {
           fieldDef.required!.push(fieldName);
         }
         if (typeDefinitions) {
