@@ -134,6 +134,55 @@ describe('onlineParser', () => {
       t.eol();
     });
 
+    it('parses query with directives on variables', () => {
+      const { t, stream } = getUtils(`
+        query SomeQuery ($someVariable: SomeInputType @someDirective, $anotherVariable: Int = 1 @someDirective(someArg: 2) @anotherDirective) {
+          someField
+        }
+      `);
+
+      t.keyword('query', { kind: 'Query' });
+      t.def('SomeQuery');
+      t.punctuation(/\(/, { kind: 'VariableDefinitions' });
+
+      t.variable('$', { kind: 'Variable' });
+      t.variable('someVariable');
+      t.punctuation(':', { kind: 'VariableDefinition' });
+      t.name('SomeInputType', { kind: 'NamedType' });
+      expectDirective({ t, stream }, { name: 'someDirective' });
+      stream.eatWhile(/(,|\s)/);
+
+      t.variable('$', { kind: 'Variable' });
+      t.variable('anotherVariable');
+      t.punctuation(':', { kind: 'VariableDefinition' });
+      t.name('Int', { kind: 'NamedType' });
+      t.punctuation('=', { kind: 'DefaultValue' });
+      t.value('Number', '1', { kind: 'NumberValue' });
+      expectDirective(
+        { t, stream },
+        {
+          name: 'someDirective',
+          onKind: 'VariableDefinition',
+          args: [
+            {
+              name: 'someArg',
+              value: '2',
+              valueType: 'Number',
+              kind: 'NumberValue',
+            },
+          ],
+        },
+      );
+      expectDirective({ t, stream }, { name: 'anotherDirective' });
+
+      t.punctuation(/\)/, { kind: 'Query' });
+      t.punctuation('{', { kind: 'SelectionSet' });
+      t.property('someField', { kind: 'Field' });
+      t.punctuation('}', { kind: 'Document' });
+
+      t.eol();
+    });
+
     performForEachType(
       `
         query SomeQuery {

@@ -1139,6 +1139,8 @@ export function canUseDirective(
       return locations.includes(DirectiveLocation.FRAGMENT_SPREAD);
     case RuleKinds.INLINE_FRAGMENT:
       return locations.includes(DirectiveLocation.INLINE_FRAGMENT);
+    case RuleKinds.VARIABLE_DEFINITION:
+      return locations.includes(DirectiveLocation.VARIABLE_DEFINITION);
 
     // Schema Definitions
     case RuleKinds.SCHEMA_DEF:
