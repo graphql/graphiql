@@ -111,7 +111,13 @@ export const ParseRules: { [name: string]: ParseRule } = {
   ],
 
   VariableDefinitions: [p('('), list('VariableDefinition'), p(')')],
-  VariableDefinition: ['Variable', p(':'), 'Type', opt('DefaultValue')],
+  VariableDefinition: [
+    'Variable',
+    p(':'),
+    'Type',
+    opt('DefaultValue'),
+    list('Directive'),
+  ],
   Variable: [p('$', 'variable'), name('variable')],
   DefaultValue: [p('='), 'Value'],
   SelectionSet: [p('{'), list('Selection'), p('}')],

@@ -638,6 +638,18 @@ describe('getAutocompleteSuggestions', () => {
       ]);
     });
 
+    it('provides correct suggestions for variables declared after a variable directive', () => {
+      const query =
+        'query($id: String @onVariable, $ep: Episode! = JEDI @onVariable, $other: Episode){ hero(episode: $ }';
+
+      expect(
+        testSuggestions(query, new Position(0, query.lastIndexOf('$ }') + 1)),
+      ).toEqual([
+        { label: '$ep', insertText: 'ep', detail: 'Episode' },
+        { label: '$other', insertText: 'other', detail: 'Episode' },
+      ]);
+    });
+
     it('does not suggest fragment variables in operation scope', () => {
       const query =
         'fragment Frag($fragmentEpisode: Episode!) on Human { name } query($operationEpisode: Episode!){ hero(episode: $ }';
@@ -819,6 +831,25 @@ describe('getAutocompleteSuggestions', () => {
       ).toEqual(expectedDirectiveSuggestions);
 
       expect(testSuggestions('query @', new Position(0, 7))).toEqual([]);
+    });
+
+    it('provides correct directive suggestions on variable definitions', () => {
+      const schemaWithDirective = extendSchema(
+        schema,
+        parse('directive @onVariable on VARIABLE_DEFINITION'),
+      );
+      for (const query of [
+        'query($id: String @',
+        'query($id: String = "1" @',
+      ]) {
+        expect(
+          getAutocompleteSuggestions(
+            schemaWithDirective,
+            query,
+            new Position(0, query.length),
+          ).map(suggestion => suggestion.label),
+        ).toEqual(['onVariable']);
+      }
     });
 
     it('provides correct directive field suggestions', () => {
