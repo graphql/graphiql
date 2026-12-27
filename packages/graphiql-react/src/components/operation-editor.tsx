@@ -315,7 +315,14 @@ export const OperationEditor: FC<OperationEditorProps> = ({
       uri: operationUri.path.replace('/', ''),
       value: initialQuery,
     });
-    const editor = createEditor(ref, { model });
+    const editor = createEditor(ref, {
+      model,
+      // Where the GraphQL language service has no completions, such as inside
+      // a list argument right after picking it, Monaco falls back to plain
+      // words from the open documents. Those are never valid there. This also
+      // drops word suggestions inside strings and comments in this editor.
+      suggest: { showWords: false },
+    });
     setEditor({ queryEditor: editor });
 
     // We don't use the generic `useChangeHandler` hook here because we want to

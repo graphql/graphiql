@@ -17,6 +17,8 @@ describe('GraphiQL keyboard interactions', () => {
 
   it('Does prevent the escape key from being handled outside the editor if closing the autocomplete dialog', () => {
     cy.visitGraphiQL({ query: '' });
+    // The field suggestions need the schema
+    cy.get('.graphiql-status-bar-conn-connected');
     const mockFn = cy.stub().as('escapeHandler');
     cy.document().then(doc => {
       doc.addEventListener('keydown', event => {
