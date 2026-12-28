@@ -83,7 +83,7 @@ jobs:
     name: Report flakes
     needs: burn-in
     if: >-
-      !cancelled() && github.event_name == 'schedule' && vars.CYPRESS_FLAKE_ISSUES == 'true'
+      !cancelled() && github.event_name == 'schedule' && vars.CYPRESS_FLAKE_ISSUES != 'false'
     runs-on: ubuntu-latest
     permissions:
       actions: read

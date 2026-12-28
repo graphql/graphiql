@@ -136,7 +136,7 @@ GRAPHIQL_E2E_TARGET=built BURN_IN_SPEC=headers.cy.ts BURN_IN_REPEATS=5 \
   server:built http://localhost:8080 'node scripts/cypress-burn-in.mjs'
 ```
 
-Issue reporting is off by default. Set the repository Actions variable `CYPRESS_FLAKE_ISSUES` to `true` to let scheduled runs open one `cypress-flake` issue per spec and full test title. Close the issue after fixing the test. If the flake recurs, the workflow reopens the issue and links the new run. Manual runs never write issues.
+Scheduled runs open one `cypress-flake` issue per flaky test, identified by spec and full test title. Close the issue after fixing the test. If the flake recurs, the workflow reopens the issue and links the new run. Manual runs never write issues. To disable issue reporting, set the repository Actions variable `CYPRESS_FLAKE_ISSUES` to `false`.
 
 ## Clean and rebuild
 
