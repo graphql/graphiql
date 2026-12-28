@@ -127,6 +127,15 @@ The [Cypress burn-in workflow](.github/workflows/cypress-burn-in.yml) runs nine 
 
 Check the job summary for each test's pass and failure counts. A test is flaky if it ran in every repetition and both passed and failed. Consistent failures and incomplete tests also fail the job. If setup fails, check the job log. The workflow keeps results and failure diagnostics, screenshots and videos for 14 days.
 
+To repeat one spec locally, free port 8080 and run the following from the repository root. Each invocation replaces the previous results in `packages/graphiql-e2e/out/burn-in`.
+
+```sh
+pnpm build:graphiql
+GRAPHIQL_E2E_TARGET=built BURN_IN_SPEC=headers.cy.ts BURN_IN_REPEATS=5 \
+  pnpm --filter graphiql-e2e exec start-server-and-test \
+  server:built http://localhost:8080 'node scripts/cypress-burn-in.mjs'
+```
+
 Issue reporting is off by default. Set the repository Actions variable `CYPRESS_FLAKE_ISSUES` to `true` to let scheduled runs open one `cypress-flake` issue per spec and full test title. Close the issue after fixing the test. If the flake recurs, the workflow reopens the issue and links the new run. Manual runs never write issues.
 
 ## Clean and rebuild
