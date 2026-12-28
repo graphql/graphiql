@@ -37,10 +37,12 @@ see more information at
 An LSP-compatible client with a file watcher that sends watch notifications to
 the server.
 
+Node.js 22.18.0 or newer is required.
+
 **DROPPED**: GraphQL Language Service no longer depends on
 [Watchman](https://facebook.github.io/watchman/)
 
-Only node 9 or greater, and npm or yarn are required dependencies.
+Install this package with npm or yarn.
 
 ### Installation
 
@@ -100,6 +102,10 @@ graphql-lsp server --schema=localhost:3000
 
 The node executable contains several commands: `server` and the command-line
 language service methods (`validate`, `autocomplete`, `outline`).
+
+`graphql-lsp validate` reports the same diagnostics as `getDiagnostics`. Files
+containing only comments, whitespace, commas or a byte order mark produce no
+diagnostics (`{}`). The GraphQL parser still requires at least one definition.
 
 ### CLI Options
 

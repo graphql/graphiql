@@ -44,7 +44,7 @@ describe('GraphiQL keyboard interactions', () => {
 
 // `cy.realPress` dispatches trusted key events, unlike `.type()`/`.trigger()`,
 // so it's the only way to exercise actual Tab-order and focus-trap behavior
-// here. It needs the Electron window to have real OS-level focus first, which
+// here. It needs the browser window to have real OS-level focus first, which
 // a `cy.visitGraphiQL()` alone doesn't guarantee — each test below clicks a neutral,
 // non-interactive area before the first `realPress` to establish it.
 describe('keyboard navigation', () => {
@@ -53,10 +53,10 @@ describe('keyboard navigation', () => {
     cy.get('.graphiql-query-editor .view-lines').should('exist');
   });
 
-  it('Tab from a fresh load lands on the top bar method chip, and Shift+Tab returns to the page', () => {
+  it('Tab from a fresh load lands on Run, and Shift+Tab returns to the page', () => {
     cy.get('.graphiql-top-bar-brand').realClick();
     cy.realPress('Tab');
-    cy.focused().should('have.class', 'graphiql-top-bar-method-toggle');
+    cy.focused().should('have.attr', 'aria-label', 'Run operation');
     // The brand mark isn't itself focusable, so Shift+Tab from the first
     // real stop leaves the document (nothing before it in tab order).
     cy.realPress(['Shift', 'Tab']);
@@ -73,12 +73,12 @@ describe('keyboard navigation', () => {
   // toolbar changes while still proving each segment is keyboard-reachable
   // in order.
   const TOP_BAR_AND_RAIL_LABELS = [
-    { className: 'graphiql-top-bar-method-toggle' },
     { ariaLabel: 'Run operation' },
     { ariaLabel: 'Show Documentation Explorer' },
     { ariaLabel: 'Show History' },
     { ariaLabel: 'Show Query Builder' },
     { ariaLabel: 'Show Collections' },
+    { ariaLabel: 'Keyboard shortcuts' },
     { ariaLabel: 'Settings' },
   ];
 
@@ -173,6 +173,18 @@ describe('keyboard navigation', () => {
     cy.focused().should('match', '.ime-text-area, .native-edit-context');
   });
 
+  it('shows the full Settings tooltip when GraphiQL is embedded near the viewport bottom', () => {
+    cy.get('#graphiql').invoke('css', 'height', 'calc(100dvh - 12px)');
+    cy.get('button[aria-label="Settings"]').focus();
+    cy.get('.graphiql-tooltip')
+      .should('contain.text', 'Settings')
+      .should($tooltip => {
+        const tooltip = $tooltip[0];
+        expect(tooltip.getBoundingClientRect().top).to.be.greaterThan(0);
+        expect(tooltip.scrollHeight).to.equal(tooltip.clientHeight);
+      });
+  });
+
   it('Escape closes the settings dialog and returns focus to the gear', () => {
     cy.get('button[aria-label="Settings"]').focus();
     cy.realPress('Enter');
@@ -244,11 +256,13 @@ describe('keyboard navigation', () => {
     cy.get('.result-window').should('contain.text', '__typename');
   });
 
-  it('The Run button caret opens a keyboard-operable operation picker', () => {
+  it('The operation picker selects without running and supports keyboard navigation', () => {
+    const pickedOperations: string[] = [];
     cy.clock(Date.now(), ['setTimeout', 'clearTimeout']);
     cy.intercept('POST', '/graphql', request => {
       if (['A', 'B'].includes(request.body.operationName)) {
         request.alias = 'pickedOperation';
+        pickedOperations.push(request.body.operationName);
       }
     });
     cy.visitGraphiQL({
@@ -263,20 +277,28 @@ describe('keyboard navigation', () => {
     );
     cy.activateOperation('A');
 
-    cy.get('[aria-label="Choose operation to run"]').as('caret').focus();
+    cy.get('button.graphiql-execute-button-operation').as('caret').focus();
     cy.realPress('Enter');
     cy.get('[role="menu"]').should('be.visible');
     cy.tick(0);
-    cy.focused().should('have.attr', 'role', 'menuitem').and('have.text', 'A');
+    cy.focused()
+      .should('have.attr', 'role', 'menuitemradio')
+      .and('contain.text', 'A');
+    cy.focused().find('.graphiql-method-pill').should('have.text', 'QRY');
 
     cy.realPress('ArrowDown');
     cy.tick(0);
-    cy.focused().should('have.attr', 'role', 'menuitem').and('have.text', 'B');
+    cy.focused()
+      .should('have.attr', 'role', 'menuitemradio')
+      .and('contain.text', 'B');
+    cy.focused().find('.graphiql-method-pill').should('have.text', 'QRY');
     cy.realPress('Enter');
     cy.tick(0);
-    cy.wait('@pickedOperation')
-      .its('request.body.operationName')
-      .should('equal', 'B');
+    cy.get('button.graphiql-execute-button-operation').should(
+      'contain.text',
+      'B',
+    );
+    cy.then(() => expect(pickedOperations).to.deep.equal([]));
     cy.get('.graphiql-tab-active .graphiql-tab-button').should(
       'contain.text',
       'B',
@@ -297,10 +319,10 @@ describe('keyboard navigation', () => {
     cy.realPress('Enter');
     cy.get('[role="menu"]').should('be.visible');
     cy.tick(0);
-    cy.focused().should('have.attr', 'role', 'menuitem');
+    cy.focused().should('have.attr', 'role', 'menuitemradio');
     cy.realPress('Escape');
     cy.get('[role="menu"]').should('not.exist');
     cy.tick(0);
-    cy.focused().should('have.attr', 'aria-label', 'Choose operation to run');
+    cy.focused().should('have.class', 'graphiql-execute-button-operation');
   });
 });

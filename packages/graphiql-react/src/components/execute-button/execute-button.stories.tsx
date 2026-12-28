@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import type { HttpMethod } from '@graphiql/toolkit';
 import { parse, OperationDefinitionNode } from 'graphql';
 import { ExecuteButtonView } from './';
 import { Tooltip } from '../tooltip';
@@ -8,6 +10,10 @@ function opsOf(source: string): OperationDefinitionNode[] {
     (d): d is OperationDefinitionNode => d.kind === 'OperationDefinition',
   );
 }
+
+const operations = opsOf(
+  'query GetViewer { viewer { id name } }\nmutation UpdateProfile { updateProfile { id name } }\nsubscription OnWidget { widgetAdded { id } }',
+);
 
 const meta: Meta<typeof ExecuteButtonView> = {
   title: 'Components/ExecuteButton',
@@ -22,74 +28,102 @@ const meta: Meta<typeof ExecuteButtonView> = {
   ],
   args: {
     isFetching: false,
+    operations,
+    operationName: 'GetViewer',
+    queryMethod: 'QUERY',
+    supportedMethods: ['QUERY', 'POST', 'GET'],
+    isMethodAutomatic: true,
     onRun() {},
     onStop() {},
+    onSetOperationName() {},
+    onSetMethod() {},
   },
 };
 export default meta;
 
 type Story = StoryObj<typeof ExecuteButtonView>;
 
-/** A single operation: a plain pill, no caret. */
-export const Default: Story = {
-  args: {
-    operations: opsOf('query GetWidget { widget { id } }'),
-    operationName: null,
-  },
-};
+export const Default: Story = {};
 
-/**
- * Several named operations: the button grows a caret opening the operation
- * picker. GET is selected, so the mutation's menu item is disabled.
- */
+/** Selecting an operation only selects it; Run is a separate action. */
 export const MultipleOperationsWithPicker: Story = {
+  render(args) {
+    const [operationName, setOperationName] = useState('GetViewer');
+    const [methodOverride, setMethod] = useState<HttpMethod>();
+    const [isFetching, setFetching] = useState(false);
+    return (
+      <ExecuteButtonView
+        {...args}
+        operationName={operationName}
+        onSetOperationName={setOperationName}
+        queryMethod={methodOverride ?? 'QUERY'}
+        methodOverride={methodOverride}
+        isMethodAutomatic={methodOverride === undefined}
+        onSetMethod={setMethod}
+        isFetching={isFetching}
+        onRun={() => setFetching(true)}
+        onStop={() => setFetching(false)}
+      />
+    );
+  },
+};
+
+export const QueryOverride: Story = {
+  args: { queryMethod: 'GET', methodOverride: 'GET', isMethodAutomatic: false },
+};
+
+/** A mutation uses POST regardless of the stored query preference. */
+export const Mutation: Story = {
   args: {
-    transportMethod: 'GET',
+    operationName: 'UpdateProfile',
+    queryMethod: 'GET',
+    methodOverride: 'GET',
+    isMethodAutomatic: false,
+  },
+};
+
+export const SingleOperation: Story = {
+  args: { operations: opsOf('query GetViewer { viewer { id } }') },
+};
+
+export const SingleMethod: Story = {
+  args: { queryMethod: 'POST', supportedMethods: ['POST'] },
+};
+
+export const AnonymousOperation: Story = {
+  args: { operations: opsOf('{ viewer { id } }'), operationName: null },
+};
+
+export const LongOperationName: Story = {
+  args: {
     operations: opsOf(
-      [
-        'query Alpha { widget { id } }',
-        'query Beta { gadget { id } }',
-        'mutation CreateWidget { createWidget { id } }',
-      ].join('\n\n'),
+      'query GetViewerWithOrganizationPermissions { viewer { id } }\nmutation UpdateProfile { updateProfile { id } }',
     ),
-    operationName: 'Beta',
-    onSetOperationName() {},
+    operationName: 'GetViewerWithOrganizationPermissions',
   },
 };
 
-/** An override pins the operation, so no picker appears despite several operations. */
-export const OverriddenOperation: Story = {
-  args: {
-    operations: opsOf(
-      'query Alpha { widget { id } }\nquery Beta { gadget { id } }',
-    ),
-    overrideOperationName: 'Alpha',
-  },
-};
-
-/** GET selected with a mutation active: the button is disabled and explains why on hover. */
-export const BlockedOverGet: Story = {
-  args: {
-    transportMethod: 'GET',
-    operations: opsOf('mutation CreateWidget { createWidget { id } }'),
-    runDisabledReason: 'Mutations can only be sent via POST',
-  },
-};
-
-/** A request in flight: the button becomes Stop, and the picker is hidden. */
+/** A request in flight keeps its operation visible and disables selection. */
 export const Running: Story = {
+  args: { isFetching: true },
+};
+
+export const Subscription: Story = {
   args: {
-    isFetching: true,
-    operations: opsOf(
-      'query Alpha { widget { id } }\nquery Beta { gadget { id } }',
-    ),
+    operations: opsOf('subscription OnWidget { widgetAdded { id } }'),
+    operationName: 'OnWidget',
   },
 };
 
-/** An active subscription holds the button in its stop state. */
 export const Subscribed: Story = {
+  args: { ...Subscription.args, isSubscribed: true },
+};
+
+export const LegacyFetcher: Story = {
   args: {
-    isSubscribed: true,
-    operations: opsOf('subscription OnWidget { widgetAdded { id } }'),
+    queryMethod: undefined,
+    supportedMethods: undefined,
+    onSetMethod: undefined,
+    isMethodAutomatic: false,
   },
 };

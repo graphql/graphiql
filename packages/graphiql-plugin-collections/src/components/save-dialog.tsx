@@ -1,5 +1,5 @@
-import { FC, useEffect, useState } from 'react';
-import { Button, Dialog, useGraphiQLActions } from '@graphiql/react';
+import { FC, useState } from 'react';
+import { Button, Dialog, Input, Select } from '@graphiql/react';
 import { useCollectionsStore, collectionsStore } from '../store';
 
 const NEW_COLLECTION = '__new__';
@@ -10,87 +10,83 @@ const NEW_COLLECTION = '__new__';
  * it imperatively via `requestSave`.
  */
 export const SaveDialog: FC = () => {
-  const collections = useCollectionsStore(s => s.collections);
-  const actions = useCollectionsStore(s => s.actions);
-  const { open, name: initialName } = useCollectionsStore(s => s.saveDialog);
-  const { markTabSaved } = useGraphiQLActions();
+  const { open, name, requestId } = useCollectionsStore(s => s.saveDialog);
+  const closeSaveDialog = useCollectionsStore(s => s.actions.closeSaveDialog);
 
+  return (
+    <Dialog open={open} onOpenChange={o => !o && closeSaveDialog()}>
+      {open && <SaveDialogForm key={requestId} initialName={name} />}
+    </Dialog>
+  );
+};
+
+const SaveDialogForm: FC<{ initialName: string }> = ({ initialName }) => {
+  const collections = useCollectionsStore(s => s.collections);
+  const closeSaveDialog = useCollectionsStore(s => s.actions.closeSaveDialog);
+  const [saving, setSaving] = useState(false);
   const [name, setName] = useState(initialName);
   const [description, setDescription] = useState('');
-  const [selectedCollectionId, setSelectedCollectionId] =
-    useState<string>(NEW_COLLECTION);
+  const [selectedCollectionId, setSelectedCollectionId] = useState(
+    () => collections[0]?.id ?? NEW_COLLECTION,
+  );
   const [newCollectionName, setNewCollectionName] = useState('New Collection');
 
-  // Reset the form each time the dialog opens with a fresh operation.
-  useEffect(() => {
-    if (open) {
-      const { collections: current } = collectionsStore.getState();
-      setName(initialName);
-      setDescription('');
-      setSelectedCollectionId(current[0]?.id ?? NEW_COLLECTION);
-      setNewCollectionName('New Collection');
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      await collectionsStore.getState().actions.commitSaveDialog({
+        name: name || 'Unnamed operation',
+        description: description || undefined,
+        collectionId:
+          selectedCollectionId === NEW_COLLECTION
+            ? undefined
+            : selectedCollectionId,
+        newCollectionName,
+      });
+    } catch {
+      // The editor displays the rejected save; it retains the dirty state.
+    } finally {
+      setSaving(false);
     }
-  }, [open, initialName]);
-
-  const handleSave = () => {
-    const { saveDialog, actions: a } = collectionsStore.getState();
-    let collectionId = selectedCollectionId;
-    if (selectedCollectionId === NEW_COLLECTION) {
-      collectionId = a.createCollection(
-        newCollectionName || 'New Collection',
-      ).id;
-    }
-    const item = a.addItem(collectionId, {
-      name: name || 'Unnamed operation',
-      description: description || undefined,
-      query: saveDialog.query,
-      variables: saveDialog.variables,
-      headers: saveDialog.headers,
-    });
-    if (saveDialog.tabId) {
-      a.linkTab(saveDialog.tabId, collectionId, item.id);
-      markTabSaved(saveDialog.tabId);
-    }
-    a.closeSaveDialog();
   };
 
   return (
-    <Dialog open={open} onOpenChange={o => !o && actions.closeSaveDialog()}>
+    <>
       <Dialog.Header>Save to collection</Dialog.Header>
+      <Dialog.Description className="graphiql-sr-only">
+        Save the current operation to a collection.
+      </Dialog.Description>
       <form
         onSubmit={e => {
           e.preventDefault();
-          handleSave();
+          void handleSave();
         }}
       >
         <Dialog.Body>
           <label className="graphiql-save-dialog-field">
             <span>Operation name</span>
-            <input
+            <Input
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="Unnamed operation"
-              className="graphiql-save-dialog-input"
               autoFocus
             />
           </label>
           <label className="graphiql-save-dialog-field">
             <span>Description</span>
-            <input
+            <Input
               type="text"
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Description (optional)"
-              className="graphiql-save-dialog-input"
             />
           </label>
           <label className="graphiql-save-dialog-field">
             <span>Collection</span>
-            <select
+            <Select
               value={selectedCollectionId}
               onChange={e => setSelectedCollectionId(e.target.value)}
-              className="graphiql-save-dialog-select"
             >
               <option value={NEW_COLLECTION}>+ New collection</option>
               {collections.map(c => (
@@ -98,30 +94,29 @@ export const SaveDialog: FC = () => {
                   {c.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           {selectedCollectionId === NEW_COLLECTION && (
             <label className="graphiql-save-dialog-field">
               <span>Collection name</span>
-              <input
+              <Input
                 type="text"
                 value={newCollectionName}
                 onChange={e => setNewCollectionName(e.target.value)}
                 placeholder="Collection name"
-                className="graphiql-save-dialog-input"
               />
             </label>
           )}
         </Dialog.Body>
         <Dialog.Footer>
-          <Button type="button" onClick={() => actions.closeSaveDialog()}>
+          <Button type="button" disabled={saving} onClick={closeSaveDialog}>
             Cancel
           </Button>
-          <Button type="submit" variant="primary">
-            Save
+          <Button type="submit" variant="primary" disabled={saving}>
+            {saving ? 'Saving…' : 'Save'}
           </Button>
         </Dialog.Footer>
       </form>
-    </Dialog>
+    </>
   );
 };

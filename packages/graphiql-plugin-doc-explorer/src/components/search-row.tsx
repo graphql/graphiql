@@ -16,8 +16,8 @@ import {
 } from '@headlessui/react';
 import {
   formatShortcutForOS,
-  MagnifyingGlassIcon,
   KeycapHint,
+  SearchInput,
   debounce,
   KEY_MAP,
   typeCategory,
@@ -83,16 +83,20 @@ export const SearchRow: FC = () => {
         as="div"
         className="graphiql-doc-explorer-search-row"
         onChange={onSelect}
-        aria-label={`Search ${navItem.name}...`}
       >
+        {/* The Docs keyboard shortcut clicks this container after mount. */}
         <div
           className="graphiql-doc-explorer-search-row-input"
-          onClick={() => {
-            inputRef.current.focus();
+          onClick={event => {
+            if (event.target === event.currentTarget) {
+              inputRef.current.focus();
+            }
           }}
         >
-          <MagnifyingGlassIcon aria-hidden="true" />
           <ComboboxInput
+            as={SearchInput}
+            monospace
+            aria-label={`Search ${navItem.name}...`}
             autoComplete="off"
             onChange={event => setSearchValue(event.target.value)}
             onFocus={() => setIsFocused(true)}
@@ -101,10 +105,16 @@ export const SearchRow: FC = () => {
             ref={inputRef}
             value={searchValue}
             data-cy="doc-explorer-input"
+            hint={
+              !isFocused &&
+              !searchValue && (
+                <KeycapHint
+                  keys={shortcutKeys}
+                  ariaLabel="Search docs shortcut"
+                />
+              )
+            }
           />
-          {!isFocused && !searchValue && (
-            <KeycapHint keys={shortcutKeys} ariaLabel="Search docs shortcut" />
-          )}
         </div>
         {isFocused && (
           <ComboboxOptions

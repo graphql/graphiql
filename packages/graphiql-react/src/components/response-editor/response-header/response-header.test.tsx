@@ -11,16 +11,16 @@ function renderWithTooltip(ui: React.ReactElement) {
 }
 
 describe('ResponseHeader', () => {
-  it('renders the view toggle with all three options', () => {
+  it('renders only JSON and Table view options', () => {
     renderWithTooltip(<ResponseHeader view="json" onViewChange={() => {}} />);
     expect(screen.getByRole('radio', { name: 'JSON' })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Tree' })).toBeInTheDocument();
+    expect(screen.getAllByRole('radio')).toHaveLength(2);
     expect(screen.getByRole('radio', { name: 'Table' })).toBeInTheDocument();
   });
 
   it('marks the active view as checked', () => {
-    renderWithTooltip(<ResponseHeader view="tree" onViewChange={() => {}} />);
-    expect(screen.getByRole('radio', { name: 'Tree' })).toBeChecked();
+    renderWithTooltip(<ResponseHeader view="table" onViewChange={() => {}} />);
+    expect(screen.getByRole('radio', { name: 'Table' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'JSON' })).not.toBeChecked();
   });
 
@@ -30,8 +30,8 @@ describe('ResponseHeader', () => {
     renderWithTooltip(
       <ResponseHeader view="json" onViewChange={onViewChange} />,
     );
-    await user.click(screen.getByRole('radio', { name: 'Tree' }));
-    expect(onViewChange).toHaveBeenCalledWith('tree');
+    await user.click(screen.getByRole('radio', { name: 'Table' }));
+    expect(onViewChange).toHaveBeenCalledWith('table');
   });
 
   it('renders status code when provided', () => {
@@ -46,6 +46,29 @@ describe('ResponseHeader', () => {
       <ResponseHeader view="json" onViewChange={() => {}} />,
     );
     expect(container.querySelector('.graphiql-response-status')).toBeNull();
+  });
+
+  it('renders the method reported by the response beside the other metadata', () => {
+    renderWithTooltip(
+      <ResponseHeader
+        method="POST"
+        status={200}
+        timeMs={42}
+        sizeBytes={512}
+        view="json"
+        onViewChange={() => {}}
+      />,
+    );
+    expect(screen.getByTitle('Request method')).toHaveTextContent('POST');
+    expect(screen.getByText('42ms')).toBeInTheDocument();
+    expect(screen.getByText('512 B')).toBeInTheDocument();
+  });
+
+  it('omits the method when the response does not report one', () => {
+    renderWithTooltip(
+      <ResponseHeader timeMs={42} view="json" onViewChange={() => {}} />,
+    );
+    expect(screen.queryByTitle('Request method')).not.toBeInTheDocument();
   });
 
   it('renders time in ms when provided', () => {

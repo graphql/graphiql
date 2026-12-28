@@ -1,0 +1,9 @@
+"A \"quoted\" name"
+type Example {
+  """A \""" delimiter"""
+  title: String
+  "A trailing backslash \\"
+  subtitle: String
+}
+
+query { search(term: "A \"phrase\" value", body: """A \""" content""") }

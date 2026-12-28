@@ -1,6 +1,7 @@
 import { FC, useState } from 'react';
-import { astFromValue, print, type GraphQLArgument } from 'graphql';
+import { print, type GraphQLArgument } from 'graphql';
 import { Button, ChevronDownIcon, ChevronUpIcon } from '@graphiql/react';
+import { getDefaultValueAST } from './default-value';
 import { DeprecationReason } from './deprecation-reason';
 import { TypeLink } from './type-link';
 import { renderType } from './utils';
@@ -70,10 +71,7 @@ type ArgumentRowProps = {
 };
 
 const ArgumentRow: FC<ArgumentRowProps> = ({ arg }) => {
-  const defaultAst =
-    arg.defaultValue === undefined
-      ? null
-      : astFromValue(arg.defaultValue, arg.type);
+  const defaultAst = getDefaultValueAST(arg);
   const isDeprecated = Boolean(arg.deprecationReason);
 
   return (

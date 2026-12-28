@@ -10,8 +10,11 @@ build({
   bundle: true,
   minify: arg === '--minify',
   platform: 'node',
+  target: 'node22.18',
   outdir: 'out/',
   external: [
+    // Optional Glimmer compiler loaded by GraphQL Tools.
+    'content-tag',
     'squirrelly',
     'teacup',
     'coffee-script',

@@ -8,18 +8,29 @@ import type { EditorSlice } from './stores';
 export const isMacOs =
   typeof navigator !== 'undefined' && navigator.userAgent.includes('Mac');
 
+/** Checks for Command on macOS and Control elsewhere. */
+export function isModKeyPressed(
+  event: Pick<KeyboardEvent, 'metaKey' | 'ctrlKey'>,
+) {
+  return isMacOs ? event.metaKey : event.ctrlKey;
+}
+
 export function formatShortcutForOS(key: string, replaced = '⌘') {
   return isMacOs ? key.replace('Ctrl', replaced) : key;
 }
 
+// Ctrl on every platform. `KeyMod.WinCtrl` is Ctrl only on macOS and the
+// Windows/Super key elsewhere, and `KeyMod.CtrlCmd` is Cmd on macOS.
+const ctrlOnly = isMacOs ? KeyMod.WinCtrl : KeyMod.CtrlCmd;
+
 export const KEY_MAP = Object.freeze({
   prettify: {
     key: 'Shift-Ctrl-P',
-    keybindings: [KeyMod.Shift | KeyMod.WinCtrl | KeyCode.KeyP],
+    keybindings: [KeyMod.Shift | ctrlOnly | KeyCode.KeyP],
   },
   mergeFragments: {
     key: 'Shift-Ctrl-M',
-    keybindings: [KeyMod.Shift | KeyMod.WinCtrl | KeyCode.KeyM],
+    keybindings: [KeyMod.Shift | ctrlOnly | KeyCode.KeyM],
   },
   runQuery: {
     key: 'Ctrl-Enter',
@@ -30,7 +41,7 @@ export const KEY_MAP = Object.freeze({
   },
   copyQuery: {
     key: 'Shift-Ctrl-C',
-    keybindings: [KeyMod.Shift | KeyMod.WinCtrl | KeyCode.KeyC],
+    keybindings: [KeyMod.Shift | ctrlOnly | KeyCode.KeyC],
   },
   saveQuery: {
     key: 'Ctrl-S',
@@ -155,19 +166,14 @@ export const MONACO_GRAPHQL_DIAGNOSTIC_SETTINGS: DiagnosticSettings = {
 export const DEFAULT_PRETTIFY_QUERY: EditorSlice['onPrettifyQuery'] =
   async query => {
     // We don't need to load Prettier initially; it's only used when the 'Format Query' button or shortcut is triggered
-    const [prettier, { printers }, { parsers }] = await Promise.all([
+    const [prettier, graphqlPlugin] = await Promise.all([
       import('prettier/standalone'),
       import('prettier/plugins/graphql'),
-      import('prettier/parser-graphql'),
     ]);
 
     return prettier.format(query, {
       parser: 'graphql',
-      plugins: [
-        // Fix: Couldn't find plugin for AST format "graphql"
-        { printers },
-        { parsers },
-      ],
+      plugins: [graphqlPlugin],
     });
   };
 

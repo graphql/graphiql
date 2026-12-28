@@ -7,6 +7,8 @@ import {
   ExampleEnum,
   ExampleUnion,
   ExampleQuery,
+  ExampleInterface,
+  ExampleSubInterface,
 } from './fixtures';
 import { docExplorerStore } from '../../context';
 import { TypeDocumentation } from '../type-documentation';
@@ -90,6 +92,30 @@ describe('TypeDocumentation', () => {
     )!;
     title.childNodes[0]!.remove();
     expect(title).toHaveTextContent('Possible Types');
+  });
+
+  it('lists the interfaces an interface implements', () => {
+    const { container } = render(
+      <TypeDocumentationWithContext type={ExampleSubInterface} />,
+    );
+    const section = [
+      ...container.querySelectorAll('.graphiql-doc-explorer-section-title'),
+    ].find(el => el.textContent!.endsWith('Implements'))?.nextElementSibling;
+    expect(section).toHaveTextContent('exampleInterface');
+  });
+
+  it('lists the interfaces that implement an interface', () => {
+    const { container } = render(
+      <TypeDocumentationWithContext type={ExampleInterface} />,
+    );
+    const section = [
+      ...container.querySelectorAll('.graphiql-doc-explorer-section-title'),
+    ].find(el =>
+      el.textContent!.endsWith('Implementations'),
+    )?.nextElementSibling;
+    expect(section).toHaveTextContent('exampleSubInterface');
+    expect(section).toHaveTextContent('Union_Type_1');
+    expect(section).toHaveTextContent('Union_Type_2');
   });
 
   it('renders an Enum type', () => {

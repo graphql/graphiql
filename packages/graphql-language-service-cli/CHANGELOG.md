@@ -1,5 +1,76 @@
 # graphql-language-service-cli
 
+## 5.0.0
+
+### Major Changes
+
+- [#4827](https://github.com/graphql/graphiql/pull/4827) [`37dce7c`](https://github.com/graphql/graphiql/commit/37dce7c0de6a43c9c51ad02c70243074f29f0a0d) Thanks [@dependabot](https://github.com/apps/dependabot)! - Upgrade configuration loading to `graphql-config` 6. Run the language server and `graphql-lsp` CLI with Node.js 22.18.0 or newer. Both packages continue to support GraphQL 16 and 17.
+
+### Patch Changes
+
+- Updated dependencies [[`37dce7c`](https://github.com/graphql/graphiql/commit/37dce7c0de6a43c9c51ad02c70243074f29f0a0d), [`7ec5c16`](https://github.com/graphql/graphiql/commit/7ec5c16793f841c056f5c53ab9b7b097879b5183)]:
+  - graphql-language-service-server@4.0.0
+
+## 4.0.1
+
+### Patch Changes
+
+- [#4734](https://github.com/graphql/graphiql/pull/4734) [`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Update dependencies, including upstream security fixes.
+- Updated dependencies [[`1a78747`](https://github.com/graphql/graphiql/commit/1a7874770c53700076427c6f7c5a4c4c183d1d06)]:
+  - graphql-language-service@6.0.1
+  - graphql-language-service-server@3.0.1
+
+## 4.0.0
+
+### Major Changes
+
+- [#4478](https://github.com/graphql/graphiql/pull/4478) [`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - GraphQL.js 15 and 16.0–16.10 are no longer supported peer dependencies. The supported range is `^16.11.0 || ^17.0.0`. GraphQL.js 16.11 fixes OneOf input validation for nullable variables and tightens input-object coercion to reject arrays, giving GraphiQL 6 a correct baseline for OneOf inputs. Upgrade `graphql` before upgrading these packages.
+
+### Patch Changes
+
+- [#4642](https://github.com/graphql/graphiql/pull/4642) [`009944b`](https://github.com/graphql/graphiql/commit/009944b0cf4968aa1f9e49cbc24bc3e7ccc3d02f) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Stop loading the deprecated `@babel/polyfill` package. The CLI output targets ES2018 and runs on Node versions with native support for the required runtime features.
+
+- Updated dependencies [[`4225e29`](https://github.com/graphql/graphiql/commit/4225e29ebea023591aeb5c54a84cf98b226f6df7), [`066528a`](https://github.com/graphql/graphiql/commit/066528a6bb7706d685536888d7b5549d6fd5a109), [`5affc68`](https://github.com/graphql/graphiql/commit/5affc680b14dc04feb02fc8713a18dfdd56b4a81), [`3d368ba`](https://github.com/graphql/graphiql/commit/3d368ba8747ac2ad0bd73c8bf6f46f952122cfc8)]:
+  - graphql-language-service-server@3.0.0
+  - graphql-language-service@6.0.0
+
+## 4.0.0-rc.2
+
+### Patch Changes
+
+- [#4642](https://github.com/graphql/graphiql/pull/4642) [`009944b`](https://github.com/graphql/graphiql/commit/009944b0cf4968aa1f9e49cbc24bc3e7ccc3d02f) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Stop loading the deprecated `@babel/polyfill` package. The CLI output targets ES2018 and runs on Node versions with native support for the required runtime features.
+
+- Updated dependencies [[`4225e29`](https://github.com/graphql/graphiql/commit/4225e29ebea023591aeb5c54a84cf98b226f6df7), [`3d368ba`](https://github.com/graphql/graphiql/commit/3d368ba8747ac2ad0bd73c8bf6f46f952122cfc8)]:
+  - graphql-language-service-server@3.0.0-rc.2
+  - graphql-language-service@6.0.0-rc.1
+
+## 4.0.0-rc.1
+
+### Patch Changes
+
+- [#4474](https://github.com/graphql/graphiql/pull/4474) [`a539b83`](https://github.com/graphql/graphiql/commit/a539b83cac07d3987a8098346b1647a0ddec67f4) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Restore caret ranges for internal GraphiQL dependencies. The RC versions sort after the stale canary and `next` versions that beta ranges selected, so the exact pins from the beta cycle are no longer necessary.
+
+- Updated dependencies [[`a539b83`](https://github.com/graphql/graphiql/commit/a539b83cac07d3987a8098346b1647a0ddec67f4)]:
+  - graphql-language-service-server@3.0.0-rc.1
+
+## 4.0.0-rc.0
+
+### Patch Changes
+
+- [#4595](https://github.com/graphql/graphiql/pull/4595) [`bcd13dc`](https://github.com/graphql/graphiql/commit/bcd13dca46e2bb75837b33fce9f574712c669457) Thanks [@trevor-scheer](https://github.com/trevor-scheer)! - Move the GraphiQL 6 package family from beta to release candidate versions.
+
+- Updated dependencies [[`bcd13dc`](https://github.com/graphql/graphiql/commit/bcd13dca46e2bb75837b33fce9f574712c669457)]:
+  - graphql-language-service-server@3.0.0-rc.0
+  - graphql-language-service@6.0.0-rc.0
+
+## 4.0.0-beta.1
+
+### Patch Changes
+
+- Updated dependencies [[`5affc68`](https://github.com/graphql/graphiql/commit/5affc680b14dc04feb02fc8713a18dfdd56b4a81)]:
+  - graphql-language-service@6.0.0-beta.1
+  - graphql-language-service-server@3.0.0-beta.1
+
 ## 4.0.0-beta.0
 
 ### Major Changes

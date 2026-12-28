@@ -40,7 +40,8 @@ type TypeCardProps = {
 export const TypeCard: FC<TypeCardProps> = ({ type }) => {
   const { push } = useDocExplorerActions();
   const kind = getTypeKind(type);
-  const interfaces = isObjectType(type) ? type.getInterfaces() : [];
+  const interfaces =
+    isObjectType(type) || isInterfaceType(type) ? type.getInterfaces() : [];
 
   return (
     <div className="graphiql-doc-explorer-type-card">

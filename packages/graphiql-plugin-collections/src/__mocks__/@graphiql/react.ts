@@ -1,6 +1,7 @@
 // Minimal stub of @graphiql/react for unit/integration tests.
 import { createElement } from 'react';
 import type { MouseEventHandler, ReactNode } from 'react';
+import type { InputProps, SelectProps, TextareaProps } from '@graphiql/react';
 
 export type Operation = 'query' | 'mutation' | 'subscription';
 import { useStore } from 'zustand';
@@ -122,6 +123,24 @@ export const Button = ({
   state?: string;
   className?: string;
 }) => createElement('button', { type: type ?? 'button', onClick }, children);
+
+export const Input = ({
+  compact: _compact,
+  monospace: _monospace,
+  ...props
+}: InputProps) => createElement('input', props);
+
+export const Select = ({
+  compact: _compact,
+  monospace: _monospace,
+  ...props
+}: SelectProps) => createElement('select', props);
+
+export const Textarea = ({
+  compact: _compact,
+  monospace: _monospace,
+  ...props
+}: TextareaProps) => createElement('textarea', props);
 
 export const DropdownMenu = Object.assign(
   ({ children }: { children?: ReactNode }) => children ?? null,

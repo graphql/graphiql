@@ -93,7 +93,7 @@ CodeMirror.registerHelper(
       schema,
       editor.getValue(),
       position,
-      token,
+      editor.getLine(cur.line) === '' ? undefined : token,
       externalFragments,
       autocompleteOptions,
     );

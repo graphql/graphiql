@@ -11,3 +11,11 @@
   border-right: 1px solid oklch(var(--border-default));
   overflow: auto;
 }
+
+.graphiql-side-panel-content {
+  padding-inline: var(--px-16);
+
+  > .graphiql-panel-header {
+    padding-inline: 0;
+  }
+}

@@ -16,6 +16,7 @@ import {
 import fs from 'node:fs';
 import {
   buildSchema,
+  extendSchema,
   FragmentDefinitionNode,
   GraphQLSchema,
   parse,
@@ -283,6 +284,87 @@ describe('getAutocompleteSuggestions', () => {
         { label: 'name', detail: 'String' },
         { label: 'secretBackstory', detail: 'String' },
       ]);
+    });
+
+    it('offers fields on an empty line before the next field in an unfinished query', () => {
+      const query = '{ human(id: "1") {\n\n  secretBackstory';
+      const labels = getAutocompleteSuggestions(
+        schema,
+        query,
+        new Position(1, 0),
+      ).map(suggestion => suggestion.label);
+
+      expect(labels).toContain('id');
+      expect(labels).toContain('secretBackstory');
+    });
+
+    it('does not complete argument names on an empty line after an argument name', () => {
+      const query = '{ human(id\n\n: "1") { name } }';
+
+      expect(
+        getAutocompleteSuggestions(schema, query, new Position(1, 0)),
+      ).toEqual([]);
+    });
+
+    it.each([
+      ['...HumanName', '\n', false],
+      ['...HumanName', '  ', false],
+      ['...HumanName', ', ', false],
+      ['...HumanName(enabled: true)', '\n', true],
+      ['...HumanName @tag', '  ', false],
+      ['alias: id @tag', '  ', false],
+      ['id @tag', ', ', false],
+    ] as const)(
+      'suggests sibling fields after %s followed by %j (fragment arguments: %s)',
+      (selection, separator, experimentalFragmentArguments) => {
+        const fragment = experimentalFragmentArguments
+          ? 'fragment HumanName($enabled: Boolean!) on Human { name @include(if: $enabled) }'
+          : 'fragment HumanName on Human { name }';
+        const prefix = `${fragment}\n{ human(id: "1") {\n  ${selection}${separator}`;
+        const lines = prefix.split('\n');
+        const position = new Position(lines.length - 1, lines.at(-1)!.length);
+        const schemaWithDirective = extendSchema(
+          schema,
+          parse('directive @tag on FIELD | FRAGMENT_SPREAD'),
+        );
+        const labels = getAutocompleteSuggestions(
+          schemaWithDirective,
+          `${prefix}\n} }`,
+          position,
+          undefined,
+          undefined,
+          { experimentalFragmentArguments },
+        ).map(item => item.label);
+
+        expect(labels).toContain('name');
+        expect(labels).not.toContain('tag');
+      },
+    );
+
+    it.each(['{ human(id ', '{ human(id: "1") { ... on Human '])(
+      'does not skip required syntax to offer fields in %s',
+      query => {
+        expect(testSuggestions(query, new Position(0, query.length))).toEqual(
+          [],
+        );
+      },
+    );
+
+    it('offers the field name after an alias colon', () => {
+      const query = '{ human(id: "1") { alias: ';
+      const labels = testSuggestions(query, new Position(0, query.length)).map(
+        item => item.label,
+      );
+
+      expect(labels).toContain('name');
+    });
+
+    it('waits for the colon before offering the aliased field name', () => {
+      const prefix = '{ human(id: "1") { alias ';
+
+      expect(
+        testSuggestions(`${prefix}: name } }`, new Position(0, prefix.length)),
+      ).toEqual([]);
     });
 
     it('provides correct field name suggestions with insertText', () => {

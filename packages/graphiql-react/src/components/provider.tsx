@@ -159,9 +159,8 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
   externalFragments,
   onEditOperationName,
   onTabChange,
-  shouldPersistHeaders = false,
+  shouldPersistHeaders,
   onCopyQuery,
-  onSaveQuery,
   onPrettifyQuery = DEFAULT_PRETTIFY_QUERY,
 
   customScalarSchemas,
@@ -175,7 +174,6 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
   schemaDescription = false,
 
   getDefaultFieldNames,
-  operationName = null,
 
   onTogglePluginVisibility,
   plugins = [],
@@ -249,24 +247,31 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
         props.initialVariables ?? storage.get(STORAGE_KEY.variables);
       const headers = props.initialHeaders ?? storage.get(STORAGE_KEY.headers);
 
+      // The setting a user chose wins over the prop, unless the prop is `false`.
+      // An unset prop must not count as `false`, or the stored choice will be
+      // lost on every reload.
+      const storedPersistHeaders = storage.get(STORAGE_KEY.persistHeaders);
+      const $shouldPersistHeaders =
+        shouldPersistHeaders !== false && storedPersistHeaders !== null
+          ? storedPersistHeaders === 'true'
+          : shouldPersistHeaders === true;
+
       const { tabs, activeTabIndex } = getDefaultTabState({
         defaultHeaders,
         defaultQuery,
         defaultTabs,
+        hasInitialValues:
+          props.initialQuery != null ||
+          props.initialVariables != null ||
+          props.initialHeaders != null,
         headers,
         query,
-        shouldPersistHeaders,
+        shouldPersistHeaders: $shouldPersistHeaders,
         storage,
         variables,
       });
 
       const activeTab = tabs[activeTabIndex];
-      const isStored = storage.get(STORAGE_KEY.persistHeaders) !== null;
-
-      const $shouldPersistHeaders =
-        shouldPersistHeaders !== false && isStored
-          ? storage.get(STORAGE_KEY.persistHeaders) === 'true'
-          : shouldPersistHeaders;
 
       const store = create<SlicesWithActions>((...args) => {
         const storageSlice = createStorageSlice({ storage })(...args);
@@ -279,7 +284,6 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
           initialQuery: query ?? activeTab?.query ?? '',
           initialVariables: variables ?? activeTab?.variables ?? '',
           onCopyQuery,
-          onSaveQuery,
           onEditOperationName,
           onPrettifyQuery,
           onTabChange,
@@ -296,7 +300,6 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
           transport:
             transport && registry ? registry.wrap(transport) : transport,
           getDefaultFieldNames,
-          overrideOperationName: operationName,
         })(...args);
         const pluginSlice = createPluginSlice({
           onTogglePluginVisibility,
@@ -362,7 +365,6 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
     storeRef.current.setState({
       fetcher,
       transport: wrappedTransport,
-      transportMethod: wrappedTransport?.method ?? null,
     });
   }, [fetcher, transport]);
 
@@ -372,15 +374,6 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
     actions.setPlugins(plugins);
     actions.setVisiblePlugin(visiblePlugin);
   }, [plugins, visiblePlugin]);
-
-  // Operation-name pin sync — keep the cursor-tracking override in step with the
-  // `operationName` prop. Without this the override is fixed at store creation,
-  // so pinning an operation by setting `operationName` after mount (e.g. from a
-  // URL or app state) would not take effect, and clearing it would not restore
-  // cursor tracking.
-  useDidUpdate(() => {
-    storeRef.current.setState({ overrideOperationName: operationName ?? null });
-  }, [operationName]);
 
   /**
    * Synchronize prop changes with state
@@ -398,6 +391,7 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
         ? []
         : validateSchema(newSchema);
     const store = storeRef.current;
+    const shouldIntrospect = !newSchema && schema !== null;
     store.setState(({ requestCounter }) => ({
       /**
        * Increment the counter so that in-flight introspection requests don't
@@ -405,7 +399,8 @@ const InnerGraphiQLProvider: FC<GraphiQLProviderProps> = ({
        */
       requestCounter: requestCounter + 1,
       schema: newSchema,
-      shouldIntrospect: !newSchema && schema !== null,
+      shouldIntrospect,
+      isIntrospecting: shouldIntrospect,
       validationErrors,
     }));
 

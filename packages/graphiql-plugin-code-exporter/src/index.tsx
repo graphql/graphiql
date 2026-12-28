@@ -1,4 +1,8 @@
-import { useOperationsEditorState, type GraphiQLPlugin } from '@graphiql/react';
+import {
+  PanelHeader,
+  useOperationsEditorState,
+  type GraphiQLPlugin,
+} from '@graphiql/react';
 import type { FC } from 'react';
 import GraphiQLCodeExporter, {
   GraphiQLCodeExporterProps,
@@ -12,11 +16,14 @@ const GraphiQLCodeExporterPlugin: FC<
 > = props => {
   const [operationsString] = useOperationsEditorState();
   return (
-    <GraphiQLCodeExporter
-      codeMirrorTheme="graphiql"
-      {...props}
-      query={operationsString}
-    />
+    <div className="graphiql-code-exporter-panel graphiql-side-panel-content">
+      <PanelHeader title="Code Exporter" />
+      <GraphiQLCodeExporter
+        codeMirrorTheme="graphiql"
+        {...props}
+        query={operationsString}
+      />
+    </div>
   );
 };
 

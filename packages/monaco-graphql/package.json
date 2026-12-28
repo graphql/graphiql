@@ -1,7 +1,7 @@
 {
   "name": "monaco-graphql",
   "description": "full service, official monaco mode for GraphQL",
-  "version": "2.0.0-beta.0",
+  "version": "2.0.1",
   "license": "MIT",
   "main": "dist/monaco.contribution.js",
   "module": "esm/monaco.contribution.js",
@@ -69,25 +69,25 @@
     "src"
   ],
   "scripts": {
-    "build": "tsgo -p tsconfig.json && tsgo -p tsconfig.esm.json",
-    "types:check": "tsgo --noEmit",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json",
+    "types:check": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
-    "graphql-language-service": "6.0.0-beta.0",
-    "picomatch-browser": "^2.2.6"
+    "graphql-language-service": "^6.0.1",
+    "minimatch": "^11.0.10"
   },
   "devDependencies": {
-    "@typescript/native-preview": "^7.0.0-dev.20260707.2",
-    "graphql": "^16.14.2",
-    "monaco-editor": "0.57.0",
-    "prettier": "3.3.2",
-    "vite": "^8.2.2",
-    "vscode-languageserver-types": "^3.17.1"
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "graphql": "^17.1.0",
+    "monaco-editor": "0.58.0",
+    "prettier": "3.10.1",
+    "vite": "^8.4.0",
+    "vscode-languageserver-types": "^3.18.6"
   },
   "peerDependencies": {
     "graphql": "^16.11.0 || ^17.0.0",
-    "monaco-editor": ">=0.56.0 <0.58.0",
+    "monaco-editor": ">=0.56.0 <0.59.0",
     "prettier": "^2.8.0 || ^3.0.0"
   }
 }

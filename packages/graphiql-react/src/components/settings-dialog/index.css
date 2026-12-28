@@ -14,7 +14,8 @@
   display: flex;
   gap: var(--px-16);
   justify-content: space-between;
-  padding: var(--px-12) var(--px-16);
+  padding-block: var(--px-12);
+  padding-inline: var(--dialog-padding-x);
 }
 
 .graphiql-settings-section:last-child {
@@ -26,7 +27,7 @@
   flex-shrink: 0;
   font-family: var(--font-family);
   font-size: var(--font-size-small);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-ui);
   margin: 0;
   min-width: 72px;
@@ -61,7 +62,7 @@
   color: oklch(var(--fg-default));
   font-family: var(--font-family);
   font-size: var(--font-size-small);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-ui);
   cursor: pointer;
   transition:

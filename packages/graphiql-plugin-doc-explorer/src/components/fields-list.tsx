@@ -108,8 +108,7 @@ const FieldRow: FC<FieldRowProps> = ({ field, isActive, deprecated }) => {
   const { push } = useDocExplorerActions();
 
   return (
-    <button
-      type="button"
+    <div
       className={[
         'graphiql-doc-explorer-field-row',
         isActive ? 'graphiql-doc-explorer-field-row--active' : '',
@@ -117,13 +116,19 @@ const FieldRow: FC<FieldRowProps> = ({ field, isActive, deprecated }) => {
       ]
         .filter(Boolean)
         .join(' ')}
-      onClick={() => push({ name: field.name, def: field })}
-      aria-current={isActive ? 'true' : undefined}
     >
       <div className="graphiql-doc-explorer-field-row-sig">
-        <span className="graphiql-doc-explorer-field-row-name">
+        {/* The field name is the row's button; its hit area is stretched over
+            the whole row in CSS so the type links can stay real links outside
+            of it instead of being nested inside a button. */}
+        <button
+          type="button"
+          className="graphiql-doc-explorer-field-row-name"
+          onClick={() => push({ name: field.name, def: field })}
+          aria-current={isActive ? 'true' : undefined}
+        >
           {field.name}
-        </span>
+        </button>
         <span className="graphiql-doc-explorer-field-row-colon">:</span>
         <span className="graphiql-doc-explorer-field-row-type">
           {renderType(field.type, namedType => (
@@ -136,6 +141,6 @@ const FieldRow: FC<FieldRowProps> = ({ field, isActive, deprecated }) => {
           {field.description}
         </div>
       )}
-    </button>
+    </div>
   );
 };

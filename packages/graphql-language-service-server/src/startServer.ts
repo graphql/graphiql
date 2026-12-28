@@ -234,9 +234,8 @@ export async function addHandlers({
     },
   );
 
-  connection.onNotification(
-    DidCloseTextDocumentNotification.type,
-    messageProcessor.handleDidCloseNotification,
+  connection.onNotification(DidCloseTextDocumentNotification.type, params =>
+    messageProcessor.handleDidCloseNotification(params),
   );
   connection.onRequest(ShutdownRequest.type, () =>
     messageProcessor.handleShutdownRequest(),
@@ -246,7 +245,7 @@ export async function addHandlers({
   );
 
   // Ignore cancel requests
-  connection.onNotification('$/cancelRequest', () => ({}));
+  connection.onNotification('$/cancelRequest', () => {});
 
   connection.onRequest(InitializeRequest.type, (params, token) =>
     messageProcessor.handleInitializeRequest(
@@ -270,8 +269,11 @@ export async function addHandlers({
     messageProcessor.handleHoverRequest(params),
   );
 
-  connection.onNotification(DidChangeWatchedFilesNotification.type, params =>
-    messageProcessor.handleWatchedFilesChangedNotification(params),
+  connection.onNotification(
+    DidChangeWatchedFilesNotification.type,
+    async params => {
+      await messageProcessor.handleWatchedFilesChangedNotification(params);
+    },
   );
 
   connection.onRequest(DocumentSymbolRequest.type, params =>
@@ -282,7 +284,10 @@ export async function addHandlers({
     messageProcessor.handleWorkspaceSymbolRequest(params),
   );
 
-  connection.onNotification(DidChangeConfigurationNotification.type, params =>
-    messageProcessor.handleDidChangeConfiguration(params),
+  connection.onNotification(
+    DidChangeConfigurationNotification.type,
+    async params => {
+      await messageProcessor.handleDidChangeConfiguration(params);
+    },
   );
 }

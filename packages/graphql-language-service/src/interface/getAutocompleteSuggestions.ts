@@ -69,7 +69,9 @@ import {
   getDefinitionState,
   GraphQLDocumentMode,
   parseDocument,
+  isIgnored,
 } from '../parser';
+import { lookahead } from '../parser/onlineParser';
 import {
   hintList,
   objectValues,
@@ -289,11 +291,14 @@ export function getAutocompleteSuggestions(
     );
   }
 
-  // Field names
+  // Between tokens, use the grammar to find out whether a name can be a field.
+  const betweenTokens = [...token.string].every(isIgnored);
   if (
-    kind === RuleKinds.SELECTION_SET ||
-    kind === RuleKinds.FIELD ||
-    kind === RuleKinds.ALIASED_FIELD
+    betweenTokens
+      ? typeInfo.parentType && canCompleteFieldName(state, opts)
+      : kind === RuleKinds.SELECTION_SET ||
+        kind === RuleKinds.FIELD ||
+        kind === RuleKinds.ALIASED_FIELD
   ) {
     return getSuggestionsForFieldNames(token, typeInfo, opts);
   }
@@ -508,6 +513,21 @@ function getSuggestionsForExtensionDefinitions(
   token: ContextToken,
 ): CompletionItem[] {
   return hintList(token, typeSystemCompletionItems);
+}
+
+function canCompleteFieldName(
+  state: State,
+  options: AutocompleteSuggestionOptions,
+): boolean {
+  const next = lookahead(
+    state,
+    { kind: 'Name', value: '__field' },
+    options.experimentalFragmentArguments,
+  );
+  return (
+    (next?.kind === RuleKinds.FIELD && next.step === 0) ||
+    (next?.kind === RuleKinds.ALIASED_FIELD && next.step === 2)
+  );
 }
 
 function getSuggestionsForFieldNames(

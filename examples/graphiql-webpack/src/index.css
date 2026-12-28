@@ -12,15 +12,6 @@ body {
   height: 100vh;
 }
 
-.plugin-title {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-medium);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 1rem;
-}
-
 .select-server--button {
   background-color: oklch(var(--btn-primary));
   border: 0 none;

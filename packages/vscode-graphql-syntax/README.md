@@ -3,6 +3,8 @@
 Adds full GraphQL syntax highlighting and language support such as bracket
 matching.
 
+Requires VS Code 1.104.0 or later. All three GraphQL extensions share the Node.js 22.18.0 or newer extension-host baseline provided by VS Code.
+
 - Supports `.graphql`/`.gql`/`.graphqls` highlighting
 - Javascript, Typescript & JSX/TSX (examples: [test.js](https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/tests/__fixtures__/test.js) & [test.ts](https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/tests/__fixtures__/test.ts))
 - Vue (examples: [test-sfc-comp.vue](https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/tests/__fixtures__/test-sfc-comp.vue) & [test-sfc.vue](https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/tests/__fixtures__/test-sfc.vue))

@@ -13,8 +13,11 @@ import {
   FragmentDefinitionNode,
   GraphQLError,
   GraphQLSchema,
+  Lexer,
   Location,
+  Source,
   SourceLocation,
+  TokenKind,
   ValidationRule,
   print,
   validate,
@@ -25,9 +28,9 @@ import { CharacterStream, onlineParser, parseDocument } from '../parser';
 
 import { Range, validateWithCustomRules, Position } from '../utils';
 
-import { DiagnosticSeverity, Diagnostic } from 'vscode-languageserver-types';
+import { DiagnosticSeverity } from 'vscode-languageserver-types';
 
-import { GraphQLLanguageServiceOptions, IRange } from '../types';
+import { GraphQLLanguageServiceOptions, IRange, Diagnostic } from '../types';
 
 // this doesn't work without the 'as', kinda goofy
 
@@ -63,6 +66,11 @@ export function getDiagnostics(
   externalFragments?: FragmentDefinitionNode[] | string,
   options?: GraphQLLanguageServiceOptions,
 ): Array<Diagnostic> {
+  // External fragments can introduce diagnostics outside an empty editor.
+  if (isEmptyDocument(query)) {
+    return [];
+  }
+
   let ast = null;
   let fragments = '';
   if (externalFragments) {
@@ -194,6 +202,20 @@ export function getRange(location: SourceLocation, queryText: string): IRange {
   // @ts-expect-error -- https://github.com/microsoft/TypeScript/pull/32695
   const end = stream.getCurrentPosition();
   return new Range(new Position(line, start), new Position(line, end));
+}
+
+/**
+ * A document is empty when it only contains ignored tokens. The GraphQL
+ * lexer skips whitespace, commas, comments and the BOM, so the first token
+ * of an empty document is EOF. Input the lexer cannot tokenize is not
+ * empty; the parser reports it as a syntax error instead.
+ */
+function isEmptyDocument(query: string): boolean {
+  try {
+    return new Lexer(new Source(query)).advance().kind === TokenKind.EOF;
+  } catch {
+    return false;
+  }
 }
 
 /**

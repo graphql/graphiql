@@ -10,6 +10,7 @@ export interface Params<SerializedValue = string> {
 
   confirmCloseTab?: 'true';
   onPrettifyQuery?: 'true';
+  portalContainer?: 'body';
   forcedTheme?: 'light' | 'dark' | 'system';
   defaultTheme?: Theme;
 }

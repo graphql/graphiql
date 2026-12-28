@@ -2,45 +2,30 @@
 // opt this file out so `useGraphiQL` / `useGraphiQLActions` stay live.
 'use no memo';
 
-import type { FC } from 'react';
+import { useId, type FC } from 'react';
 import type { HttpMethod } from '@graphiql/toolkit';
 import type { OperationDefinitionNode } from 'graphql';
-import { clsx } from 'clsx';
 import { useGraphiQL, useGraphiQLActions } from '../provider';
 import { KeycapHint, MODIFIER } from '../keycap-hint';
-import { Tooltip } from '../tooltip';
 import { DropdownMenu } from '../dropdown-menu';
+import { Tooltip } from '../tooltip';
+import { MethodPill } from '../method-pill';
 import { PlayIcon, StopIcon, ChevronDownIcon } from '../../icons';
-import {
-  getRunBlockReason,
-  resolveActiveOperation,
-} from '../../utility/run-block';
+import { resolveActiveOperation } from '../../utility/active-operation';
+import { useTransportMethod } from './use-transport-method';
+import '../../style/selection.css';
 import './index.css';
 
-/**
- * Runs the active operation, and stops it while one is in flight. When the
- * document holds more than one operation the button grows a caret that opens a
- * picker, so a specific operation can be chosen instead of the active one.
- */
+/** Select an operation and its query method separately from executing it. */
 export const ExecuteButton: FC = () => {
   const { run, stop, setOperationName } = useGraphiQLActions();
   const isFetching = useGraphiQL(state => state.isFetching);
   const isSubscribed = useGraphiQL(state => Boolean(state.subscription));
   const operations = useGraphiQL(state => state.operations);
   const operationName = useGraphiQL(state => state.operationName);
-  const overrideOperationName = useGraphiQL(
-    state => state.overrideOperationName,
-  );
-  const transportMethod = useGraphiQL(state => state.transportMethod);
-  const runDisabledReason = useGraphiQL(state =>
-    getRunBlockReason(
-      state.transportMethod,
-      resolveActiveOperation(
-        state.operations,
-        state.overrideOperationName ?? state.operationName,
-      ),
-    ),
-  );
+  const transport = useGraphiQL(state => state.transport);
+  const executingOperation = useGraphiQL(state => state.executingOperation);
+  const method = useTransportMethod(transport);
 
   return (
     <ExecuteButtonView
@@ -48,9 +33,8 @@ export const ExecuteButton: FC = () => {
       isSubscribed={isSubscribed}
       operations={operations}
       operationName={operationName}
-      overrideOperationName={overrideOperationName}
-      transportMethod={transportMethod}
-      runDisabledReason={runDisabledReason}
+      executingOperation={executingOperation}
+      {...method}
       onRun={run}
       onStop={stop}
       onSetOperationName={setOperationName}
@@ -62,139 +46,254 @@ export type ExecuteButtonViewProps = {
   isFetching: boolean;
   /** An active subscription keeps the button in its stop state. */
   isSubscribed?: boolean;
-  /** Non-null when a run is blocked; the string is the reason shown in a tooltip. */
-  runDisabledReason?: string | null;
-  /** The document's operations. A caret + picker only appears for more than one. */
   operations?: OperationDefinitionNode[];
   operationName?: string | null;
-  /** When set, an external caller has pinned the operation; the picker is hidden. */
-  overrideOperationName?: string | null;
-  transportMethod?: HttpMethod | null;
+  /** The request snapshot, retained while the editor selection changes. */
+  executingOperation?: OperationDefinitionNode;
+  /** Effective query method; mutations display POST and subscriptions omit it. */
+  queryMethod?: HttpMethod;
+  supportedMethods?: readonly HttpMethod[];
+  methodOverride?: HttpMethod;
+  /** Only label Auto when the transport's selection policy is known. */
+  isMethodAutomatic?: boolean;
   onRun: () => void;
   onStop: () => void;
   onSetOperationName?: (operationName: string) => void;
+  onSetMethod?: (method?: HttpMethod) => void;
 };
 
 export const ExecuteButtonView: FC<ExecuteButtonViewProps> = ({
   isFetching,
   isSubscribed = false,
-  runDisabledReason = null,
   operations = [],
   operationName = null,
-  overrideOperationName = null,
-  transportMethod = null,
+  executingOperation,
+  queryMethod,
+  supportedMethods = [],
+  methodOverride,
+  isMethodAutomatic = false,
   onRun,
   onStop,
   onSetOperationName,
+  onSetMethod,
 }) => {
+  const nameId = useId();
   const isRunning = isFetching || isSubscribed;
-  // Never block the stop affordance; only a fresh run can be blocked.
-  const isBlocked = !isRunning && runDisabledReason !== null;
-  // A picker only makes sense when there's a choice to make, and only when
-  // nothing outside the editor has already pinned the operation to run.
-  const hasOptions =
-    operations.length > 1 && typeof overrideOperationName !== 'string';
-  // While running, the button is a single-purpose stop control; a picker
-  // alongside it would offer to start something that can't start yet.
-  const showCaret = hasOptions && !isRunning;
-  const activeOperation = resolveActiveOperation(
-    operations,
-    overrideOperationName ?? operationName,
-  );
-
-  const selectOperation = (selectedOperationName: string | undefined) => {
-    if (selectedOperationName && selectedOperationName !== operationName) {
-      onSetOperationName?.(selectedOperationName);
-    }
-    onRun();
-  };
-
-  const primaryButton = (
-    <button
-      type="button"
-      className={clsx(
-        'graphiql-execute-button-primary',
-        !showCaret && 'graphiql-execute-button-primary--solo',
+  const activeOperation =
+    isRunning && executingOperation
+      ? executingOperation
+      : resolveActiveOperation(operations, operationName);
+  const operationLabel = activeOperation
+    ? (activeOperation.name?.value ??
+      `<Anonymous ${activeOperation.operation}>`)
+    : 'Choose operation';
+  const isQuery = activeOperation?.operation === 'query';
+  const method =
+    activeOperation && activeOperation.operation !== 'subscription'
+      ? isQuery
+        ? queryMethod
+        : queryMethod && 'POST'
+      : undefined;
+  const automatic = isQuery && isMethodAutomatic;
+  const canSelectMethod = Boolean(onSetMethod);
+  const name = (
+    <>
+      {activeOperation && (
+        <>
+          <MethodPill operation={activeOperation.operation} />{' '}
+        </>
       )}
-      onClick={isRunning ? onStop : onRun}
-      disabled={isBlocked}
-      aria-label={isRunning ? 'Stop operation' : 'Run operation'}
-    >
-      {isRunning ? (
-        <StopIcon className="graphiql-execute-button-icon" aria-hidden="true" />
-      ) : (
-        <PlayIcon className="graphiql-execute-button-icon" aria-hidden="true" />
-      )}
-      <span className="graphiql-execute-button-label">
-        {isRunning ? 'Stop' : 'Run'}
+      <span id={nameId} className="graphiql-execute-button-name">
+        {operationLabel}
       </span>
-      <span className="graphiql-execute-button-sep" aria-hidden="true" />
-      <KeycapHint
-        keys={[MODIFIER.Meta, MODIFIER.Enter]}
-        ariaLabel={
-          isRunning ? 'Stop operation shortcut' : 'Run operation shortcut'
-        }
-      />
-    </button>
+    </>
+  );
+  const methodLabel = (
+    <span
+      id={`${nameId}-method`}
+      className="graphiql-execute-button-method-label"
+    >
+      {method}
+    </span>
   );
 
   return (
     <div className="graphiql-execute-button">
-      {isBlocked ? (
-        <Tooltip label={runDisabledReason}>
-          {/* A native disabled button emits no pointer/focus events, so Radix
-              would never open the tooltip. Wrap it in a focusable span that
-              receives the events instead. */}
-          <span className="graphiql-execute-button-tooltip-target" tabIndex={0}>
-            {primaryButton}
+      <Tooltip
+        label={
+          <span className="graphiql-execute-button-tooltip-label">
+            <span>{isRunning ? 'Stop operation' : 'Run operation'}</span>
+            <KeycapHint
+              keys={[MODIFIER.Meta, MODIFIER.Enter]}
+              ariaLabel={
+                isRunning ? 'Stop operation shortcut' : 'Run operation shortcut'
+              }
+            />
           </span>
-        </Tooltip>
-      ) : (
-        primaryButton
-      )}
+        }
+      >
+        <button
+          type="button"
+          className="graphiql-execute-button-segment graphiql-execute-button-primary"
+          onClick={isRunning ? onStop : onRun}
+          aria-label={isRunning ? 'Stop operation' : 'Run operation'}
+          aria-describedby={nameId}
+        >
+          {isRunning ? (
+            <StopIcon
+              className="graphiql-execute-button-icon"
+              aria-hidden="true"
+            />
+          ) : (
+            <PlayIcon
+              className="graphiql-execute-button-icon"
+              aria-hidden="true"
+            />
+          )}
+        </button>
+      </Tooltip>
 
-      {showCaret && (
-        <>
-          <span className="graphiql-execute-button-sep" aria-hidden="true" />
-          <DropdownMenu>
+      {operations.length > 1 ? (
+        <DropdownMenu>
+          <Tooltip label={operationLabel}>
             <DropdownMenu.Button
               type="button"
-              className="graphiql-execute-button-caret"
-              aria-label="Choose operation to run"
+              className="graphiql-execute-button-segment graphiql-execute-button-operation"
+              disabled={isRunning}
             >
+              {name}
               <ChevronDownIcon
                 className="graphiql-execute-button-caret-icon"
                 aria-hidden="true"
-              />
+              />{' '}
+              <span className="graphiql-sr-only">
+                {activeOperation ? 'Choose operation to run' : 'to run'}
+              </span>
             </DropdownMenu.Button>
-            <DropdownMenu.Content align="end">
-              {operations.map((operation, i) => {
-                const opName = operation.name?.value;
-                const label = opName ?? `<Unnamed ${operation.operation}>`;
-                const isActive = operation === activeOperation;
-                return (
-                  <DropdownMenu.Item
-                    key={`${label}-${i}`}
-                    disabled={
-                      getRunBlockReason(transportMethod, operation) !== null
+          </Tooltip>
+          <DropdownMenu.Content align="end">
+            {operations.map((operation, i) => {
+              const opName = operation.name?.value;
+              const label = opName ?? `<Anonymous ${operation.operation}>`;
+              return (
+                <DropdownMenu.Item
+                  key={`${label}-${i}`}
+                  textValue={label}
+                  disabled={!opName}
+                  className="graphiql-execute-button-option graphiql-selection-item"
+                  role="menuitemradio"
+                  aria-checked={operation === activeOperation}
+                  onSelect={() => {
+                    if (opName && opName !== operationName) {
+                      onSetOperationName?.(opName);
                     }
-                    onSelect={() => selectOperation(opName)}
+                  }}
+                >
+                  <span className="graphiql-execute-button-menu-item">
+                    <MethodPill operation={operation.operation} />
+                    <span>{label}</span>
+                  </span>
+                </DropdownMenu.Item>
+              );
+            })}
+          </DropdownMenu.Content>
+        </DropdownMenu>
+      ) : (
+        <Tooltip label={operationLabel}>
+          <span className="graphiql-execute-button-segment graphiql-execute-button-operation">
+            {name}
+          </span>
+        </Tooltip>
+      )}
+
+      {method &&
+        (canSelectMethod ? (
+          <DropdownMenu>
+            <DropdownMenu.Button
+              type="button"
+              className="graphiql-execute-button-segment graphiql-execute-button-method"
+              disabled={isRunning}
+            >
+              {methodLabel}
+              <ChevronDownIcon
+                className="graphiql-execute-button-caret-icon"
+                aria-hidden="true"
+              />{' '}
+              <span className="graphiql-sr-only">Choose request method</span>
+            </DropdownMenu.Button>
+            <DropdownMenu.Content align="end" aria-label="Request method">
+              {isQuery && (
+                <>
+                  <DropdownMenu.Item
+                    className="graphiql-execute-button-option graphiql-selection-item"
+                    role="menuitemradio"
+                    aria-checked={automatic}
+                    onSelect={() => onSetMethod?.()}
                   >
-                    <span
-                      className={clsx(
-                        'graphiql-execute-button-menu-item',
-                        isActive && 'graphiql-execute-button-menu-item--active',
-                      )}
-                    >
-                      {label}
+                    <span className="graphiql-execute-button-menu-item">
+                      Auto
                     </span>
                   </DropdownMenu.Item>
+                  <DropdownMenu.Separator />
+                </>
+              )}
+              {(['QUERY', 'POST', 'GET'] as const).map(candidate => {
+                const unavailableReason =
+                  !isQuery && candidate !== 'POST'
+                    ? `${candidate} is not supported for mutations.`
+                    : !supportedMethods.includes(candidate)
+                      ? `This server does not support ${candidate}.`
+                      : undefined;
+                const selected =
+                  !unavailableReason &&
+                  (isQuery
+                    ? !automatic &&
+                      (methodOverride ?? queryMethod) === candidate
+                    : candidate === 'POST');
+                const item = (
+                  <DropdownMenu.Item
+                    key={candidate}
+                    className="graphiql-execute-button-option graphiql-execute-button-method-option graphiql-selection-item"
+                    role="menuitemradio"
+                    textValue={candidate}
+                    aria-disabled={unavailableReason ? true : undefined}
+                    aria-checked={selected}
+                    onSelect={event => {
+                      if (unavailableReason) {
+                        event.preventDefault();
+                      } else if (isQuery) {
+                        onSetMethod?.(candidate);
+                      }
+                    }}
+                  >
+                    <span className="graphiql-execute-button-menu-item">
+                      {candidate}
+                    </span>
+                  </DropdownMenu.Item>
+                );
+                return unavailableReason ? (
+                  <Tooltip
+                    key={candidate}
+                    label={unavailableReason}
+                    side="left"
+                  >
+                    {item}
+                  </Tooltip>
+                ) : (
+                  item
                 );
               })}
             </DropdownMenu.Content>
           </DropdownMenu>
-        </>
-      )}
+        ) : (
+          <Tooltip
+            label={isQuery ? 'Query request method' : 'Mutations require POST'}
+          >
+            <span className="graphiql-execute-button-segment graphiql-execute-button-method">
+              {methodLabel}
+            </span>
+          </Tooltip>
+        ))}
     </div>
   );
 };

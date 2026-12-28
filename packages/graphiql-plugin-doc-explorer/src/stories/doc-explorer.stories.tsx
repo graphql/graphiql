@@ -11,7 +11,7 @@ import {
   GraphQLString,
   GraphQLUnionType,
 } from 'graphql';
-import { Tooltip } from '@graphiql/react';
+import { GraphiQLProvider, Tooltip } from '@graphiql/react';
 import { DocExplorerStore } from '../context';
 import { TypeDocumentation } from '../components/type-documentation';
 import { FieldDocumentation } from '../components/field-documentation';
@@ -163,9 +163,14 @@ const StarWarsSchema = new GraphQLSchema({
 function withDocExplorerStore(Story: React.FC) {
   return (
     <Tooltip.Provider>
-      <DocExplorerStore>
-        <Story />
-      </DocExplorerStore>
+      <GraphiQLProvider
+        schema={StarWarsSchema}
+        fetcher={async () => ({ data: null })}
+      >
+        <DocExplorerStore>
+          <Story />
+        </DocExplorerStore>
+      </GraphiQLProvider>
     </Tooltip.Provider>
   );
 }

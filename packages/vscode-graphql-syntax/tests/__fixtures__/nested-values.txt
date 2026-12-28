@@ -1,0 +1,13 @@
+scalar Date
+
+query Search($since: Date = null) {
+  results(
+    filters: [
+      { created: $since, flags: [true, false, null, nullValue, trueValue] }
+      { label: "line\n\u0041" }
+    ]
+    limit: 10
+  ) {
+    id
+  }
+}

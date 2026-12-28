@@ -33,6 +33,7 @@ export const WithMetadata: Story = {
     return (
       <ResponseHeader
         status={200}
+        method="QUERY"
         statusText="OK"
         timeMs={143}
         sizeBytes={2812}
@@ -59,12 +60,13 @@ export const ErrorStatus: Story = {
   },
 };
 
-export const TreeView: Story = {
+export const TableView: Story = {
   render() {
-    const [view, setView] = useState<ResponseView>('tree');
+    const [view, setView] = useState<ResponseView>('table');
     return (
       <ResponseHeader
         status={200}
+        method="QUERY"
         timeMs={56}
         sizeBytes={1024}
         view={view}

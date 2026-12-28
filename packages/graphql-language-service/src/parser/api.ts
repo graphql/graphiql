@@ -53,6 +53,9 @@ export function runOnlineParser(
 
   for (let i = 0; i < lines.length; i++) {
     stream = new CharacterStream(lines[i]);
+    if (stream.eol()) {
+      style = parser.token(stream, state);
+    }
     while (!stream.eol()) {
       style = parser.token(stream, state);
       const code = callback(stream, state, style, i);
@@ -153,35 +156,32 @@ export function getTokenAtPosition(
   offset = 0,
   options?: GraphQLLanguageServiceOptions,
 ): ContextToken {
-  let styleAtCursor = null;
-  let stateAtCursor = null;
-  let stringAtCursor = null;
+  let tokenAtCursor: ContextToken | undefined;
   const token = runOnlineParser(
     queryText,
     (stream, state, style, index) => {
-      if (
-        index !== cursor.line ||
-        stream.getCurrentPosition() + offset < cursor.character + 1
-      ) {
+      if (index !== cursor.line) {
         return;
       }
-      styleAtCursor = style;
-      stateAtCursor = { ...state };
-      stringAtCursor = stream.current();
+      const end = stream.getCurrentPosition();
+      const onEmptyLine =
+        cursor.character === 0 && stream.sol() && stream.eol();
+      if (!onEmptyLine && end + offset < cursor.character + 1) {
+        return;
+      }
+      tokenAtCursor = {
+        start: stream.getStartOfToken(),
+        end,
+        string: stream.current(),
+        state: { ...state },
+        style,
+      };
       return 'BREAK';
     },
     options,
   );
 
-  // Return the state/style of parsed token in case those at cursor aren't
-  // available.
-  return {
-    start: token.start,
-    end: token.end,
-    string: stringAtCursor || token.string,
-    state: stateAtCursor || token.state,
-    style: styleAtCursor || token.style,
-  };
+  return tokenAtCursor ?? token;
 }
 
 /**

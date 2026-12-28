@@ -48,6 +48,7 @@ borggreve
 bram
 browserslist
 browserslistrc
+buildtool
 cacheable
 calar
 calt
@@ -151,10 +152,12 @@ listvalues
 lostplan
 maint
 manypkg
+marijn
 marko
 matchingbracket
 medellín
 menlo
+menuitemradio
 meros
 microtasks
 middlewares
@@ -235,6 +238,7 @@ searchcursor
 selectionset
 sfc's
 sgrove
+shikijs
 simha
 singleline
 skywalker
@@ -302,3 +306,4 @@ yjs
 yoshiakis
 zdravo
 zustand
+alnum

@@ -16,7 +16,7 @@
 
   & code,
   & pre {
-    border-radius: var(--border-radius-4);
+    border-radius: var(--radius-sm);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-inline-code);
   }
@@ -50,7 +50,7 @@
   }
 
   & img {
-    border-radius: var(--border-radius-4);
+    border-radius: var(--radius-sm);
     max-height: 120px;
     max-width: 100%;
   }

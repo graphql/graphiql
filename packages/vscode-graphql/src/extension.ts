@@ -3,7 +3,7 @@ import {
   ExtensionContext,
   window,
   commands,
-  OutputChannel,
+  LogOutputChannel,
 } from 'vscode';
 
 import {
@@ -20,8 +20,9 @@ import { createStatusBar, initStatusBar } from './apis/statusBar';
 let client: LanguageClient;
 
 export async function activate(context: ExtensionContext) {
-  const outputChannel: OutputChannel = window.createOutputChannel(
+  const outputChannel: LogOutputChannel = window.createOutputChannel(
     'GraphQL Language Server',
+    { log: true },
   );
 
   const config = getConfig();

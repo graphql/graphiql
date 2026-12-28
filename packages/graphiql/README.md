@@ -97,7 +97,7 @@ implement your own transport, you can use the `Transport` type from
 `fetcher` is still supported — it's deprecated but not removed, and predates
 `transport`. Unlike a `transport`, a `fetcher` is a plain function that returns
 an execution result directly, with no access to the underlying HTTP response.
-See the [v6 migration guide](../../docs/migration/graphiql-6.0.0.md#new-transport-prop)
+See the [v6 migration guide](../../docs/migration/graphiql-6.0.0.md#new-transport-api)
 if you're moving from `fetcher` to `transport`.
 
 The following is everything you need to render GraphiQL in your React
@@ -149,10 +149,10 @@ Branding and toolbar customization moved off the children API in `graphiql@6`:
 Starting with `graphiql@2` there exists a simple plugin API that allows you to
 build your own custom tools right into GraphiQL.
 
-There are two built-in plugins that come with GraphiQL: The documentation
-explorer and the query history. Both can be toggled using icons in the sidebar
-on the left side of the screen. When opened, they appear next to the sidebar in
-a resizable portion of the screen.
+GraphiQL includes the History, Query Builder, and Collections plugins by
+default. The documentation explorer is the default reference plugin. These can
+be toggled using icons in the sidebar on the left side of the screen. When
+opened, they appear next to the sidebar in a resizable portion of the screen.
 
 To define your own plugin, all you need is a JavaScript object with three
 properties:
@@ -165,9 +165,21 @@ properties:
   shown next to the sidebar when opening the plugin
 
 You can pass a list of plugin objects to the `GraphiQL` component using the
-`plugins` prop. You can also control the visibility state of plugins using the
-`visiblePlugin` prop and react to changes of the plugin visibility state using
-the `onTogglePluginVisibility` prop.
+`plugins` prop. Doing so replaces the default list. Start with the immutable
+`DEFAULT_PLUGINS` export when adding or removing a plugin so you don't need to
+import the built-in plugin packages directly:
+
+```jsx
+import { DEFAULT_PLUGINS, GraphiQL } from 'graphiql';
+
+const plugins = [...DEFAULT_PLUGINS, myPlugin];
+
+<GraphiQL plugins={plugins} transport={transport} />;
+```
+
+You can also control the visibility state of plugins using the `visiblePlugin`
+prop and react to changes of the plugin visibility state using the
+`onTogglePluginVisibility` prop.
 
 Inside the component you pass to `content` you can interact with the GraphiQL
 state using the hooks provided by `@graphiql/react`.
@@ -183,6 +195,10 @@ variables in [`root.css`](../graphiql-react/src/style/root.css) are deprecated
 Overriding these variables is the only officially supported way of customizing
 the appearance of GraphiQL. Starting from version 2, class names are no longer
 be considered stable and might change between minor or patch version updates.
+
+Dialogs, menus, and tooltips render inside the GraphiQL container by default. To render them elsewhere, pass a host element as the `portalContainer` prop on `GraphiQL` or `GraphiQLInterface`. Pass `null` while the host element is unavailable.
+
+Overlays follow GraphiQL's theme, density, and font size without changing the host element. If the host has a `graphiql-theme` or `graphiql-container` class or sits inside an element with either class, overlays inherit that element's styles instead.
 
 ### Editor Theme
 

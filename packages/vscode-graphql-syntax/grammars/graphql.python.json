@@ -4,7 +4,7 @@
   "patterns": [
     {
       "contentName": "meta.embedded.block.graphql",
-      "begin": "\\s+(gql)\\s*\\(\\s*(''')",
+      "begin": "\\s*\\b(gql)\\s*\\(\\s*('''|\"\"\")",
       "beginCaptures": {
         "1": {
           "name": "entity.name.function"
@@ -13,7 +13,7 @@
           "name": "string.quoted.multi.python"
         }
       },
-      "end": "(''')",
+      "end": "(\\2)",
       "endCaptures": {
         "1": {
           "name": "string.quoted.multi.python"
@@ -27,30 +27,7 @@
     },
     {
       "contentName": "meta.embedded.block.graphql",
-      "begin": "\\s+(gql)\\s*\\(\\s*(\"\"\")",
-      "beginCaptures": {
-        "1": {
-          "name": "entity.name.function"
-        },
-        "2": {
-          "name": "string.quoted.multi.python"
-        }
-      },
-      "end": "(\"\"\")",
-      "endCaptures": {
-        "1": {
-          "name": "string.quoted.multi.python"
-        }
-      },
-      "patterns": [
-        {
-          "include": "source.graphql"
-        }
-      ]
-    },
-    {
-      "contentName": "meta.embedded.block.graphql",
-      "begin": "\\s+(gql)\\s*\\(\\s*$",
+      "begin": "\\s*\\b(gql)\\s*\\(\\s*$",
       "beginCaptures": {
         "1": {
           "name": "entity.name.function"
@@ -59,32 +36,13 @@
       "end": "\\)|,",
       "patterns": [
         {
-          "begin": "^\\s*(''')",
+          "begin": "^\\s*('''|\"\"\")",
           "beginCaptures": {
             "1": {
               "name": "string.quoted.multi.python"
             }
           },
-          "end": "(''')",
-          "endCaptures": {
-            "1": {
-              "name": "string.quoted.multi.python"
-            }
-          },
-          "patterns": [
-            {
-              "include": "source.graphql"
-            }
-          ]
-        },
-        {
-          "begin": "^\\s*(\"\"\")",
-          "beginCaptures": {
-            "1": {
-              "name": "string.quoted.multi.python"
-            }
-          },
-          "end": "(\"\"\")",
+          "end": "(\\1)",
           "endCaptures": {
             "1": {
               "name": "string.quoted.multi.python"
@@ -99,7 +57,7 @@
       ]
     },
     {
-      "begin": "(''')(#graphql)",
+      "begin": "('''|\"\"\")(#graphql)",
       "beginCaptures": {
         "1": {
           "name": "string.quoted.multi.python"
@@ -108,29 +66,7 @@
           "name": "comment.line.graphql.js"
         }
       },
-      "end": "(''')",
-      "endCaptures": {
-        "1": {
-          "name": "string.quoted.multi.python"
-        }
-      },
-      "patterns": [
-        {
-          "include": "source.graphql"
-        }
-      ]
-    },
-    {
-      "begin": "(\"\"\")(#graphql)",
-      "beginCaptures": {
-        "1": {
-          "name": "string.quoted.multi.python"
-        },
-        "2": {
-          "name": "comment.line.graphql.js"
-        }
-      },
-      "end": "(\"\"\")",
+      "end": "(\\1)",
       "endCaptures": {
         "1": {
           "name": "string.quoted.multi.python"

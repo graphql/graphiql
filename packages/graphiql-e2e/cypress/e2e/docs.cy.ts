@@ -2,6 +2,28 @@ beforeEach(() => {
   cy.visitGraphiQL();
 });
 
+it('keeps the documentation pane at workspace height while closed', () => {
+  const pane = () => cy.get('.graphiql-plugin');
+  const expectWorkspaceHeight = () =>
+    pane().should(([element]) => {
+      const height = element.getBoundingClientRect().height;
+      const workspaceHeight =
+        element.parentElement!.getBoundingClientRect().height;
+      expect(height).to.be.closeTo(workspaceHeight, 1);
+    });
+
+  pane().should('have.css', 'position', 'absolute');
+  expectWorkspaceHeight();
+
+  cy.showPlugin('Documentation Explorer');
+  cy.get('.graphiql-doc-explorer').should('be.visible');
+  expectWorkspaceHeight();
+
+  cy.hidePlugin('Documentation Explorer');
+  pane().should('have.css', 'position', 'absolute');
+  expectWorkspaceHeight();
+});
+
 describe('GraphiQL DocExplorer - button', () => {
   beforeEach(() => {
     cy.showPlugin('Documentation Explorer');
@@ -86,7 +108,7 @@ describe('GraphQL DocExplorer - deprecated fields', () => {
 
     // Click into the deprecated field to view its documentation
     cy.contains(
-      'button.graphiql-doc-explorer-field-row--deprecated',
+      '.graphiql-doc-explorer-field-row--deprecated .graphiql-doc-explorer-field-row-name',
       'deprecatedField',
     ).click();
 

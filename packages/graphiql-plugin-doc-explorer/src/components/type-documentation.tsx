@@ -50,13 +50,13 @@ export const TypeDocumentation: FC<TypeDocumentationProps> = ({
 };
 
 const ImplementsInterfaces: FC<{ type: GraphQLNamedType }> = ({ type }) => {
-  if (!isObjectType(type)) {
+  if (!isObjectType(type) && !isInterfaceType(type)) {
     return null;
   }
   const interfaces = type.getInterfaces();
   return interfaces.length > 0 ? (
     <ExplorerSection title="Implements">
-      {type.getInterfaces().map(implementedInterface => (
+      {interfaces.map(implementedInterface => (
         <div key={implementedInterface.name}>
           <TypeLink type={implementedInterface} />
         </div>
@@ -228,11 +228,20 @@ const PossibleTypes: FC<{ type: GraphQLNamedType }> = ({ type }) => {
   if (!schema || !isAbstractType(type)) {
     return null;
   }
+  // `getPossibleTypes` only lists object types, so an interface's
+  // implementations also include the interfaces that implement it.
+  let possibleTypes: readonly GraphQLNamedType[];
+  if (isInterfaceType(type)) {
+    const { interfaces, objects } = schema.getImplementations(type);
+    possibleTypes = [...interfaces, ...objects];
+  } else {
+    possibleTypes = schema.getPossibleTypes(type);
+  }
   return (
     <ExplorerSection
       title={isInterfaceType(type) ? 'Implementations' : 'Possible Types'}
     >
-      {schema.getPossibleTypes(type).map(possibleType => (
+      {possibleTypes.map(possibleType => (
         <div key={possibleType.name}>
           <TypeLink type={possibleType} />
         </div>

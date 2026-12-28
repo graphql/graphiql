@@ -5,14 +5,18 @@ import {
   formatResult,
   GetDefaultFieldNamesFn,
   getSelectedOperationName,
-  HttpMethod,
   isAsyncIterable,
   isObservable,
   Transport,
   TransportResponse,
   Unsubscribable,
 } from '@graphiql/toolkit';
-import { ExecutionResult, GraphQLError, print } from 'graphql';
+import {
+  ExecutionResult,
+  GraphQLError,
+  print,
+  type OperationDefinitionNode,
+} from 'graphql';
 import {
   getFragmentDependenciesForAST,
   getOperationFacts,
@@ -25,17 +29,14 @@ import getValue from 'get-value';
 
 import type { StateCreator } from 'zustand';
 import { tryParseJSONC } from '../utility';
-import {
-  getRunBlockReason,
-  resolveActiveOperation,
-} from '../utility/run-block';
 import { Range } from '../utility/monaco-ssr';
 import { STORAGE_KEY } from '../constants';
+import { resolveActiveOperation } from '../utility/active-operation';
 import type { SlicesWithActions, MonacoEditor } from '../types';
 
-export type ResponseView = 'json' | 'tree' | 'table';
+export type ResponseView = 'json' | 'table';
 
-const RESPONSE_VIEWS: readonly ResponseView[] = ['json', 'tree', 'table'];
+const RESPONSE_VIEWS: readonly ResponseView[] = ['json', 'table'];
 
 const byteLength = (value: string): number =>
   typeof TextEncoder === 'undefined'
@@ -91,6 +92,12 @@ export interface ExecutionSlice {
   isFetching: boolean;
 
   /**
+   * Operation captured from the last dispatched document. While fetching or
+   * subscribed, this identifies the request independently of editor changes.
+   */
+  executingOperation?: OperationDefinitionNode;
+
+  /**
    * The full `TransportResponse` envelope from the most recent completed
    * request. With a `Transport`, this carries the real HTTP wire metadata
    * (status, headers, timing, size). With a `Fetcher`, only `timing` and
@@ -142,12 +149,6 @@ export interface ExecutionSlice {
   abortController: AbortController | null;
 
   /**
-   * The operation name that will be sent with all GraphQL requests.
-   * @default null
-   */
-  overrideOperationName: string | null;
-
-  /**
    * A function to determine which field leafs are automatically added when
    * trying to execute a query with missing selection sets. It will be called
    * with the `GraphQLType` for which fields need to be added.
@@ -176,16 +177,6 @@ export interface ExecutionSlice {
    * timing, size). Mutually exclusive with `fetcher`.
    */
   transport?: Transport;
-
-  /**
-   * The currently active HTTP method as tracked in the store. Mirrors
-   * `transport.method` and updated via `setTransportMethod` so that
-   * consumers re-render when the method changes. `null` when using a
-   * fetcher (which has no observable method).
-   *
-   * @default null
-   */
-  transportMethod: HttpMethod | null;
 }
 
 export interface ExecutionActions {
@@ -208,20 +199,9 @@ export interface ExecutionActions {
    * Mark the upgrade-to-`transport` banner as dismissed and persist the choice.
    */
   dismissTransportUpgradeBanner(): void;
-
-  /**
-   * Switch the HTTP method used by subsequent requests and re-render
-   * consumers that read `transportMethod`. Only valid when `transport`
-   * is configured and `transport.supportedMethods` has more than one entry.
-   */
-  setTransportMethod(method: HttpMethod): void;
 }
 
 type BaseExecutionProps = {
-  /**
-   * This prop sets the operation name that is passed with a GraphQL request.
-   */
-  operationName?: string;
   getDefaultFieldNames?: GetDefaultFieldNamesFn;
 };
 
@@ -249,7 +229,7 @@ export type ExecutionProps = BaseExecutionProps &
 type CreateExecutionSlice = (
   initial: Pick<
     ExecutionSlice,
-    'overrideOperationName' | 'getDefaultFieldNames' | 'fetcher' | 'transport'
+    'getDefaultFieldNames' | 'fetcher' | 'transport'
   >,
 ) => StateCreator<
   SlicesWithActions,
@@ -338,7 +318,6 @@ export const createExecutionSlice: CreateExecutionSlice =
       subscription: null,
       abortController: null,
       queryId: 0,
-      transportMethod: initial.transport?.method ?? null,
       actions: {
         setResponseView(view: ResponseView) {
           const { storage } = get();
@@ -349,14 +328,6 @@ export const createExecutionSlice: CreateExecutionSlice =
           const { storage } = get();
           storage.set(STORAGE_KEY.transportUpgradeBannerDismissed, 'true');
           set({ transportUpgradeBannerDismissed: true });
-        },
-        setTransportMethod(method: HttpMethod) {
-          const { transport } = get();
-          if (!transport?.setMethod) {
-            return;
-          }
-          transport.setMethod(method);
-          set({ transportMethod: method });
         },
         stop() {
           set(({ subscription, abortController, queryId }) => {
@@ -387,11 +358,9 @@ export const createExecutionSlice: CreateExecutionSlice =
             tabs,
             activeTabIndex,
             subscription,
-            overrideOperationName,
             queryId,
             fetcher,
             transport,
-            transportMethod,
           } = get();
           if (!queryEditor || !responseEditor) {
             return;
@@ -422,7 +391,6 @@ export const createExecutionSlice: CreateExecutionSlice =
             facts?.operations,
           );
           const documentAST = facts?.documentAST;
-          const opName = overrideOperationName ?? selectedOperationName;
           actions.setOperationFacts({
             documentAST,
             operations: facts?.operations,
@@ -438,16 +406,6 @@ export const createExecutionSlice: CreateExecutionSlice =
             query,
             operationName: selectedOperationName ?? null,
           });
-
-          // Mutations are forbidden over GET. Don't silently fall back to POST —
-          // the UI disables Run in this state; bail out for any keyboard path too.
-          const blockReason = getRunBlockReason(
-            transportMethod,
-            resolveActiveOperation(facts?.operations, opName),
-          );
-          if (blockReason) {
-            return;
-          }
 
           function setResponse(value: string): void {
             responseEditor?.setValue(value);
@@ -496,7 +454,13 @@ export const createExecutionSlice: CreateExecutionSlice =
           }
 
           setResponse('');
-          set({ isFetching: true });
+          set({
+            isFetching: true,
+            executingOperation: resolveActiveOperation(
+              facts?.operations,
+              selectedOperationName,
+            ),
+          });
           const fetchStartMs = Date.now();
           // Populated for the `transport` path; read from the `catch` block
           // to tell a user-initiated `stop()` apart from a genuine request
@@ -558,7 +522,7 @@ export const createExecutionSlice: CreateExecutionSlice =
               const result = transport.send({
                 query,
                 variables,
-                operationName: opName,
+                operationName: selectedOperationName,
                 headers: headers as Record<string, string> | undefined,
                 signal: controller.signal,
               });
@@ -599,11 +563,14 @@ export const createExecutionSlice: CreateExecutionSlice =
               }
             } else if (fetcher) {
               const fetch = fetcher(
-                { query, variables, operationName: opName },
+                { query, variables, operationName: selectedOperationName },
                 { headers, documentAST },
               );
 
               const value = await fetch;
+              if (newQueryId !== get().queryId) {
+                return;
+              }
               if (isObservable(value)) {
                 // If the fetcher returned an Observable, then subscribe to it, calling
                 // the callback on each next value and handling both errors and the
@@ -613,6 +580,9 @@ export const createExecutionSlice: CreateExecutionSlice =
                     handleResponse(result);
                   },
                   error(error: Error) {
+                    if (newQueryId !== get().queryId) {
+                      return;
+                    }
                     const errorText = formatError(error);
                     set({
                       isFetching: false,
@@ -622,7 +592,9 @@ export const createExecutionSlice: CreateExecutionSlice =
                     setResponse(errorText);
                   },
                   complete() {
-                    set({ isFetching: false, subscription: null });
+                    if (newQueryId === get().queryId) {
+                      set({ isFetching: false, subscription: null });
+                    }
                   },
                 });
                 set({ subscription: newSubscription });

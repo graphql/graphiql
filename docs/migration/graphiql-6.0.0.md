@@ -13,9 +13,11 @@ GraphiQL 6 ships with a complete visual overhaul, new first-party features and A
 7. [GraphQL.js minimum version](#graphqljs-minimum-version)
 8. [`@graphiql/plugin-explorer` removal](#graphiqlplugin-explorer-removal)
 9. [Removed hooks](#removed-hooks)
-10. [Removed `GraphiQL.Toolbar` and `GraphiQL.Logo`](#removed-graphiqltoolbar-and-graphiqllogo)
-11. [Deprecated APIs](#deprecated-apis)
-12. [Other notes](#other-notes)
+10. [Removed `operationName` prop](#removed-operationname-prop)
+11. [Removed `GraphiQL.Toolbar` and `GraphiQL.Logo`](#removed-graphiqltoolbar-and-graphiqllogo)
+12. [Deprecated APIs](#deprecated-apis)
+13. [Other notes](#other-notes)
+14. [Other new features](#other-new-features)
 
 ## Overview
 
@@ -29,12 +31,22 @@ Other breaking changes include:
 
 - The hooks deprecated in v5, including `useEditorContext` and `usePluginContext`, are removed. Use the new store selectors and actions instead.
 - The `GraphiQL.Toolbar` and `GraphiQL.Logo` children are removed. Use plugin `sessionActions` and the top bar's `brand` prop instead.
+- `GraphiQLProps` is now a union that accepts either `fetcher` or `transport`, but not both. If your wrapper uses `interface AppProps extends GraphiQLProps`, switch to a type intersection such as `type AppProps = GraphiQLProps & { applicationName: string }`, even if you keep using `fetcher`.
+- The `operationName` prop is removed from `<GraphiQL>` and `<GraphiQLProvider>`. Requests use the operation selected in the active tab.
 - Applications that configure Monaco workers directly must update to Monaco's exported worker entry points.
 - The `graphql` peer dependency now requires `^16.11.0 || ^17.0.0`.
 
 ## CSS and retheming
 
-If you don't override GraphiQL's CSS, no action is required. The new styles apply automatically.
+If your application already imports `graphiql/style.css` and doesn't override it, no styling migration is required.
+
+These examples assume your application imports GraphiQL's aggregate stylesheet once at its entry point:
+
+```tsx
+import 'graphiql/style.css';
+```
+
+This stylesheet includes `@graphiql/react` and all default first-party plugin styles. Don't import those plugin styles separately unless you assemble an interface without the `graphiql` meta-package.
 
 If you retheme GraphiQL with CSS custom properties, v6 adds a second token system and deprecates the old one. It does not replace the old variables with new values under the same names.
 
@@ -112,7 +124,7 @@ To retint the accent color and canvas background for dark mode:
 }
 ```
 
-Because the selector is `[data-theme='dark']`, this overrides the built-in values regardless of load order, as long as it's not undone by a later stylesheet.
+Load your custom stylesheet after `graphiql/style.css`. The `[data-theme='dark']` selector has the same specificity as the built-in token selector, so the later declaration wins. If you can't control stylesheet order, use a more specific selector targeting your GraphiQL container.
 
 ### Theme is now an attribute, not just a class
 
@@ -120,44 +132,116 @@ v5 toggled `body.graphiql-light` / `body.graphiql-dark` classes and used a `pref
 
 ## New first-party plugins
 
-Two new plugins ship in v6 and are **installed by default** in the `graphiql` meta-package: a visual query builder and operation collections. If you pass your own `plugins` array to `<GraphiQL>`, it replaces the default set entirely, so you'll want to include the ones you still want alongside your custom plugins.
+Two new plugins ship in v6 and are **installed by default** in the `graphiql` meta-package: a visual query builder and operation collections. Most integrations don't need to configure `plugins`. If you pass your own array, it replaces the default set entirely; use the exported `DEFAULT_PLUGINS` array as the starting point when you need to add, remove, or configure plugins.
 
 ### `@graphiql/plugin-query-builder`
 
 The query builder is a schema-driven alternative to writing operations by hand. Select fields from a collapsible tree to add them to the current operation, or clear them to remove them. You can also provide field arguments, promote scalar arguments to variables, create named fragments, and select type conditions for unions and interfaces. This resolves the long-standing [#734](https://github.com/graphql/graphiql/issues/734).
 
+It is available without configuration when you omit the `plugins` prop:
+
 ```tsx
 import { GraphiQL } from 'graphiql';
-import { QUERY_BUILDER_PLUGIN } from '@graphiql/plugin-query-builder';
-import '@graphiql/plugin-query-builder/style.css';
 
-<GraphiQL plugins={[QUERY_BUILDER_PLUGIN]} transport={transport} />;
+<GraphiQL transport={transport} />;
 ```
 
 ### `@graphiql/plugin-collections`
 
 Save named operations into folder collections and reuse them later: a collapsible tree UI with inline rename, drag-and-drop (or keyboard) reordering, JSON import/export that merges by stable id instead of duplicating, and clipboard copy/share for individual operations or whole collections. Saving is wired to `Cmd`/`Ctrl`+`S` and the tab-strip Save button.
 
-```tsx
-import { GraphiQL } from 'graphiql';
-import { COLLECTIONS_PLUGIN } from '@graphiql/plugin-collections';
-import '@graphiql/plugin-collections/style.css';
+It is also available without configuration. Use `collectionsPlugin(options)` when you need a custom storage backend or want to restrict write, import, export, or replace operations. Replace the default plugin rather than registering both:
 
-<GraphiQL plugins={[COLLECTIONS_PLUGIN]} transport={transport} />;
+```tsx
+import { COLLECTIONS_PLUGIN, DEFAULT_PLUGINS, GraphiQL } from 'graphiql';
+import { collectionsPlugin } from '@graphiql/plugin-collections';
+
+const configuredCollections = collectionsPlugin({ readOnly: true });
+const plugins = DEFAULT_PLUGINS.map(plugin =>
+  plugin === COLLECTIONS_PLUGIN ? configuredCollections : plugin,
+);
+
+<GraphiQL plugins={plugins} transport={transport} />;
 ```
 
-Use `collectionsPlugin(options)` instead when you need a custom storage backend or want to restrict write, import, export, or replace operations. See the [package README](../../packages/graphiql-plugin-collections/README.md) for the full option list and the import and merge behavior.
+Declare `@graphiql/plugin-collections` as a direct dependency when importing its factory. See the [package README](../../packages/graphiql-plugin-collections/README.md) for the full option list and the import and merge behavior.
+
+#### Saving with your own plugin
+
+The Save button and `Cmd`/`Ctrl`+`S` call the handler registered with `useGraphiQLActions().registerSaveHandler`. A plugin can register that handler from its `sessionActions` component, which stays mounted even when its panel is hidden. Only one handler can be registered. Collections registers one by default, so omit `COLLECTIONS_PLUGIN` when adding a plugin that owns Save:
+
+```tsx
+import { useEffect } from 'react';
+import { useGraphiQLActions, type GraphiQLPlugin } from '@graphiql/react';
+import { COLLECTIONS_PLUGIN, DEFAULT_PLUGINS, GraphiQL } from 'graphiql';
+
+function RegisterSave() {
+  const { registerSaveHandler } = useGraphiQLActions();
+
+  useEffect(
+    () =>
+      registerSaveHandler(async tab => {
+        const response = await fetch('/api/operations', {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            id: tab.id,
+            query: tab.query,
+            variables: tab.variables,
+            headers: tab.headers,
+          }),
+        });
+        if (!response.ok) {
+          throw new Error(`Save failed (${response.status})`);
+        }
+        return true;
+      }),
+    [registerSaveHandler],
+  );
+
+  return null;
+}
+
+const customSavePlugin: GraphiQLPlugin = {
+  title: 'Saved operations',
+  icon: () => <span aria-hidden="true">★</span>,
+  content: () => <p>Operations are saved to this application's server.</p>,
+  sessionActions: RegisterSave,
+};
+
+const plugins = [
+  ...DEFAULT_PLUGINS.filter(plugin => plugin !== COLLECTIONS_PLUGIN),
+  customSavePlugin,
+];
+
+<GraphiQL transport={transport} plugins={plugins} />;
+```
+
+A handler receives the tab and editor contents captured when Save was invoked and returns a `Promise<boolean>`. Resolve to `true` after the write commits, or `false` when the user cancels. Reject on failure; GraphiQL shows the error and leaves the tab unsaved. A dialog can return a promise that settles when the user saves or cancels. The tab's saved marker tracks the submitted query snapshot, so edits made while a save is pending remain dirty. Saves requested again for the same tab run in order. The dirty indicator compares query text; variables and headers are included in the handler input but do not independently change that indicator. If a save must reach several backends, coordinate those writes in one handler and return success only when your chosen commit policy is met.
+
+If you want Collections to remain the save owner with a different persistence backend, use `collectionsPlugin({ storage })`. The adapter's `save(collections)` promise must resolve after its write commits and reject on failure. See [custom storage](../../packages/graphiql-plugin-collections/README.md#custom-storage) for the complete adapter shape and setup.
 
 ### Opting out
 
-Both plugins are part of the default `plugins` array (`[HISTORY_PLUGIN, QUERY_BUILDER_PLUGIN, COLLECTIONS_PLUGIN]`), alongside history. Pass your own array to drop one or both:
+Both plugins are part of `DEFAULT_PLUGINS`, alongside History. Filter the defaults to drop one or both:
 
 ```tsx
-import { GraphiQL, HISTORY_PLUGIN } from 'graphiql';
+import {
+  COLLECTIONS_PLUGIN,
+  DEFAULT_PLUGINS,
+  GraphiQL,
+  QUERY_BUILDER_PLUGIN,
+} from 'graphiql';
+
+const plugins = DEFAULT_PLUGINS.filter(
+  plugin => plugin !== QUERY_BUILDER_PLUGIN && plugin !== COLLECTIONS_PLUGIN,
+);
 
 // History only: no query builder or collections.
-<GraphiQL plugins={[HISTORY_PLUGIN]} transport={transport} />;
+<GraphiQL plugins={plugins} transport={transport} />;
 ```
+
+`DEFAULT_PLUGINS` is immutable. Create a new array with `filter`, `map`, or spread syntax rather than mutating it, and define that array outside render to keep its identity stable.
 
 ## New `transport` API
 
@@ -246,35 +330,81 @@ function App() {
 
 ### `Transport` benefits
 
-With a `Transport`, the response pane header shows the HTTP status code, total round-trip time, and request and response byte sizes. The response detail panel also shows the response headers.
+With a `Transport`, the response pane header shows the HTTP status code, elapsed time, and response byte size. `TransportResponse` also exposes request bytes and HTTP response headers for your integration to use. The standard GraphiQL UI does not display those fields or provide a response-details panel.
 
 The `Fetcher` contract returns only the parsed GraphQL result, so GraphiQL can't show this HTTP metadata when you use `fetcher`.
 
+### Plugin transport hooks
+
+Plugins can use `useGraphiQLPluginContext().transport` to register hooks when the host passes a `transport` prop. The `transport` field is absent when the host uses the legacy `fetcher` prop. For a request header that remains active even when the plugin pane is closed, register the hook from the plugin's `sessionActions` component:
+
+```tsx
+import { useEffect } from 'react';
+import { useGraphiQLPluginContext } from '@graphiql/react';
+
+function RequestHeaderHook() {
+  const { transport } = useGraphiQLPluginContext();
+
+  useEffect(() => {
+    if (!transport) {
+      return;
+    }
+    return transport.onBeforeSend(request => ({
+      ...request,
+      headers: { ...request.headers, 'X-GraphiQL-Plugin': 'example' },
+    }));
+  }, [transport]);
+
+  return null;
+}
+```
+
+Set `sessionActions: RequestHeaderHook` on your `GraphiQLPlugin`. `onBeforeSend` must return the request, with any changes, and can do so asynchronously. Each registration returns a cleanup function; returning it from the effect removes the hook when the component unmounts or its context changes.
+
+Use `onResponse(response => { ... })` to observe each `TransportResponse`, including HTTP or GraphQL error results and each streamed chunk. Use `onError((error, request) => { ... })` for a rejected request or stream, such as a network failure or a thrown `onBeforeSend` hook. A resolved error response goes to `onResponse`, not `onError`. The `onResponse` and `onError` hooks are for observation only; exceptions they throw are logged and do not replace the response or original error.
+
 ### Request methods
 
-`createTransport` supports three HTTP methods:
+`createTransport` automatically selects the first supported method in this order for queries:
 
-- `POST` is the default. It sends queries and mutations in a JSON request body.
-- `GET` sends queries in the URL without a request body.
-- [`QUERY`](https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/) sends queries in a JSON request body but is defined as safe and idempotent.
+1. [`QUERY`](https://www.rfc-editor.org/rfc/rfc10008.html) sends a JSON request body and is defined as safe and idempotent.
+2. `POST` sends a JSON request body.
+3. `GET` sends the query, operation name, variables, and extensions in the URL without a request body.
 
-> **Note:** At the time of writing, `QUERY` is a very new HTTP method and is unlikely to be supported by your GraphQL server. Verify support across your server and any intervening proxies before enabling it.
+Before its first HTTP operation, including introspection, the transport discovers available methods with an `OPTIONS` request without a body. It reads the endpoint's `Allow` header using the effective request headers, including changes made by `onBeforeSend` hooks. Concurrent operations share discovery; changing the headers triggers it again. If you supply a schema, discovery waits until you execute an HTTP operation.
 
-Use `method` to set the initial method and `supportedMethods` to list the methods users can select:
+If discovery fails, exceeds two seconds, or returns no usable `Allow` header, the transport falls back to POST (or the configured `method` override). A valid advertisement containing no usable methods blocks HTTP requests. Discovery does not automatically retry operations or negotiate QUERY request formats through `Accept-Query`.
+
+For cross-origin discovery, the server must permit OPTIONS and expose `Allow` with `Access-Control-Expose-Headers: Allow`. Browser preflight and its `Access-Control-Allow-Methods` header do not replace endpoint discovery.
+
+Use `method` to override the automatic query method for testing. The override fails if discovery says the method is unavailable. To skip discovery, also pass a nonempty `supportedMethods` array listing the endpoint's capabilities:
 
 ```ts
 const transport = createTransport({
   url: 'https://my.endpoint/graphql',
-  method: 'POST',
-  supportedMethods: ['POST', 'GET', 'QUERY'],
+  method: 'GET',
+  supportedMethods: ['GET', 'POST'],
 });
+
+transport.setMethod?.('POST'); // Override subsequent queries.
+transport.setMethod?.(); // Restore automatic selection (POST for this endpoint).
 ```
 
-Mutations always use `POST` because `GET` and `QUERY` are safe methods and can't carry side effects. If `POST` isn't included in `supportedMethods`, attempting a mutation throws an error. When you configure more than one method, the top bar's method control cycles through the entries in `supportedMethods`.
+This example sends queries through GET and mutations through POST. Omitting `method` would prefer POST over GET. If discovery is unavailable with `method: 'GET'` and no explicit capabilities, only GET is assumed available; configure `supportedMethods: ['GET', 'POST']` when both methods are known to work.
+
+Mutations always require POST. If POST is unavailable, the transport rejects the mutation without sending it. Operations whose type cannot be determined also require POST. Discovery uses the current request headers before making this decision.
+
+`Transport.method` reflects the effective query method, which can differ from the method used for a mutation. Use `TransportResponse.method` to read the actual HTTP method for an execution. This field is optional and is omitted for WebSocket events or custom transports that cannot report it. GraphiQL delegates HTTP method policy to the transport; custom transports must also keep mutations off GET and QUERY.
 
 ### Custom transports (FAQ)
 
-If you hand-rolled a `Fetcher` rather than using `createGraphiQLFetcher`, migrate by implementing the `Transport` interface directly. A `Transport` is an object with a `send(request)` method. For queries and mutations it returns a `Promise<TransportResponse>`; for subscriptions and incremental delivery it returns an `AsyncIterable<TransportResponse>`, one entry per event or chunk.
+If you hand-rolled a `Fetcher` rather than using `createGraphiQLFetcher`, migrate by implementing the `Transport` interface directly. A `Transport` declares its endpoint `url`, effective query `method`, `supportedMethods`, and a `send(request)` method. For queries and mutations it returns a `Promise<TransportResponse>`; for subscriptions and incremental delivery it returns an `AsyncIterable<TransportResponse>`, one entry per event or chunk.
+
+Include the actual HTTP method in each `TransportResponse.method` when your transport can observe it. Custom transports own capability discovery and method routing.
+
+To support method selection, implement the optional `setMethod(method?)` API. Calling it without an argument restores automatic selection. Expose the optional `methodOverride` property to distinguish an explicit query preference from Auto: `undefined` means Auto when the property is present; omitting the property means the policy is not observable.
+
+Implement the optional `subscribe(listener)` API to notify GraphiQL when the preference or supported methods change, and return an unsubscribe function. GraphiQL rereads `method`, `methodOverride`, and `supportedMethods` after each notification. This observes transport state, independently of GraphQL subscriptions and the plugin request lifecycle hooks. `createTransport` implements these APIs. Custom transports that omit them remain supported, but external state changes do not automatically refresh the method selector.
 
 **Before (custom fetcher):**
 
@@ -295,27 +425,47 @@ const fetcher: Fetcher = async params => {
 
 ```ts
 import type { Transport } from '@graphiql/toolkit';
+import { GraphQLError } from 'graphql';
+import type { ExecutionResult } from 'graphql';
 
 const transport: Transport = {
+  url: '/graphql',
+  method: 'POST',
+  supportedMethods: ['POST'],
   async send(request) {
     const startMs = performance.now();
     const requestBody = JSON.stringify({
       query: request.query,
       operationName: request.operationName,
       variables: request.variables,
+      extensions: request.extensions,
     });
     const response = await fetch('/graphql', {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...request.headers },
       body: requestBody,
+      signal: request.signal,
     });
-    const body = await response.json();
+    const responseText = await response.text();
+    let body: ExecutionResult;
+    try {
+      body = JSON.parse(responseText) as ExecutionResult;
+    } catch {
+      body = {
+        errors: [
+          new GraphQLError(
+            `HTTP ${response.status}: The response was not valid JSON.`,
+          ),
+        ],
+      };
+    }
     const headers: Record<string, string> = {};
     response.headers.forEach((value, key) => {
       headers[key] = value;
     });
     return {
-      ok: !body.errors?.length,
+      ok: response.ok && !body.errors?.length,
+      method: 'POST',
       status: response.status,
       statusText: response.statusText,
       headers,
@@ -323,12 +473,14 @@ const transport: Transport = {
       timing: { totalMs: performance.now() - startMs },
       size: {
         request: new TextEncoder().encode(requestBody).length,
-        response: new TextEncoder().encode(JSON.stringify(body)).length,
+        response: new TextEncoder().encode(responseText).length,
       },
     };
   },
 };
 ```
+
+The fallback error is created by the client when the HTTP response is not JSON; it is not a GraphQL error returned by the server. This lets `send()` retain the actual HTTP status, headers, timing, and response size. Network failures and aborted requests still reject.
 
 ### CDN usage
 
@@ -360,11 +512,20 @@ Use the [CDN example](../../examples/graphiql-cdn) as a starting point. To add s
 
 v6 adds a settings dialog (the gear icon in the activity rail) with controls for theme, density, and font size. The new `useGraphiQLSettings()` hook in `@graphiql/react` exposes the active values and setters. GraphiQL saves these settings to `localStorage` and reflects them as `data-*` attributes on its container. Custom integrations can use those attributes to adjust their own spacing, typography, or colors when a user changes a setting.
 
+These preferences use the `graphiql:settings` key in `localStorage`, shared by GraphiQL instances on the same origin. They aren't scoped to individual instances and don't use GraphiQL's `storage` prop. Providing a custom storage adapter therefore doesn't change where these preferences are saved.
+
 ```ts
 import { useGraphiQLSettings } from '@graphiql/react';
 
-const { theme, density, fontSize, setTheme, setDensity, setFontSize } =
-  useGraphiQLSettings();
+const {
+  theme,
+  resolvedTheme,
+  density,
+  fontSize,
+  setTheme,
+  setDensity,
+  setFontSize,
+} = useGraphiQLSettings();
 ```
 
 | Setting    | Values                                            | Default         |
@@ -374,6 +535,7 @@ const { theme, density, fontSize, setTheme, setDensity, setFontSize } =
 | `fontSize` | `'compact'` \| `'default'` \| `'large'` \| `'xl'` | `'default'`     |
 
 `'auto'` theme follows `prefers-color-scheme` and updates live if the OS setting changes while GraphiQL is open.
+`resolvedTheme` is always `'light'` or `'dark'` and updates when either the saved theme or the OS preference changes. Use it when rendering JavaScript-driven UI such as charts. The `theme` field retains the user's `'auto'` selection.
 
 ### CSS attribute selectors
 
@@ -404,12 +566,43 @@ If your application installs or configures Monaco directly, make these changes:
 3. Configure `globalThis.MonacoEnvironment.getWorker` to return the GraphQL worker for the `graphql` label. Returning a URL from `getWorkerUrl` is not sufficient for the new worker contract.
 
 ```ts
+import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
+import JsonWorker from 'monaco-editor/languages/features/json/json.worker.js?worker';
+import GraphQLWorker from 'monaco-graphql/esm/graphql.worker.js?worker';
+
 globalThis.MonacoEnvironment = {
   getWorker(_workerId: string, label: string) {
-    return label === 'graphql' ? new GraphQLWorker() : new EditorWorker();
+    if (label === 'json') {
+      return new JsonWorker();
+    }
+    if (label === 'graphql') {
+      return new GraphQLWorker();
+    }
+    return new EditorWorker();
   },
 };
 ```
+
+### Vite development and production
+
+The explicit Vite worker factories above don't require dependency optimization. If you use `graphiql/setup-workers/vite` instead, exclude its two setup modules from pre-bundling:
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  optimizeDeps: {
+    exclude: [
+      'graphiql/setup-workers/vite',
+      '@graphiql/react/setup-workers/vite',
+    ],
+  },
+});
+```
+
+The setup modules are excluded because Vite must process their `?worker` imports instead of pre-bundling them. The `graphiql` helper delegates to the `@graphiql/react` helper, so both entries must remain visible to Vite. No dependencies need to be forced into optimization, and Vite's default worker format is sufficient. Restart Vite after updating the configuration, using `--force` if its dependency cache is stale. A successful production build does not verify development workers: check schema completion, an unknown-field diagnostic, JSON validation, and Prettify in the browser. See the [Vite example](../../examples/graphiql-vite).
 
 Custom GraphQL workers must call Monaco's `initialize` function as soon as the worker module loads. Don't wrap it in an additional `onmessage` handler. To pass functions or other values that structured cloning can't transfer to the worker, subclass `GraphQLWorker` and override its `initialize` method. See the [`monaco-graphql` custom worker example](../../packages/monaco-graphql/README.md#custom-webworker-for-passing-non-static-config-to-worker) for the complete worker and bundler configuration.
 
@@ -427,33 +620,39 @@ The package is no longer published from the v6 line. If you can't migrate yet, u
 
 ### Migrating
 
-In most integrations this is a drop-in swap:
+An explicit `plugins` array replaces GraphiQL's defaults in both v5 and v6. Include History and the other plugins you want to retain. These snippets assume your app already creates `fetcher` or `transport` as shown above.
 
-**Before:**
+**Before (v5):**
 
 ```tsx
-import { GraphiQL } from 'graphiql';
+import { GraphiQL, HISTORY_PLUGIN } from 'graphiql';
 import { explorerPlugin } from '@graphiql/plugin-explorer';
 import '@graphiql/plugin-explorer/style.css';
 
-const explorer = explorerPlugin();
+const plugins = [HISTORY_PLUGIN, explorerPlugin()];
 
-<GraphiQL plugins={[explorer]} transport={transport} />;
+<GraphiQL plugins={plugins} fetcher={fetcher} />;
 ```
 
-**After:**
+**After (v6):**
 
 ```tsx
 import { GraphiQL } from 'graphiql';
-import { QUERY_BUILDER_PLUGIN } from '@graphiql/plugin-query-builder';
-import '@graphiql/plugin-query-builder/style.css';
 
-<GraphiQL plugins={[QUERY_BUILDER_PLUGIN]} transport={transport} />;
+<GraphiQL transport={transport} />;
 ```
 
-If you're using `graphiql` (rather than assembling your own plugin list), the query builder plugin is already installed by default, so you can likely just remove `explorerPlugin()` from your `plugins` array and drop the `@graphiql/plugin-explorer` dependency entirely.
+Remove `@graphiql/plugin-explorer` from your dependencies. If Explorer was the only reason you passed `plugins`, remove that prop to use the v6 defaults. If your array also contains custom plugins, preserve them alongside the defaults:
 
-If you can't migrate before upgrading to v6, pin `@graphiql/plugin-explorer` to its last `5.x` release from npm and track the v5 LTS branch, where it stays maintained.
+```tsx
+import { DEFAULT_PLUGINS, GraphiQL } from 'graphiql';
+
+const plugins = [...DEFAULT_PLUGINS, myPlugin];
+
+<GraphiQL plugins={plugins} transport={transport} />;
+```
+
+If you cannot migrate the Explorer integration, stay on GraphiQL 5 and its matching plugin release.
 
 ## Removed hooks
 
@@ -544,6 +743,12 @@ const { addToHistory } = useHistoryActions();
 
 See the [`@graphiql/react` README](../../packages/graphiql-react/README.md#available-stores) for the full list of available store selectors and actions.
 
+## Removed `operationName` prop
+
+Remove the `operationName` prop from `<GraphiQL>` or `<GraphiQLProvider>`. It predated tabs and overrode the operation sent with every request, regardless of which tab was active. Across tabs, the same name could refer to different operations or be absent from the current document. Each tab now keeps its own selection; moving the cursor within a document, choosing an operation from the Run picker, or calling `useGraphiQLActions().setOperationName(name)` selects the operation to run in the active tab. The request sent through your `transport` or `fetcher` still includes `operationName` when appropriate.
+
+The `onEditOperationName` callback remains available if you need to observe selection changes or update a URL. If you previously fed that value back through the prop, stop passing it to GraphiQL. There is no longer a way to pin execution to one name across every tab.
+
 ## Removed `GraphiQL.Toolbar` and `GraphiQL.Logo`
 
 `<GraphiQL.Toolbar>` and `<GraphiQL.Logo>` are removed. Use a plugin's `sessionActions` for custom editor actions and the `brand` prop for branding. `<GraphiQL.Footer>` still works as before.
@@ -567,7 +772,9 @@ function App() {
             {prettify}
             {merge}
             {copy}
-            <ToolbarButton label="My custom action" onClick={onClick} />
+            <ToolbarButton label="My custom action" onClick={onClick}>
+              My custom action
+            </ToolbarButton>
           </>
         )}
       </GraphiQL.Toolbar>
@@ -579,37 +786,50 @@ function App() {
 **After:**
 
 ```tsx
-import { GraphiQL } from 'graphiql';
-import { HISTORY_PLUGIN } from '@graphiql/plugin-history';
-import { QUERY_BUILDER_PLUGIN } from '@graphiql/plugin-query-builder';
-import { COLLECTIONS_PLUGIN } from '@graphiql/plugin-collections';
-import { ToolbarButton, type GraphiQLPlugin } from '@graphiql/react';
+import { DEFAULT_PLUGINS, GraphiQL } from 'graphiql';
+import {
+  ToolbarButton,
+  useGraphiQL,
+  useGraphiQLActions,
+  type GraphiQLPlugin,
+} from '@graphiql/react';
+
+function ExampleAction() {
+  const queryEditor = useGraphiQL(state => state.queryEditor);
+  const { prettifyEditors } = useGraphiQLActions();
+  return (
+    <ToolbarButton
+      label="Load example"
+      disabled={!queryEditor}
+      onClick={async () => {
+        if (!queryEditor) {
+          return;
+        }
+        queryEditor.setValue('query Loaded{__typename}');
+        await prettifyEditors();
+      }}
+    >
+      Load example
+    </ToolbarButton>
+  );
+}
 
 const myActionsPlugin: GraphiQLPlugin = {
-  title: 'My Plugin',
-  icon: MyIcon,
-  content: MyPluginPanel,
-  sessionActions: () => (
-    <ToolbarButton label="My custom action" onClick={onClick} />
-  ),
+  title: 'Migration notes',
+  icon: () => <span aria-hidden="true">✦</span>,
+  content: () => <p>Load example replaces and formats the active operation.</p>,
+  sessionActions: ExampleAction,
 };
+const plugins = [...DEFAULT_PLUGINS, myActionsPlugin];
 
 function App() {
-  return (
-    <GraphiQL
-      fetcher={fetcher}
-      plugins={[
-        HISTORY_PLUGIN,
-        QUERY_BUILDER_PLUGIN,
-        COLLECTIONS_PLUGIN,
-        myActionsPlugin,
-      ]}
-    />
-  );
+  return <GraphiQL transport={transport} plugins={plugins} />;
 }
 ```
 
-Prettify, merge, and copy are built into the tab strip, so you don't need to wire them up again. Passing the `plugins` prop replaces the default-installed plugin set. Include the plugins you still want (`HISTORY_PLUGIN`, `QUERY_BUILDER_PLUGIN`, `COLLECTIONS_PLUGIN`) alongside your own.
+Assign the component itself to `sessionActions`. GraphiQL renders one action component for each registered plugin, including when its pane is hidden. Give every plugin a unique title. `ToolbarButton` needs a `label` for its accessible name and children for its visible content. The editor can be absent while Monaco initializes, so disable the action or guard access until it exists. Await `prettifyEditors()` after replacing its value.
+
+Prettify, merge, and copy are built into the tab strip. Starting with `DEFAULT_PLUGINS` keeps History, Query Builder, and Collections alongside the custom action.
 
 ### `GraphiQL.Logo` → the top bar's `brand` prop
 
@@ -645,9 +865,45 @@ The v5 `--color-*` variables are also deprecated. They remain defined at their v
 
 ## Other notes
 
-- **Active operation follows the cursor.** In a document with more than one operation, moving the cursor into a different named operation updates `operationName`. The Run button, operation dropdown, and operation-aware plugins therefore reflect the operation you are editing. Previously, `operationName` changed only on run-at-cursor (`Cmd`/`Ctrl`+`Enter`) or when selected from the operation dropdown.
-  - The `onEditOperationName` callback now fires when the cursor crosses into a different named operation, not only on edit or run. If you mirror `operationName` into your URL or app state, expect it to update as the user navigates between operations.
+- **Active operation follows the cursor.** In a document with more than one operation, moving the cursor into a different named operation updates the active tab's selection. The Run button, operation dropdown, and operation-aware plugins therefore reflect the operation you are editing. Previously, the selection changed only on run-at-cursor (`Cmd`/`Ctrl`+`Enter`) or when selected from the operation dropdown.
+  - The `onEditOperationName` callback now fires when the cursor crosses into a different named operation, not only on edit or run. If you mirror the selected name into your URL or app state, expect it to update as the user navigates between operations.
   - A tab holding multiple operations shows the active operation name followed by a `+N` count of the others (for example, `GetUser +2`).
 - **Browserslist.** v6 replaces the project's custom `.browserslistrc` contents with the single `defaults` browserslist preset (`> 0.5%, last 2 versions, Firefox ESR, not dead`). That range covers the modern browsers that support the OKLCH color functions the new token system relies on. If your previous bespoke config deliberately targeted very old browsers, check `defaults` against your support matrix.
-- **Monaco editor theme registration.** The built-in Monaco themes (`graphiql-DARK` and `graphiql-LIGHT`) use the v6 accent palette. GraphQL tokens and the surrounding editor interface now use the same palette as the rest of GraphiQL. The `editorTheme` prop on `<GraphiQL>` still accepts the same `{ dark, light }` pair of Monaco theme names or definitions, so a custom theme registered through that prop continues to work. If a screenshot test depends on the previous built-in theme values, update its expected colors.
+- **Monaco editor theme registration.** The built-in Monaco themes (`graphiql-DARK` and `graphiql-LIGHT`) use the v6 accent palette. GraphQL tokens and the surrounding editor interface now use the same palette as the rest of GraphiQL. Register custom themes with `monaco.editor.defineTheme` on the same Monaco instance GraphiQL uses, then pass their names as `editorTheme={{ dark: 'company-dark', light: 'company-light' }}`. The prop accepts names, not inline theme definitions. If a screenshot test depends on the previous built-in theme values, update its expected colors.
 - **`cn` removed from `@graphiql/react`.** The `cn` helper was just a re-export of `clsx`. It's gone now, so import `clsx` directly from the `clsx` package instead.
+
+To register a custom editor theme before rendering GraphiQL in a browser integration:
+
+```tsx
+import { editor } from 'monaco-graphql/monaco-editor';
+import { GraphiQL } from 'graphiql';
+
+editor.defineTheme('company-light', {
+  base: 'vs',
+  inherit: true,
+  rules: [{ token: 'keyword', foreground: '006D77' }],
+  colors: { 'editor.background': '#fff4dc' },
+});
+editor.defineTheme('company-dark', {
+  base: 'vs-dark',
+  inherit: true,
+  rules: [{ token: 'keyword', foreground: '80CBC4' }],
+  colors: { 'editor.background': '#112f35' },
+});
+
+<GraphiQL
+  transport={transport}
+  editorTheme={{ light: 'company-light', dark: 'company-dark' }}
+/>;
+```
+
+Declare `monaco-graphql` as a direct dependency when importing it here. For server-rendered apps, register themes on the client rather than importing Monaco on the server.
+
+## Other new features
+
+These additions are optional. You don't need to adopt them solely to migrate to v6, but they may be useful after upgrading:
+
+- **Response views.** The response pane offers JSON and Table views and remembers the selected view through GraphiQL's storage. The views work with both `fetcher` and `transport`.
+- **Custom saving.** If you save operations to your own backend, see [Saving with your own plugin](#saving-with-your-own-plugin) to register a custom save handler, including asynchronous saves.
+- **Plugin transport hooks.** Plugins can change outgoing requests and observe responses or transport failures. See [Plugin transport hooks](#plugin-transport-hooks).
+- **Display settings.** Users can change theme, density, and font size; integrations can read and set them with `useGraphiQLSettings()`. See [Theme, density, and font-size settings](#theme-density-and-font-size-settings).

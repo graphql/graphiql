@@ -20,7 +20,7 @@
   text-align: left;
   font-family: var(--font-family);
   font-size: var(--font-size-small);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: oklch(var(--fg-muted));
   padding-bottom: var(--px-8);
   caption-side: top;
@@ -31,7 +31,7 @@
   padding: var(--px-6) var(--px-12);
   border-bottom: 2px solid oklch(var(--border-default));
   color: oklch(var(--fg-strong));
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   background: oklch(var(--bg-elevated));
   position: sticky;

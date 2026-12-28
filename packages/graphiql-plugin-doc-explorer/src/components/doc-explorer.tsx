@@ -65,7 +65,7 @@ export const DocExplorer: FC = () => {
 
   return (
     <section
-      className="graphiql-doc-explorer"
+      className="graphiql-doc-explorer graphiql-side-panel-content"
       aria-label="Documentation Explorer"
     >
       <PanelHeader title="Schema Explorer" />

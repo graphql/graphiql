@@ -1,0 +1,4 @@
+schema { query : Query }
+type Query { item(key : ID!) : Item, name : String }
+input Filter { active : Boolean }
+query GetItem($id : ID!) { item(key: $id) { name } }
