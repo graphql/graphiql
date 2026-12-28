@@ -121,6 +121,14 @@ The command builds GraphiQL and the private `graphiql-e2e` application, then run
 
 For the React, history plugin, and query builder stories, run `pnpm storybook`. Turbo builds the React package and its dependencies before starting Storybook, then rebuilds them when their inputs change. Use `pnpm build-storybook` to generate the static site in `packages/graphiql-react/storybook-static`. Changes to either plugin's story sources invalidate the static site and React's Storybook test cache.
 
+### Investigate intermittent Cypress failures
+
+The [Cypress burn-in workflow](.github/workflows/cypress-burn-in.yml) runs nine specs against the built app in Chrome every Sunday at 03:17 UTC on `main`. It runs each spec 20 times with retries disabled. For a manual run, choose **Actions → Cypress burn-in → Run workflow** and select 1, 5, 10 or 20 repetitions.
+
+Check the job summary for each test's pass and failure counts. A test is flaky if it ran in every repetition and both passed and failed. Consistent failures and incomplete tests also fail the job. If setup fails, check the job log. The workflow keeps results and failure diagnostics, screenshots and videos for 14 days.
+
+Issue reporting is off by default. Set the repository Actions variable `CYPRESS_FLAKE_ISSUES` to `true` to let scheduled runs open one `cypress-flake` issue per spec and full test title. Close the issue after fixing the test. If the flake recurs, the workflow reopens the issue and links the new run. Manual runs never write issues.
+
 ## Clean and rebuild
 
 `pnpm build` reuses valid Turbo cache entries. To remove generated package outputs, extension bundles, and staged demos before building, run:
