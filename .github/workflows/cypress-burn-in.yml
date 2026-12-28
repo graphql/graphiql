@@ -1,0 +1,104 @@
+name: Cypress burn-in
+
+on:
+  schedule:
+    - cron: '17 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      repeats:
+        description: Number of times to run each spec
+        required: true
+        default: '20'
+        type: choice
+        options:
+          - '1'
+          - '5'
+          - '10'
+          - '20'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cypress-burn-in
+  cancel-in-progress: false
+
+jobs:
+  burn-in:
+    name: ${{ matrix.spec }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        spec:
+          - docs.cy.ts
+          - headers.cy.ts
+          - incremental-delivery.cy.ts
+          - lint.cy.ts
+          - merge-fragments.cy.ts
+          - operation-cursor.cy.ts
+          - prettify.cy.ts
+          - query-builder.cy.ts
+          - tabs.cy.ts
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.node-version'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Turbo cache
+        uses: ./.github/actions/turbo-cache
+      - run: pnpm build:graphiql
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm --filter graphiql-e2e exec cypress install
+      - name: Repeat spec in Chrome
+        env:
+          GRAPHIQL_E2E_TARGET: built
+          BURN_IN_SPEC: ${{ matrix.spec }}
+          BURN_IN_REPEATS: ${{ inputs.repeats || '20' }}
+        run: >-
+          pnpm --filter graphiql-e2e exec start-server-and-test server:built http://localhost:8080 'node scripts/cypress-burn-in.mjs'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.spec }}
+          path: packages/graphiql-e2e/out/burn-in/result.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failures-${{ matrix.spec }}
+          path: packages/graphiql-e2e/out/burn-in/iteration-*/**/*
+          if-no-files-found: ignore
+          retention-days: 14
+
+  report:
+    name: Report flakes
+    needs: burn-in
+    if: >-
+      !cancelled() && github.event_name == 'schedule' && vars.CYPRESS_FLAKE_ISSUES != 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.node-version'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: results-*
+          path: burn-in-results
+      - run: node scripts/report-cypress-flakes.mts burn-in-results
+        env:
+          GH_TOKEN: ${{ github.token }}
