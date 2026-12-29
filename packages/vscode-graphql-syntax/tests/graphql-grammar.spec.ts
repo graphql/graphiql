@@ -126,6 +126,24 @@ describe('source.graphql grammar', () => {
     expect(result).toMatchSnapshot();
   });
 
+  it('gives the opening quote of a description the documentation scope', async () => {
+    const tokens = await tokenizeFile(
+      '__fixtures__/descriptions-and-values.graphql',
+      scope,
+    );
+    const quotes = tokens.filter(
+      token =>
+        token.text === '"' &&
+        token.scopes.includes('comment.line.documentation.graphql'),
+    );
+    expect(quotes.length).toBeGreaterThan(0);
+    for (const quote of quotes) {
+      expect(quote.scopes).not.toContain(
+        'punctuation.whitespace.comment.leading.graphql',
+      );
+    }
+  });
+
   it('allows whitespace before definition colons', async () => {
     const tokens = await tokenizeFile('__fixtures__/spaced-colons.txt', scope);
     for (const [text, expected] of [
