@@ -543,4 +543,36 @@ describe('getVariablesJSONSchema', () => {
     expect(jsonSchema.properties?.validVar).toBeDefined();
     expect(jsonSchema.properties?.nullVar).toBeUndefined();
   });
+
+  it('lets an optional custom scalar accept null when its schema has a type and an enum, or no keywords', () => {
+    const scalarSchema = buildSchema(`
+      scalar Role
+      scalar JSON
+      type Query {
+        a(role: Role, json: JSON): Int
+      }
+    `);
+    const variableToType = collectVariables(
+      scalarSchema,
+      parse('query($role: Role, $json: JSON) { a(role: $role, json: $json) }'),
+    );
+
+    const jsonSchema = getVariablesJSONSchema(variableToType, {
+      scalarSchemas: {
+        Role: { type: 'string', enum: ['admin', 'user'] },
+        JSON: {},
+      },
+    });
+
+    expect(jsonSchema.properties).toEqual({
+      role: {
+        type: ['string', 'null'],
+        enum: ['admin', 'user', null],
+        description: 'Role',
+      },
+      json: {
+        description: 'JSON',
+      },
+    });
+  });
 });

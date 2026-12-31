@@ -198,19 +198,19 @@ function getJSONSchemaFromGraphQLType(
       definition.type = ['string', 'number', 'boolean', 'integer'];
     }
     if (!required) {
-      if (Array.isArray(definition.type)) {
-        definition.type.push('null');
-      } else if (definition.type) {
-        definition.type = [definition.type, 'null'];
-      } else if (definition.enum) {
-        definition.enum.push(null);
+      definition.type &&= [definition.type, 'null' as const].flat();
+      if (definition.type || definition.enum) {
+        // A `type` that allows null still rejects it when an `enum` omits it.
+        definition.enum?.push(null);
       } else if (definition.oneOf) {
         definition.oneOf.push({ type: 'null' });
-      } else {
+      } else if (Object.keys(definition).length > 0) {
         definition = {
           oneOf: [definition, { type: 'null' }],
         };
       }
+      // A schema without keywords accepts null already, and `oneOf` with
+      // `{ type: 'null' }` would reject it by matching both.
     }
   } else if (isEnumType(baseType)) {
     definition.enum = baseType.getValues().map(val => val.name);
