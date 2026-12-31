@@ -685,6 +685,76 @@ describe('MessageProcessor', () => {
     });
   });
 
+  it('skips cached documents that contain no GraphQL when handling workspace symbol requests', async () => {
+    const msgProcessor = new MessageProcessor({
+      // @ts-ignore
+      connection: {},
+      logger,
+      graphqlFileExtensions: ['graphql'],
+      loadConfigOptions: { rootDir: __dirname },
+    });
+    await msgProcessor.handleInitializeRequest(
+      // @ts-ignore
+      {
+        rootPath: __dirname,
+      },
+      null,
+      __dirname,
+    );
+    const uri = `${queryPathUri}/test6.graphql`;
+    const emptyUri = `${queryPathUri}/no-graphql.ts`;
+    const validQuery = `
+  {
+    hero(episode: EMPIRE){
+      ...testFragment
+    }
+  }
+  `;
+    msgProcessor._graphQLCache = new GraphQLCache({
+      configDir: __dirname,
+      config: await loadConfig({ rootDir: __dirname }),
+      parser: parseDocument,
+      logger: new NoopLogger(),
+    });
+    msgProcessor._languageService = {
+      getDocumentSymbols: async () => [
+        {
+          name: 'testFragment',
+          kind: SymbolKind.Field,
+          location: {
+            uri,
+            range: {
+              start: { line: 1, character: 2 },
+              end: { line: 1, character: 4 },
+            },
+          },
+        },
+      ],
+    };
+    msgProcessor._isInitialized = true;
+    // A document matched by the project that holds no GraphQL, such as a
+    // TypeScript file without queries, is cached with empty contents.
+    msgProcessor._textDocumentCache.set(emptyUri, {
+      version: 0,
+      contents: [],
+    });
+    msgProcessor._textDocumentCache.set(uri, {
+      version: 0,
+      contents: [
+        {
+          query: validQuery,
+          range: new Range(new Position(0, 0), new Position(6, 0)),
+        },
+      ],
+    });
+
+    const result = await msgProcessor.handleWorkspaceSymbolRequest({
+      query: 'testFragment',
+    });
+    expect(result.length).toEqual(1);
+    expect(result[0].name).toEqual('testFragment');
+  });
+
   describe('_loadConfigOrSkip', () => {
     const mockReadFileSync = vi.mocked(fs.readFileSync);
 
