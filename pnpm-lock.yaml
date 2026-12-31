@@ -258,7 +258,7 @@ importers:
         version: 17.1.0
       graphql-ws:
         specifier: ^6
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -664,7 +664,7 @@ importers:
         version: 17.1.0
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -737,10 +737,10 @@ importers:
         version: 1.13.0(graphql@17.1.0)
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       ws:
-        specifier: 8.23.1
-        version: 8.23.1
+        specifier: 8.23.4
+        version: 8.23.4
 
   packages/graphiql-plugin-code-exporter:
     dependencies:
@@ -1230,7 +1230,7 @@ importers:
         version: 17.1.0
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       isomorphic-fetch:
         specifier: ^3.0.0
         version: 3.0.0(encoding@0.1.13)
@@ -1484,7 +1484,7 @@ importers:
         version: 6.0.0(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.1.0)
       graphql-ws:
         specifier: 6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       node-fetch:
         specifier: ^3.3.2
         version: 3.3.2
@@ -1504,8 +1504,8 @@ importers:
         specifier: ^6.3.6
         version: 6.3.6
       ws:
-        specifier: 8.23.1
-        version: 8.23.1
+        specifier: 8.23.4
+        version: 8.23.4
     devDependencies:
       '@types/capitalize':
         specifier: 2.0.2
@@ -11863,8 +11863,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@7.5.14:
-    resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
+  ws@7.5.16:
+    resolution: {integrity: sha512-8CbXTtQSYrAg8TnuSFQ6ZDRN/hNd5hgzFIaB5M+qintUkMQdDJZ0tfKFUP7J4ZMpv4QKhSohzr+DJvxOJx75PQ==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -11875,8 +11875,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -14098,10 +14098,10 @@ snapshots:
       '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@whatwg-node/disposablestack': 0.0.6
       graphql: 17.1.0
-      graphql-ws: 6.4.3(graphql@17.1.0)(ws@8.23.1)
-      isows: 1.0.7(ws@8.23.1)
+      graphql-ws: 6.4.3(graphql@17.1.0)(ws@8.23.4)
+      isows: 1.0.7(ws@8.23.4)
       tslib: 2.9.1
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - bufferutil
@@ -14128,9 +14128,9 @@ snapshots:
       '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       '@types/ws': 8.18.2
       graphql: 17.1.0
-      isomorphic-ws: 5.0.0(ws@8.23.1)
+      isomorphic-ws: 5.0.0(ws@8.23.4)
       tslib: 2.9.1
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -14230,10 +14230,10 @@ snapshots:
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.1.0
-      isomorphic-ws: 5.0.0(ws@8.23.1)
+      isomorphic-ws: 5.0.0(ws@8.23.4)
       sync-fetch: 0.7.1
       tslib: 2.9.1
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - '@types/node'
@@ -16659,7 +16659,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.0
       vitest: 5.1.2(@types/node@24.19.5)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - msw
@@ -17505,7 +17505,7 @@ snapshots:
   chrome-remote-interface@0.33.3:
     dependencies:
       commander: 2.11.0
-      ws: 7.5.14
+      ws: 7.5.16
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -19009,11 +19009,11 @@ snapshots:
     dependencies:
       graphql: 17.1.0
 
-  graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1):
+  graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.4):
     dependencies:
       graphql: 17.1.0
     optionalDependencies:
-      ws: 8.23.1
+      ws: 8.23.4
 
   graphql@17.1.0: {}
 
@@ -19517,13 +19517,13 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  isomorphic-ws@5.0.0(ws@8.23.1):
+  isomorphic-ws@5.0.0(ws@8.23.4):
     dependencies:
-      ws: 8.23.1
+      ws: 8.23.4
 
-  isows@1.0.7(ws@8.23.1):
+  isows@1.0.7(ws@8.23.4):
     dependencies:
-      ws: 8.23.1
+      ws: 8.23.4
 
   isstream@0.1.2: {}
 
@@ -21860,7 +21860,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.6
       use-sync-external-store: 1.7.0(react@19.3.1)
-      ws: 8.23.1
+      ws: 8.23.4
     optionalDependencies:
       '@types/react': 19.3.3
       prettier: 3.10.1
@@ -22762,7 +22762,7 @@ snapshots:
       opener: 1.5.2
       picocolors: 1.1.1
       sirv: 3.0.2
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -22790,7 +22790,7 @@ snapshots:
       schema-utils: 4.8.5(webpack@5.113.0)
     optionalDependencies:
       webpack: 5.113.0(esbuild@0.28.2)(postcss@8.5.34)(svgo@4.1.0)(webpack-cli@7.3.1)
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -22820,7 +22820,7 @@ snapshots:
       serve-index: 1.9.2
       tinyglobby: 0.2.17
       webpack-dev-middleware: 8.6.0(webpack@5.113.0)
-      ws: 8.23.1
+      ws: 8.23.4
     optionalDependencies:
       webpack: 5.113.0(esbuild@0.28.2)(postcss@8.5.34)(svgo@4.1.0)(webpack-cli@7.3.1)
       webpack-cli: 7.3.1(js-yaml@4.3.2)(json5@2.2.3)(webpack-bundle-analyzer@5.4.3)(webpack-dev-server@6.1.0)(webpack@5.113.0)
@@ -23189,9 +23189,9 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@7.5.14: {}
+  ws@7.5.16: {}
 
-  ws@8.23.1: {}
+  ws@8.23.4: {}
 
   wsl-utils@0.1.0:
     dependencies:
