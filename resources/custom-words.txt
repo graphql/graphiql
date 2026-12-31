@@ -87,6 +87,7 @@ esbuild
 estree
 execa
 exfiltrate
+extglob
 filesfor
 fira
 firecamp

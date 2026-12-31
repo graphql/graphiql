@@ -88,6 +88,138 @@ function toPosition(position: VscodePosition): IPosition {
   return new Position(position.line, position.character);
 }
 
+const NODE_MODULES_GLOB = '**/node_modules/**';
+const NOT_NODE_MODULES_PROBE = '__not_node_modules__';
+
+/**
+ * Expand `{a,b}` and `@(a|b)`/`+(a|b)`/`?(a|b)`/`*(a|b)` alternatives so
+ * each expansion can be checked segment by segment. `!(...)` is a
+ * negation, not an alternative list, so it is left alone. Expansion is
+ * capped; patterns past the cap are checked as-is.
+ */
+function expandGlobAlternatives(pattern: string): string[] {
+  const results = [pattern];
+  for (let i = 0; i < results.length && results.length <= 64; i++) {
+    const expanded = expandFirstGlobAlternative(results[i]);
+    if (expanded) {
+      results.splice(i, 1, ...expanded);
+      i--;
+    }
+  }
+  return results.slice(0, 64);
+}
+
+function expandFirstGlobAlternative(pattern: string): string[] | null {
+  for (let i = 0; i < pattern.length; i++) {
+    const char = pattern[i];
+    if (char === '\\') {
+      i++;
+      continue;
+    }
+    const isBrace = char === '{';
+    const isExtglob = '@+?*'.includes(char) && pattern[i + 1] === '(';
+    if (!isBrace && !isExtglob) {
+      continue;
+    }
+    const open = isBrace ? i : i + 1;
+    const openChar = isBrace ? '{' : '(';
+    const closeChar = isBrace ? '}' : ')';
+    const separator = isBrace ? ',' : '|';
+    const alternatives: string[] = [];
+    let depth = 0;
+    let start = open + 1;
+    for (let j = open; j < pattern.length; j++) {
+      const current = pattern[j];
+      if (current === '\\') {
+        j++;
+        continue;
+      }
+      if (current === openChar) {
+        depth++;
+      } else if (current === closeChar) {
+        depth--;
+        if (depth === 0) {
+          alternatives.push(pattern.slice(start, j));
+          if (alternatives.length < 2) {
+            return null;
+          }
+          const prefix = pattern.slice(0, i);
+          const suffix = pattern.slice(j + 1);
+          return alternatives.map(alternative => prefix + alternative + suffix);
+        }
+      } else if (current === separator && depth === 1) {
+        alternatives.push(pattern.slice(start, j));
+        start = j + 1;
+      }
+    }
+    return null;
+  }
+  return null;
+}
+
+function splitGlobSegments(pattern: string): string[] {
+  const segments: string[] = [];
+  let depth = 0;
+  let current = '';
+  for (let i = 0; i < pattern.length; i++) {
+    const char = pattern[i];
+    if (char === '\\' && i + 1 < pattern.length) {
+      current += char + pattern[++i];
+      continue;
+    }
+    if ('{(['.includes(char)) {
+      depth++;
+    }
+    if ('})]'.includes(char)) {
+      depth = Math.max(0, depth - 1);
+    }
+    if (char === '/' && depth === 0) {
+      segments.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  segments.push(current);
+  return segments;
+}
+
+/**
+ * Whether one path segment of a glob names `node_modules` itself, as
+ * opposed to a wildcard that merely reaches it. Uses the same glob
+ * matching as the loader (`path.matchesGlob`): a segment counts only if
+ * it matches `node_modules` but not an unrelated name, so `*` and `**`
+ * do not count, and neither does a filename like
+ * `{node_modules,fragments}.graphql`.
+ */
+function segmentNamesNodeModules(segment: string): boolean {
+  try {
+    return (
+      path.matchesGlob('node_modules', segment) &&
+      !path.matchesGlob(NOT_NODE_MODULES_PROBE, segment)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Whether a `documents` pattern explicitly points into `node_modules`,
+ * either as a plain segment or as a brace/extglob alternative. A broad
+ * glob that merely reaches it through a wildcard does not count, and
+ * neither does a negated pattern.
+ */
+function patternExplicitlyIncludesNodeModules(pattern: string): boolean {
+  if (pattern.startsWith('!')) {
+    return false;
+  }
+  // Windows-style separators name the same segments.
+  const normalized = pattern.replaceAll('\\', '/');
+  return expandGlobAlternatives(normalized).some(expansion =>
+    splitGlobSegments(expansion).some(segmentNamesNodeModules),
+  );
+}
+
 export class MessageProcessor {
   private _connection: Connection;
   private _graphQLCache!: GraphQLCache;
@@ -1236,7 +1368,76 @@ export class MessageProcessor {
    */
   private async _cacheDocumentFilesforProject(project: GraphQLProjectConfig) {
     try {
-      const documents = await project.getDocuments();
+      if (!project.documents) {
+        return;
+      }
+      // Skip `node_modules` by default so a broad `documents` glob does
+      // not walk the whole dependency tree at startup. This matches
+      // GraphQLCache, which already ignores it when reading files.
+      // Passing `ignore` overrides the project's `exclude` in
+      // graphql-config, so merge the two.
+      //
+      // Pointers are loaded in two groups. A pointer that explicitly
+      // points into `node_modules` is respected and loaded without the
+      // extra ignore. A literal file path is loaded the same way:
+      // passing `ignore` makes the loader treat it purely as a glob, so
+      // a real path containing glob characters (e.g. a Next.js
+      // `src/[id]/fragment.graphql`) would stop resolving.
+      const exclude = project.exclude
+        ? Array.isArray(project.exclude)
+          ? project.exclude
+          : [project.exclude]
+        : [];
+      const pointers = Array.isArray(project.documents)
+        ? project.documents
+        : [project.documents];
+      const negated: string[] = [];
+      const explicitPointers: typeof pointers = [];
+      const defaultPointers: typeof pointers = [];
+      for (const pointer of pointers) {
+        const patterns =
+          typeof pointer === 'string' ? [pointer] : Object.keys(pointer);
+        for (const pattern of patterns) {
+          if (pattern.startsWith('!')) {
+            negated.push(pattern.slice(1));
+          }
+        }
+        const positive = patterns.filter(pattern => !pattern.startsWith('!'));
+        if (positive.length === 0) {
+          continue;
+        }
+        const isExplicit = positive.some(
+          pattern =>
+            patternExplicitlyIncludesNodeModules(pattern) ||
+            existsSync(path.resolve(project.dirpath, pattern)),
+        );
+        (isExplicit ? explicitPointers : defaultPointers).push(pointer);
+      }
+      const baseIgnore = [...new Set([...exclude, ...negated])];
+      const loads: Array<ReturnType<typeof project.loadDocuments>> = [];
+      if (defaultPointers.length > 0) {
+        loads.push(
+          project.loadDocuments(defaultPointers, {
+            ignore: [...baseIgnore, NODE_MODULES_GLOB],
+          }),
+        );
+      }
+      if (explicitPointers.length > 0) {
+        loads.push(
+          project.loadDocuments(explicitPointers, { ignore: baseIgnore }),
+        );
+      }
+      const settled = await Promise.allSettled(loads);
+      const documents = settled.flatMap(result =>
+        result.status === 'fulfilled' ? result.value : [],
+      );
+      const failed = settled.filter(result => result.status === 'rejected');
+      if (documents.length === 0 && failed.length > 0) {
+        throw failed[0].reason;
+      }
+      for (const result of failed) {
+        this._logger.error(String(result.reason));
+      }
       const documentLocations = new Set(
         documents
           .filter(doc => doc.location && doc.rawSDL)
