@@ -36,6 +36,7 @@ import {
   GraphQLConfig,
   GraphQLProjectConfig,
   GraphQLExtensionDeclaration,
+  ProjectNotFoundError,
 } from 'graphql-config';
 
 import type { UnnormalizedTypeDefPointer } from '@graphql-tools/load';
@@ -185,9 +186,17 @@ export class GraphQLCache {
       }
       return project;
     } catch (err) {
-      this._logger.error(
-        `there was an error loading the project config for this file ${err}`,
-      );
+      if (err instanceof ProjectNotFoundError) {
+        // A file outside every project is expected when projects set
+        // `include`/`exclude`, so only surface it in debug mode.
+        this._logger.log(
+          `there was an error loading the project config for this file ${err}`,
+        );
+      } else {
+        this._logger.error(
+          `there was an error loading the project config for this file ${err}`,
+        );
+      }
       return;
     }
   };

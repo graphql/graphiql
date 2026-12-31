@@ -14,10 +14,15 @@ import {
   beforeEach,
   afterAll,
   afterEach,
+  vi,
 } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
-import { loadConfig, GraphQLExtensionDeclaration } from 'graphql-config';
+import {
+  loadConfig,
+  GraphQLExtensionDeclaration,
+  ProjectNotFoundError,
+} from 'graphql-config';
 import {
   GraphQLSchema,
   parse,
@@ -84,6 +89,66 @@ describe('GraphQLCache', () => {
       expect(config.extensions.get('extension-used')).toEqual({
         name: 'extension-used',
       });
+    });
+  });
+
+  describe('getProjectForFile', () => {
+    it('does not log an error for a file outside every project', () => {
+      const spyLogger = {
+        error: vi.fn(),
+        warn: vi.fn(),
+        info: vi.fn(),
+        log: vi.fn(),
+        level: 0,
+      };
+      const cacheWithNoProject = new GraphQLCache({
+        configDir,
+        config: {
+          getProjectForFile() {
+            throw new ProjectNotFoundError(
+              "File 'index.ts' doesn't match any project",
+            );
+          },
+        } as any,
+        parser: parseDocument,
+        logger: spyLogger as any,
+      });
+
+      expect(
+        cacheWithNoProject.getProjectForFile('file:///index.ts'),
+      ).toBeUndefined();
+      expect(spyLogger.error).not.toHaveBeenCalled();
+      expect(spyLogger.log).toHaveBeenCalledWith(
+        expect.stringContaining("doesn't match any project"),
+      );
+    });
+
+    it('still logs an error for other config failures', () => {
+      const spyLogger = {
+        error: vi.fn(),
+        warn: vi.fn(),
+        info: vi.fn(),
+        log: vi.fn(),
+        level: 0,
+      };
+      const cacheWithBrokenConfig = new GraphQLCache({
+        configDir,
+        config: {
+          getProjectForFile() {
+            throw new Error('config exploded');
+          },
+        } as any,
+        parser: parseDocument,
+        logger: spyLogger as any,
+      });
+
+      expect(
+        cacheWithBrokenConfig.getProjectForFile('file:///index.ts'),
+      ).toBeUndefined();
+      expect(spyLogger.error).toHaveBeenCalledWith(
+        expect.stringContaining('config exploded'),
+      );
+      expect(spyLogger.log).not.toHaveBeenCalled();
     });
   });
 
