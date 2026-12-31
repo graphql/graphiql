@@ -148,6 +148,20 @@ describe('getAutocompleteSuggestions', () => {
       expectedDirectiveSuggestions.push({ label: 'test' });
     }
 
+    it('ranks normalized exact matches first and breaks prefix and typo ties by length', () => {
+      const result = getAutocompleteSuggestions(
+        buildSchema('type Query { scat: Int catapult: Int car: Int cat: Int }'),
+        '{ CAT',
+        new Position(0, 5),
+      );
+      expect(result.map(item => item.label)).toEqual([
+        'cat',
+        'car',
+        'catapult',
+        'scat',
+      ]);
+    });
+
     it('provides correct sortText response', () => {
       const result = getAutocompleteSuggestions(
         schema,
