@@ -27,6 +27,12 @@
     overflow: unset !important;
   }
 
+  /* The overflow guard is visible for the command palette, so Monaco's
+   * translated find widget can remain visible above the editor when closed. */
+  .find-widget[aria-hidden='true'] {
+    visibility: hidden;
+  }
+
   .quick-input-widget {
     min-width: min(500px, 70vw) !important;
     box-shadow: none !important;
