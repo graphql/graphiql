@@ -258,7 +258,7 @@ importers:
         version: 17.1.0
       graphql-ws:
         specifier: ^6
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -664,7 +664,7 @@ importers:
         version: 17.1.0
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -737,10 +737,10 @@ importers:
         version: 1.13.0(graphql@17.1.0)
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       ws:
-        specifier: 8.23.1
-        version: 8.23.1
+        specifier: 8.23.4
+        version: 8.23.4
 
   packages/graphiql-plugin-code-exporter:
     dependencies:
@@ -1230,7 +1230,7 @@ importers:
         version: 17.1.0
       graphql-ws:
         specifier: ^6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       isomorphic-fetch:
         specifier: ^3.0.0
         version: 3.0.0(encoding@0.1.13)
@@ -1484,7 +1484,7 @@ importers:
         version: 6.0.0(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(cosmiconfig-toml-loader@1.0.0)(graphql@17.1.0)
       graphql-ws:
         specifier: 6.4.3
-        version: 6.4.3(graphql@17.1.0)(ws@8.23.1)
+        version: 6.4.3(graphql@17.1.0)(ws@8.23.4)
       node-fetch:
         specifier: ^3.3.2
         version: 3.3.2
@@ -1504,8 +1504,8 @@ importers:
         specifier: ^6.3.6
         version: 6.3.6
       ws:
-        specifier: 8.23.1
-        version: 8.23.1
+        specifier: 8.23.4
+        version: 8.23.4
     devDependencies:
       '@types/capitalize':
         specifier: 2.0.2
@@ -3809,6 +3809,9 @@ packages:
 
   '@isaacs/nonrecursive-glob-match@1.1.13':
     resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
+
+  '@isaacs/nonrecursive-glob-match@1.1.14':
+    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
 
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0':
     resolution: {integrity: sha512-qvsTEwEFefhdirGOPnu9Wp6ChfIwy2dBCRuETU3uE+4cC+PFoxMSiiEhxk4lOluA34eARHA0OxqsEUYDqRMgeQ==}
@@ -8912,6 +8915,9 @@ packages:
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
 
+  json-schema-traverse@1.1.0:
+    resolution: {integrity: sha512-//F+WGC8uFp9ueYWUKQhHohF6O7Gud7No1BI/o8OsZ/i/m3AshiQbfgyz3tsTrdpATdM9o8/ngzoK2OmGRGeWw==}
+
   json-schema@0.4.0:
     resolution: {integrity: sha512-es94M3nTIfsEPisRafak+HDLfHXnKBhV3vU5eqPcS3flIWqcxJWgXHXiey3YrpaNsanY5ei1VoYEbOzijuq9BA==}
 
@@ -9454,6 +9460,10 @@ packages:
 
   minimatch@11.0.28:
     resolution: {integrity: sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==}
+    engines: {node: 20 || >=22}
+
+  minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -11863,8 +11873,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@7.5.14:
-    resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
+  ws@7.5.16:
+    resolution: {integrity: sha512-8CbXTtQSYrAg8TnuSFQ6ZDRN/hNd5hgzFIaB5M+qintUkMQdDJZ0tfKFUP7J4ZMpv4QKhSohzr+DJvxOJx75PQ==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -11877,6 +11887,18 @@ packages:
 
   ws@8.23.1:
     resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -13997,7 +14019,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.28
+      minimatch: 11.0.31
     transitivePeerDependencies:
       - supports-color
 
@@ -14098,10 +14120,10 @@ snapshots:
       '@graphql-tools/utils': 12.1.0(graphql@17.1.0)
       '@whatwg-node/disposablestack': 0.0.6
       graphql: 17.1.0
-      graphql-ws: 6.4.3(graphql@17.1.0)(ws@8.23.1)
-      isows: 1.0.7(ws@8.23.1)
+      graphql-ws: 6.4.3(graphql@17.1.0)(ws@8.23.4)
+      isows: 1.0.7(ws@8.23.4)
       tslib: 2.9.1
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - bufferutil
@@ -14128,9 +14150,9 @@ snapshots:
       '@graphql-tools/utils': 13.2.3(graphql@17.1.0)
       '@types/ws': 8.18.2
       graphql: 17.1.0
-      isomorphic-ws: 5.0.0(ws@8.23.1)
+      isomorphic-ws: 5.0.0(ws@8.23.4)
       tslib: 2.9.1
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -14230,10 +14252,10 @@ snapshots:
       '@whatwg-node/fetch': 0.12.1
       '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.1.0
-      isomorphic-ws: 5.0.0(ws@8.23.1)
+      isomorphic-ws: 5.0.0(ws@8.23.4)
       sync-fetch: 0.7.1
       tslib: 2.9.1
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@fastify/websocket'
       - '@types/node'
@@ -14588,6 +14610,8 @@ snapshots:
   '@isaacs/cliui@9.0.0': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.13': {}
+
+  '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(@typescript/typescript6@6.0.2)(vite@8.4.0(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
@@ -16659,7 +16683,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.0
       vitest: 5.1.2(@types/node@24.19.5)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@24.19.5)(@typescript/typescript6@6.0.2)(graphql@17.1.0)(vite@8.4.0(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.0(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - msw
@@ -17066,7 +17090,7 @@ snapshots:
     dependencies:
       fast-deep-equal: 3.1.5
       fast-uri: 3.1.9
-      json-schema-traverse: 1.0.0
+      json-schema-traverse: 1.1.0
       require-from-string: 2.0.2
     optional: true
 
@@ -17505,7 +17529,7 @@ snapshots:
   chrome-remote-interface@0.33.3:
     dependencies:
       commander: 2.11.0
-      ws: 7.5.14
+      ws: 7.5.16
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -19009,11 +19033,11 @@ snapshots:
     dependencies:
       graphql: 17.1.0
 
-  graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.1):
+  graphql-ws@6.4.3(graphql@17.1.0)(ws@8.23.4):
     dependencies:
       graphql: 17.1.0
     optionalDependencies:
-      ws: 8.23.1
+      ws: 8.23.4
 
   graphql@17.1.0: {}
 
@@ -19517,13 +19541,13 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  isomorphic-ws@5.0.0(ws@8.23.1):
+  isomorphic-ws@5.0.0(ws@8.23.4):
     dependencies:
-      ws: 8.23.1
+      ws: 8.23.4
 
-  isows@1.0.7(ws@8.23.1):
+  isows@1.0.7(ws@8.23.4):
     dependencies:
-      ws: 8.23.1
+      ws: 8.23.4
 
   isstream@0.1.2: {}
 
@@ -19621,6 +19645,9 @@ snapshots:
   json-schema-traverse@0.4.1: {}
 
   json-schema-traverse@1.0.0: {}
+
+  json-schema-traverse@1.1.0:
+    optional: true
 
   json-schema@0.4.0: {}
 
@@ -20324,6 +20351,11 @@ snapshots:
   minimatch@11.0.28:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.13
+      brace-expansion: 5.1.6
+
+  minimatch@11.0.31:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6
 
   minimatch@3.1.5:
@@ -21860,7 +21892,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.6
       use-sync-external-store: 1.7.0(react@19.3.1)
-      ws: 8.23.1
+      ws: 8.23.4
     optionalDependencies:
       '@types/react': 19.3.3
       prettier: 3.10.1
@@ -22790,7 +22822,7 @@ snapshots:
       schema-utils: 4.8.5(webpack@5.113.0)
     optionalDependencies:
       webpack: 5.113.0(esbuild@0.28.2)(postcss@8.5.34)(svgo@4.1.0)(webpack-cli@7.3.1)
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -23189,9 +23221,11 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@7.5.14: {}
+  ws@7.5.16: {}
 
   ws@8.23.1: {}
+
+  ws@8.23.4: {}
 
   wsl-utils@0.1.0:
     dependencies:
