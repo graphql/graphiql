@@ -6,7 +6,7 @@ import { createTransport } from '@graphiql/toolkit';
 import type { TabsState } from '@graphiql/react';
 import { createClient } from 'graphql-ws';
 import { GraphiQL } from 'graphiql';
-import 'graphiql/style.css';
+import 'graphiql/style-no-monaco.css';
 import 'graphiql/setup-workers/vite';
 import type { Params } from './params.js';
 

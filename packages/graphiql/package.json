@@ -30,6 +30,7 @@
   "exports": {
     "./package.json": "./package.json",
     "./style.css": "./dist/style.css",
+    "./style-no-monaco.css": "./dist/style-no-monaco.css",
     "./graphiql.css": "./dist/graphiql.css",
     ".": "./dist/index.js",
     "./setup-workers/*": {

@@ -115,6 +115,11 @@ const root = createRoot(document.getElementById('root'));
 root.render(<GraphiQL transport={transport} />);
 ```
 
+If your bundler loads Monaco’s CSS from its JavaScript modules, as Vite does,
+import `graphiql/style-no-monaco.css` instead of `graphiql/style.css`. This
+keeps the GraphiQL fonts and plugin styles and avoids loading Monaco’s styles
+twice. For CDN use, keep `graphiql/style.css`.
+
 When the connected server supports GraphQL.js 17 fragment arguments, opt in
 with `<GraphiQL fetcher={fetcher} experimentalFragmentArguments />`. The syntax
 is disabled by default.

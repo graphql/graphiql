@@ -36,6 +36,7 @@ export default defineConfig({
     lib: {
       entry: [
         'src/index.ts',
+        'src/style.css',
         'src/setup-workers/webpack.ts',
         'src/setup-workers/vite.ts',
         'src/setup-workers/esm.sh.ts',
