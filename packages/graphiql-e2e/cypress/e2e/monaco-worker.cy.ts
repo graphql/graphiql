@@ -44,4 +44,29 @@ describe('Monaco GraphQL worker', () => {
       .should('be.visible')
       .and('contain.text', 'id field from Test type.');
   });
+
+  it('does not suggest plain words where GraphQL has no completions', () => {
+    cy.visitGraphiQL({ query: '{ hasArgs(listString: []) }' });
+    // Wait for the schema, so GraphQL completions are available
+    cy.get('.graphiql-status-bar-conn-connected');
+
+    cy.window().then(win => {
+      const model = win.__MONACO.editor
+        .getModels()
+        .find(candidate => candidate.uri.path.endsWith('operation.graphql'))!;
+      const codeEditor = win.__MONACO.editor
+        .getEditors()
+        .find(candidate => candidate.getModel() === model)!;
+
+      // Inside the empty list, where a `[String]` value goes
+      codeEditor.setPosition({ lineNumber: 1, column: 24 });
+      codeEditor.focus();
+      codeEditor.trigger('test', 'editor.action.triggerSuggest', {});
+    });
+
+    cy.get('.suggest-widget')
+      .should('be.visible')
+      .and('contain.text', 'No suggestions.');
+    cy.get('.suggest-widget .monaco-list-row').should('not.exist');
+  });
 });
