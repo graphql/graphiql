@@ -321,19 +321,15 @@ export interface SchemaProps {
 
   /**
    * JSON Schema fragments used to validate custom scalars in the variable
-   * editor. Without this, the variable editor's live JSON Schema linter
-   * assumes every custom scalar only accepts primitives (string, number,
-   * boolean, integer), and will report an "Incorrect type" error
-   * for any custom scalar that legitimately accepts an object or array
-   * (e.g. a `JSON` or `GeoJSON` scalar).
-   *
-   * Pass an empty object (`{}`) for a scalar to accept any JSON value, or
-   * a more specific schema to constrain it further.
+   * editor. Without this, the variable editor accepts any JSON value for a
+   * custom scalar that has no built-in mapping (`DateTime` has one), because
+   * the client cannot know which values the server takes. Pass a schema to
+   * constrain a scalar.
    * @example
    * ```ts
    * {
    *   customScalarSchemas: {
-   *     GeoJSON: {},
+   *     GeoJSON: { type: 'object' },
    *     DateTime: { type: 'string', format: 'date-time' },
    *   }
    * }

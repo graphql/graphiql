@@ -194,8 +194,15 @@ function getJSONSchemaFromGraphQLType(
         JSON.stringify(options.scalarSchemas[baseType.name]),
       );
     } else {
-      // any
-      definition.type = ['string', 'number', 'boolean', 'integer'];
+      // any: a custom scalar such as `JSON` can also take an object or an array
+      definition.type = [
+        'string',
+        'number',
+        'boolean',
+        'integer',
+        'object',
+        'array',
+      ];
     }
     if (!required) {
       if (Array.isArray(definition.type)) {

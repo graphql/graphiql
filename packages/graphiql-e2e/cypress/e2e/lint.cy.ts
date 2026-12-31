@@ -144,6 +144,24 @@ describe('Linting', () => {
     }).clearLinterMarksWithValue(validVariables, 'variables.json');
   });
 
+  it('Marks variables that do not match a configured customScalarSchemas as error', () => {
+    cy.visitGraphiQL({
+      query: /* GraphQL */ `
+        query WithVariables($jsonArg: JSON) {
+          hasArgs(json: $jsonArg)
+        }
+      `,
+      variables: {
+        jsonArg: '42',
+      },
+    }).assertLinterMarkWithMessage(
+      '"42"',
+      'error',
+      'Incorrect type. Expected one of object, array, null.',
+      'variables.json',
+    );
+  });
+
   it('Marks GraphQL syntax errors as error', () => {
     cy.visitGraphiQL({
       query: /* GraphQL */ `
