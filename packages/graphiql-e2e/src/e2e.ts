@@ -121,7 +121,7 @@ const props: ComponentProps<typeof GraphiQL> = {
   forcedTheme: parameters.forcedTheme,
   defaultTheme: parameters.defaultTheme,
   customScalarSchemas: {
-    JSON: {},
+    JSON: { type: ['object', 'array'] },
   },
 };
 

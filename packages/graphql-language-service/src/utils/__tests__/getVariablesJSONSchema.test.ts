@@ -70,11 +70,19 @@ describe('getVariablesJSONSchema', () => {
       },
       custom: {
         description: 'SomeCustomScalar',
-        type: ['string', 'number', 'boolean', 'integer', 'null'],
+        type: [
+          'string',
+          'number',
+          'boolean',
+          'integer',
+          'object',
+          'array',
+          'null',
+        ],
       },
       anotherCustom: {
         description: 'SomeCustomScalar!',
-        type: ['string', 'number', 'boolean', 'integer'],
+        type: ['string', 'number', 'boolean', 'integer', 'object', 'array'],
       },
     });
   });
@@ -542,5 +550,44 @@ describe('getVariablesJSONSchema', () => {
     const jsonSchema = getVariablesJSONSchema(sparseMap);
     expect(jsonSchema.properties?.validVar).toBeDefined();
     expect(jsonSchema.properties?.nullVar).toBeUndefined();
+  });
+
+  it('allows any JSON value for a custom scalar without a schema mapping', () => {
+    const scalarSchema = buildSchema(`
+      scalar JSON
+      input FilterInput {
+        meta: JSON
+      }
+      type Query {
+        search(json: JSON, list: [JSON!]!, filter: FilterInput): Int
+      }
+    `);
+    const variableToType = collectVariables(
+      scalarSchema,
+      parse(
+        'query($json: JSON, $list: [JSON!]!, $filter: FilterInput) { search(json: $json, list: $list, filter: $filter) }',
+      ),
+    );
+
+    const jsonSchema = getVariablesJSONSchema(variableToType);
+
+    const anyValue = [
+      'string',
+      'number',
+      'boolean',
+      'integer',
+      'object',
+      'array',
+    ];
+    expect(jsonSchema.properties?.json).toMatchObject({
+      type: [...anyValue, 'null'],
+    });
+    expect(jsonSchema.properties?.list).toMatchObject({
+      type: 'array',
+      items: { type: anyValue },
+    });
+    expect(jsonSchema.definitions?.FilterInput).toMatchObject({
+      properties: { meta: { type: [...anyValue, 'null'] } },
+    });
   });
 });
