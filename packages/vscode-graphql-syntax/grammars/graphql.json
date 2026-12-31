@@ -196,13 +196,8 @@
     "graphql-description-string": {
       "comment": "single-line string description; included only in definition positions, never where a string value can appear",
       "name": "comment.line.documentation.graphql",
-      "begin": "(\")",
+      "begin": "\"",
       "end": "\"|\n",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.whitespace.comment.leading.graphql"
-        }
-      },
       "patterns": [{ "include": "#graphql-string-content" }]
     },
     "graphql-description-docstring": {
