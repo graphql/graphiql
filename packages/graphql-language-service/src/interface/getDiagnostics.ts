@@ -158,13 +158,15 @@ function annotations(
       // enclosing node can begin earlier than its name, e.g. at an alias or
       // at a directive's `@`.
       const { line, column } = highlightLoc.startToken;
-      const end = column + (highlightLoc.end - highlightLoc.start);
+      // `column` is 1-based, range characters are 0-based and end-exclusive.
+      const start = column - 1;
+      const end = start + (highlightLoc.end - highlightLoc.start);
       highlightedNodes.push({
         source: `GraphQL: ${type}`,
         message: error.message,
         severity,
         range: new Range(
-          new Position(line - 1, column - 1),
+          new Position(line - 1, start),
           new Position(line - 1, end),
         ),
       });

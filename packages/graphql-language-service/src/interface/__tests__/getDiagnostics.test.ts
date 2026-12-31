@@ -46,6 +46,18 @@ describe('getDiagnostics', () => {
     expect(error.source).toEqual('GraphQL: Validation');
   });
 
+  it('does not highlight the character after an unknown field', () => {
+    const errors = validateQuery(parse('{\n  title \n}'), schema);
+    expect(errors).toMatchObject([
+      {
+        range: {
+          start: { line: 1, character: 2 },
+          end: { line: 1, character: 7 },
+        },
+      },
+    ]);
+  });
+
   it('catches with multiple highlighted nodes', () => {
     const errors = validateQuery(
       parse('{ hero(episode: $ep) { name } }'),
@@ -55,7 +67,7 @@ describe('getDiagnostics', () => {
       {
         range: {
           end: {
-            character: 20,
+            character: 19,
             line: 0,
           },
           start: {
@@ -67,7 +79,7 @@ describe('getDiagnostics', () => {
       {
         range: {
           end: {
-            character: 32,
+            character: 31,
             line: 0,
           },
           start: {
@@ -86,7 +98,7 @@ describe('getDiagnostics', () => {
         message: 'Cannot query field "title" on type "Query".',
         range: {
           end: {
-            character: 18,
+            character: 17,
             line: 0,
           },
           start: {
@@ -105,7 +117,7 @@ describe('getDiagnostics', () => {
         message: 'Unknown directive "@nope".',
         range: {
           end: {
-            character: 13,
+            character: 12,
             line: 0,
           },
           start: {

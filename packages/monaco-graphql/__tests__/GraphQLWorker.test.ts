@@ -47,3 +47,35 @@ describe('GraphQLWorker.doHover', () => {
     });
   });
 });
+
+describe('GraphQLWorker.doValidation', () => {
+  it('returns a marker that covers exactly the unknown field', async () => {
+    const { worker, uri } = createWorker('{ title }');
+
+    // 'title' spans 0-indexed characters 2..7, monaco columns 3..8.
+    expect(await worker.doValidation(uri)).toMatchObject([
+      {
+        message: 'Cannot query field "title" on type "Query".',
+        startLineNumber: 1,
+        startColumn: 3,
+        endLineNumber: 1,
+        endColumn: 8,
+      },
+    ]);
+  });
+
+  it('returns a marker that covers exactly the token with a syntax error', async () => {
+    const { worker, uri } = createWorker('invalid { hero }');
+
+    // 'invalid' spans 0-indexed characters 0..7, monaco columns 1..8.
+    expect(await worker.doValidation(uri)).toMatchObject([
+      {
+        message: 'Syntax Error: Unexpected Name "invalid".',
+        startLineNumber: 1,
+        startColumn: 1,
+        endLineNumber: 1,
+        endColumn: 8,
+      },
+    ]);
+  });
+});
