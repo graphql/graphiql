@@ -361,6 +361,7 @@ export function getAutocompleteSuggestions(
   // Input values: Enum and Boolean
   if (
     kind === RuleKinds.ENUM_VALUE ||
+    (kind === RuleKinds.DEFAULT_VALUE && step === 1) ||
     (kind === RuleKinds.LIST_VALUE && step === 1) ||
     (kind === RuleKinds.OBJECT_FIELD && step === 2) ||
     ((kind === RuleKinds.ARGUMENT || kind === RuleKinds.FRAGMENT_ARGUMENT) &&
@@ -370,6 +371,9 @@ export function getAutocompleteSuggestions(
   }
   // complete for all variables available in the query scoped to this
   if (kind === RuleKinds.VARIABLE && step === 1) {
+    if (stateContains(state, RuleKinds.DEFAULT_VALUE)) {
+      return [];
+    }
     const namedInputType = getNamedType(typeInfo.inputType!);
     const variableDefinitions = getVariableCompletions(
       queryText,
@@ -632,11 +636,15 @@ function getSuggestionsForInputValues(
       ? '['.repeat(listDepth) + literal + ']'.repeat(listDepth)
       : undefined;
 
-  const queryVariables: CompletionItem[] = getVariableCompletions(
-    queryText,
-    schema,
-    token,
-  ).filter(v => v.detail === namedInputType?.name);
+  // Variable defaults must be constant, even inside input objects.
+  const queryVariables: CompletionItem[] = stateContains(
+    token.state,
+    RuleKinds.DEFAULT_VALUE,
+  )
+    ? []
+    : getVariableCompletions(queryText, schema, token).filter(
+        v => v.detail === namedInputType?.name,
+      );
 
   if (namedInputType instanceof GraphQLEnumType) {
     const values = namedInputType.getValues();

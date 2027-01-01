@@ -76,6 +76,7 @@ export const AdditionalRuleKinds: _AdditionalRuleKinds = {
   UNION_DEF: 'UnionDef',
   ENUM_DEF: 'EnumDef',
   ENUM_VALUE: 'EnumValue',
+  DEFAULT_VALUE: 'DefaultValue',
   FIELD_DEF: 'FieldDef',
   INPUT_DEF: 'InputDef',
   INPUT_VALUE_DEF: 'InputValueDef',
@@ -110,6 +111,7 @@ export type _AdditionalRuleKinds = {
   UNION_DEF: 'UnionDef';
   ENUM_DEF: 'EnumDef';
   ENUM_VALUE: 'EnumValue';
+  DEFAULT_VALUE: 'DefaultValue';
   FIELD_DEF: 'FieldDef';
   INPUT_DEF: 'InputDef';
   INPUT_VALUE_DEF: 'InputValueDef';
