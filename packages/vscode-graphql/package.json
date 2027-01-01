@@ -192,6 +192,6 @@
     "graphql": "^17.1.0",
     "graphql-language-service-server": "^4.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vscode-languageclient": "10.1.2"
+    "vscode-languageclient": "12.0.0"
   }
 }
