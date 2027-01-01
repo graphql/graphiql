@@ -68,7 +68,7 @@
     "graphql": "^17.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "storybook": "^10.6.9",
+    "storybook": "^11.1.2",
     "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
