@@ -57,7 +57,7 @@
     "react-dom": "^18 || ^19"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.6",
+    "@babel/core": "^8.1.9",
     "@graphiql/toolkit": "^1.2.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^8.0.0",
