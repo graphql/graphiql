@@ -75,14 +75,14 @@
   },
   "dependencies": {
     "graphql-language-service": "^6.0.1",
-    "minimatch": "^11.0.25"
+    "minimatch": "^11.0.30"
   },
   "devDependencies": {
     "@typescript/native": "npm:typescript@^7.0.2",
-    "graphql": "^17.1.0",
+    "graphql": "^17.2.0",
     "monaco-editor": "0.58.0",
-    "prettier": "3.10.1",
-    "vite": "^8.4.0",
+    "prettier": "3.10.3",
+    "vite": "^8.4.6",
     "vscode-languageserver-types": "^3.18.6"
   },
   "peerDependencies": {
