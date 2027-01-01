@@ -334,7 +334,7 @@ describe('getVariablesJSONSchema', () => {
             default: ['something'],
           },
         },
-        required: ['key', 'exampleObject', 'exampleScalarList'],
+        required: ['key', 'exampleObject'],
       },
       ChildInputType: {
         type: 'object',
@@ -351,7 +351,7 @@ describe('getVariablesJSONSchema', () => {
             default: 'Where the wild things are',
           },
         },
-        required: ['isChild'],
+        required: [],
       },
     });
   });
@@ -453,7 +453,7 @@ describe('getVariablesJSONSchema', () => {
             default: ['something'],
           },
         },
-        required: ['key', 'exampleObject', 'exampleScalarList'],
+        required: ['key', 'exampleObject'],
       },
       ChildInputType: {
         description: 'ChildInputType',
@@ -472,7 +472,7 @@ describe('getVariablesJSONSchema', () => {
             type: 'boolean',
           },
         },
-        required: ['isChild'],
+        required: [],
         type: 'object',
       },
     });
@@ -516,6 +516,30 @@ describe('getVariablesJSONSchema', () => {
     expect(jsonSchema.required).not.toContain('defaultVar');
     expect(jsonSchema.properties?.defaultVar).toBeDefined();
     expect(jsonSchema.properties?.defaultVar?.default).toEqual('Hello');
+  });
+
+  it('does not mark non-null input field with default value as required (#3571)', () => {
+    schema = buildSchema(/* GraphQL */ `
+      input StoryEditInput {
+        id: ID!
+        publish: Boolean! = false
+      }
+
+      type Query {
+        storyEdit(input: StoryEditInput!): Boolean
+      }
+    `);
+    const variableToType = collectVariables(
+      schema,
+      parse('query ($input: StoryEditInput!) { storyEdit(input: $input) }'),
+    );
+
+    const jsonSchema = getVariablesJSONSchema(variableToType);
+
+    expect(jsonSchema.definitions?.StoryEditInput).toMatchObject({
+      required: ['id'],
+      properties: { publish: { type: 'boolean', default: false } },
+    });
   });
 
   it('supports legacy variableToType map with direct GraphQLInputType values', () => {
