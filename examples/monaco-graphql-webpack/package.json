@@ -38,7 +38,7 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "webpack": "^5",
     "webpack-bundle-analyzer": "^5",
-    "webpack-cli": "^7",
+    "webpack-cli": "^8",
     "webpack-dev-server": "^6"
   }
 }

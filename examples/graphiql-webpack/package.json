@@ -33,7 +33,7 @@
     "react-hot-loader": "^4",
     "style-loader": "^4",
     "webpack": "^5",
-    "webpack-cli": "^7",
+    "webpack-cli": "^8",
     "webpack-dev-server": "^6",
     "webpack-manifest-plugin": "^6.0.1",
     "workbox-webpack-plugin": "^7"
