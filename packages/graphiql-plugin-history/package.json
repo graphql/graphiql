@@ -50,7 +50,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.6",
     "@graphiql/react": "^1.2.0",
-    "@storybook/react-vite": "^10.6.9",
+    "@storybook/react-vite": "^11.1.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.1.0",
     "@types/react": "^19",
