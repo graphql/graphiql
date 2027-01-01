@@ -13,6 +13,7 @@
     "prepack": "tsc --noEmit && node build.mjs",
     "test": "vitest run"
   },
+  "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "exports": {

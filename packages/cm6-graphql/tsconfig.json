@@ -1,9 +1,8 @@
 {
-  "extends": "../../resources/tsconfig.base.cjs.json",
+  "extends": "../../resources/tsconfig.graphql17.esm.json",
   "compilerOptions": {
     "strict": true,
     "target": "es6",
-    "module": "nodenext",
     "newLine": "lf",
     "declaration": true,
     "outDir": "dist"

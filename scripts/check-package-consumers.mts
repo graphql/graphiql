@@ -19,6 +19,7 @@ const temporary = await mkdtemp(join(tmpdir(), 'graphiql-package-consumers-'));
 const selected = new Set([
   'graphiql',
   '@graphiql/toolkit',
+  'cm6-graphql',
   'codemirror-graphql',
   'monaco-graphql',
   'graphql-language-service',
@@ -138,6 +139,17 @@ try {
         directory,
       );
       await run(process.execPath, ['consumer.mjs'], directory);
+      const cm6Esm = await run(
+        process.execPath,
+        [
+          '--no-experimental-detect-module',
+          '--input-type=module',
+          '-e',
+          "import { graphql, graphqlLanguage } from 'cm6-graphql'; if (typeof graphql !== 'function' || !graphqlLanguage?.parser) process.exit(1);",
+        ],
+        directory,
+      );
+      assert.equal(cm6Esm.stderr, '');
       const cli = 'node_modules/graphql-language-service-cli/bin/graphql.js';
       const help = await run(process.execPath, [cli, '--help'], directory);
       assert.match(help.stdout, /autocomplete/);
