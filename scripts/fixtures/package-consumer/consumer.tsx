@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { GraphiQL } from 'graphiql';
 import { createTransport } from '@graphiql/toolkit';
+import { graphql as cm6GraphQL } from 'cm6-graphql';
 import { buildSchema } from 'graphql';
 import { getDiagnostics, type Diagnostic } from 'graphql-language-service';
 import type { SchemaConfig } from 'monaco-graphql';
@@ -14,8 +15,9 @@ const schemaConfig: SchemaConfig = {
   schema,
   fileMatch: ['**/*.{graphql,gql}'],
 };
+const cm6Extensions = cm6GraphQL(schema);
 const app: React.ReactElement = (
   <GraphiQL schema={schema} transport={transport} />
 );
 
-export { app, message, schemaConfig };
+export { app, cm6Extensions, message, schemaConfig };

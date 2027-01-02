@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Button } from '@graphiql/react';
 import { GraphiQL } from 'graphiql';
 import { createTransport } from '@graphiql/toolkit';
+import { graphql as cm6GraphQL, graphqlLanguage } from 'cm6-graphql';
 import { buildSchema } from 'graphql';
 import { getDiagnostics } from 'graphql-language-service';
 
@@ -16,6 +17,10 @@ assert.deepEqual(
   require('graphql-language-service').getDiagnostics('{ hello }', schema),
   [],
 );
+assert.equal(typeof cm6GraphQL, 'function');
+assert.ok(cm6GraphQL(schema).length > 0);
+assert.ok(graphqlLanguage.parser);
+assert.equal(typeof require('cm6-graphql').graphql, 'function');
 assert.equal(
   typeof require('graphql-language-service-server').startServer,
   'function',
