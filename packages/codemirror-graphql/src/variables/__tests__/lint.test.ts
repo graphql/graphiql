@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import CodeMirror from 'codemirror';
 import 'codemirror/addon/lint/lint';
-import { parse } from 'graphql';
+import { buildSchema, type GraphQLSchema, parse } from 'graphql';
 import { Maybe } from 'graphql-language-service';
 import collectVariables from '../../utils/collectVariables';
 import { TestSchema } from '../../__tests__/testSchema';
@@ -24,9 +24,13 @@ function createEditorWithLint(lintConfig?: any) {
   });
 }
 
-function printLintErrors(query: Maybe<string>, variables: string) {
+function printLintErrors(
+  query: Maybe<string>,
+  variables: string,
+  schema: GraphQLSchema = TestSchema,
+) {
   const editor = createEditorWithLint({
-    variableToType: query && collectVariables(TestSchema, parse(query)),
+    variableToType: query && collectVariables(schema, parse(query)),
   });
 
   return new Promise<CodeMirror.Annotation[]>(resolve => {
@@ -83,6 +87,28 @@ describe('graphql-variables-lint', () => {
       from: { line: 0, ch: 3, sticky: null },
       to: { line: 0, ch: 9, sticky: null },
     });
+  });
+
+  it('only requires input fields without a default value', async () => {
+    const schema = buildSchema(`
+      input StoryInput {
+        title: String!
+        rating: Int! = 3
+        likes: Int! = 0
+        publish: Boolean! = false
+      }
+      type Query { f(story: StoryInput!): String }
+    `);
+    const query = 'query ($story: StoryInput!) { f(story: $story) }';
+
+    expect(
+      await printLintErrors(query, '{ "story": { "title": "Hi" } }', schema),
+    ).toEqual([]);
+
+    const errors = await printLintErrors(query, '{ "story": {} }', schema);
+    expect(errors.map(error => error.message)).toEqual([
+      'Object of type "StoryInput" is missing required field "title".',
+    ]);
   });
 
   it('reports nothing when not configured', async () => {

@@ -15,6 +15,7 @@ import {
   GraphQLNonNull,
   GraphQLScalarType,
   GraphQLType,
+  isRequiredInputField,
 } from 'graphql';
 
 import jsonParse, {
@@ -171,11 +172,7 @@ function validateValue(
     // Look for missing non-nullable fields.
     for (const fieldName of Object.keys(type.getFields())) {
       const field = type.getFields()[fieldName];
-      if (
-        !providedFields[fieldName] &&
-        field.type instanceof GraphQLNonNull &&
-        !field.defaultValue
-      ) {
+      if (!providedFields[fieldName] && isRequiredInputField(field)) {
         fieldErrors.push([
           valueAST,
           `Object of type "${type}" is missing required field "${fieldName}".`,
