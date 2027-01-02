@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import {
   workspace,
   OutputChannel,
@@ -23,6 +24,16 @@ import type { Endpoint, Endpoints } from '../helpers/extensions';
 import type { ExtractedTemplateLiteral } from '../helpers/source';
 
 export type UserVariables = { [key: string]: GraphQLScalarTSType };
+
+function getNonEmptyString(value: unknown): string | undefined {
+  if (typeof value !== 'string') {
+    return;
+  }
+  const trimmed = value.trim();
+  if (trimmed) {
+    return trimmed;
+  }
+}
 
 // TODO: remove residue of previewHtml API https://github.com/microsoft/vscode/issues/62630
 // We update the panel directly now in place of a event based update API (we might make a custom event updater and remove panel dep though)
@@ -251,13 +262,35 @@ export class GraphQLContentProvider implements TextDocumentContentProvider {
       return;
     }
 
-    const config = await loadConfig({
-      rootDir: rootDir.uri.fsPath,
+    const workspaceRoot = rootDir.uri.fsPath;
+    const loadSettings = workspace.getConfiguration(
+      'graphql-config.load',
+      rootDir.uri,
+    );
+    const configuredRootDir = getNonEmptyString(loadSettings.get('rootDir'));
+    const configuredFilepath = getNonEmptyString(loadSettings.get('filepath'));
+    const configuredConfigName = getNonEmptyString(
+      loadSettings.get('configName'),
+    );
+    const configuredLegacy = loadSettings.get('legacy');
+
+    const loadOptions: Parameters<typeof loadConfig>[0] = {
+      rootDir: configuredRootDir
+        ? resolve(workspaceRoot, configuredRootDir)
+        : workspaceRoot,
       throwOnEmpty: false,
       throwOnMissing: false,
-      legacy: true,
+      legacy: typeof configuredLegacy === 'boolean' ? configuredLegacy : true,
       extensions: [LanguageServiceExecutionExtension, EndpointsExtension],
-    });
+    };
+    if (configuredFilepath) {
+      loadOptions.filepath = resolve(workspaceRoot, configuredFilepath);
+    }
+    if (configuredConfigName) {
+      loadOptions.configName = configuredConfigName;
+    }
+
+    const config = await loadConfig(loadOptions);
     this._projectConfig = config?.getProjectForFile(literal.uri);
 
     // eslint-disable-next-line unicorn/consistent-destructuring

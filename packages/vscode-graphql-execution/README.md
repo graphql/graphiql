@@ -48,6 +48,12 @@ projects:
           url: 'https://localhost:3000/graphql'
 ```
 
+If your config file is not at the workspace root or uses a custom name, the
+extension also respects the `graphql-config.load.rootDir`,
+`graphql-config.load.filepath`, `graphql-config.load.configName`, and
+`graphql-config.load.legacy` VS Code settings. Relative paths are resolved from
+the workspace folder.
+
 ### Disable codelens
 
 To disable the codelens, please specify this setting in `settings.json` or
